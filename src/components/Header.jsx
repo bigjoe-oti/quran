@@ -28,7 +28,7 @@ const Header = ({ tabs, activeTab, onTabChange, compact }) => {
       className={`mx-0 md:mx-6 xl:mx-10 border px-3 md:px-4 bg-cover bg-center bg-no-repeat transition-[padding,border-radius,margin] duration-200
                   ${compact ? 'md:mt-2 py-1.5 md:rounded-2xl' : 'py-3 rounded-b-[28px] border-t-0'}`}
       style={{
-        backgroundImage: `linear-gradient(rgba(12, 22, 40, ${compact ? 0.86 : 0.6}), rgba(12, 22, 40, ${compact ? 0.92 : 0.8})), url(${bannerBg})`,
+        backgroundImage: `linear-gradient(rgba(12, 22, 40, ${compact ? 0.93 : 0.82}), rgba(12, 22, 40, ${compact ? 0.96 : 0.9})), url(${bannerBg})`,
         borderColor: 'rgba(42, 64, 96, 0.6)',
         backdropFilter: 'blur(12px)',
         boxShadow: compact

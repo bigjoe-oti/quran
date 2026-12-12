@@ -162,6 +162,11 @@ export const MethodPanel = () => (
             N4 to N8, N12 and N13: wording brought in line with the counts: what is a description, what is a lead, and what
             rests on a choice.
           </li>
+          <li>
+            Added later the same day: card N14, a sweep of every layer of the text at once, and a second chance figure on N11
+            (0.025). The three strongest results of the sweep were counted again independently before the card was written; none
+            is a new finding.
+          </li>
         </ul>
       </Sheet>
 

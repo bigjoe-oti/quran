@@ -16,7 +16,12 @@ const LABEL = '#8FA9C4';
 // The page link names a tab (#new, #method) or a card (#n1, #f22); a card link opens its tab.
 // Any other link (the skip link, a mistyped address) returns null and leaves the page where it is.
 const readHash = () => {
-  const h = decodeURIComponent(window.location.hash.slice(1)).toLowerCase();
+  let h;
+  try {
+    h = decodeURIComponent(window.location.hash.slice(1)).toLowerCase();
+  } catch {
+    return null;   // a link with a broken percent-escape: treat it as unknown
+  }
   if (!h) return { tab: 0, card: null };
   const tab = TABS.findIndex(t => t.slug === h);
   if (tab >= 0) return { tab, card: null };

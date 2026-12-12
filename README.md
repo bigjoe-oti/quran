@@ -20,9 +20,9 @@ This edition keeps all 35 on the page. Each card shows its verdict, the figure t
 | Withdrawn | 15 | The figures do not come out of the text |
 | A reading | 1 | An interpretation that counting can neither confirm nor refute |
 
-It also adds what new counting found in December 2026: 10 findings, one open question (the number 19), a selection of the tests that found nothing, and a note on where the question stands.
+It also adds what new counting found in December 2026: 10 cards, one open question (the number 19), a selection of the tests that found nothing, and a note on where the question stands. The 10 cards are not 10 separate findings: the first four describe one pattern, the sentence that follows the letters, from four sides. A review on 12 December 2026 counted every figure on the new cards again with separate code and corrected two counts and several chance figures; the Method page lists the changes.
 
-The main new count: in 22 of the 29 surahs, the first or second word after the letters is a word for the revelation from a list fixed before counting (the Book, the Recitation, the Reminder, the sending-down, the signs). Among the 32 other long surahs this happens in 2. A wider list, drawn up after seeing what the first one missed, gives 26 of 29 against 3 of 32.
+The main new count: in 22 of the 29 surahs, the first or second word after the letters is a word for the revelation from a list of five carried over from the May audit (the Book, the Recitation, the Reminder, the sending-down, the signs). Among the 32 other long surahs this happens in 2. A wider list, drawn up after seeing what the first one missed, gives 26 of 29 against 3 of 32.
 
 Every tab and every card has its own link (for example `#new`, `#n1` for the first new finding, `#f22` for finding 22 of the first edition).
 

@@ -66,15 +66,21 @@ export const MethodPanel = () => (
         </p>
         <p>
           The p-value on a card is the share of those tries that did at least as well as the real text. It is one-sided, and it is not
-          corrected for the number of tests run. Most tests were written down before they were run. Where a figure comes from a
-          follow-up added after a first result, or a test was chosen after seeing the data, the card says so.
+          corrected for the number of tests run. Most tests were written down before they were run, but by someone who had already
+          read these openings and the first edition's claims about them, so written first does not mean blind. Where a figure comes
+          from a follow-up added after a first result, or a test was chosen after seeing the data, the card says so. Surahs that
+          share an opener are not separate cases; where that changes a figure, the card gives the count per opener as well.
         </p>
         <p>
-          The December search stored about 250 chance figures. By the strictest correction for that many, a figure has to be below
-          about 0.0002 to stand on its own. The statement after the letters, the first word, and "that" against "this" pass that bar.
-          The density of <Ar>آية</Ar> passes on one of its two tests and was not blind. The other findings (the kept wordings, the
-          written shapes, the abjad order, the timing, the closing, the rhyme, the number 19) do not pass it singly and are best read
-          as leads. The tests that found nothing are shown only in part.
+          The December search stored about 250 chance figures, from roughly 60 separate tests. By the strictest correction for 250, a
+          figure has to be below about 0.0002 to stand on its own. The statement after the letters (N1) passes that bar, also when
+          counted once per opener, and so does the first word (N2), which is the grammar of the same sentence: one finding, not two.
+          "That" against "this" (N3) passes when each use counts as one case, and when each opener or surah does; counted by
+          distinct wording it does not. Its nine uses are mostly one formula repeated, so it is read as part of the same finding
+          as N1. The density of <Ar>آية</Ar> passes on one of its two tests, but that test was written after the pattern had been
+          seen. The other findings (the kept wordings, the written shapes, the abjad order, the timing, the closing, the rhyme, the
+          number 19) do not pass it singly and are best read as descriptions or leads. The tests that found nothing are shown only
+          in part.
         </p>
       </Sheet>
 
@@ -123,6 +129,42 @@ export const MethodPanel = () => (
         </p>
       </Sheet>
 
+      <Sheet title="Corrections of 12 December 2026">
+        <p>
+          Every figure on the new cards was counted again by separate code, written from the wording of the cards alone, and the
+          statistics were read by a referee. All but two of the counts came out the same. What changed:
+        </p>
+        <ul className="list-disc pl-5 flex flex-col gap-2">
+          <li>
+            N2: 17 of the 85 surahs without letters open with an oath, not 15 (Surahs 51 and 52 were missed), which leaves 53 for
+            "anything else", not 55. One chance figure is 0.005, not 0.006. The headline counts did not change.
+          </li>
+          <li>
+            N9: the wider list gives 5 of 32, not 6: one match, in 34:54, was false. The card now says that words are matched as
+            written, not by meaning.
+          </li>
+          <li>
+            N10: surahs that share an opener share the verse division, so the chance figure is now given per opener (0.30). The
+            statement that the division follows sound is withdrawn.
+          </li>
+          <li>
+            N3: the chance figure is now given three ways, from 7 × 10⁻⁸ to 0.03, by what counts as one case. It is now read as
+            part of the finding in N1, not as a result of its own.
+          </li>
+          <li>
+            N1 and card 22: the narrow list is no longer called blind. The cards now say that N1 counts a first-edition finding
+            again, and how many windows were run.
+          </li>
+          <li>
+            N11: the plain-spelling figure is 0.03, not 0.06, so that it uses the same chance model as the headline.
+          </li>
+          <li>
+            N4 to N8, N12 and N13: wording brought in line with the counts: what is a description, what is a lead, and what
+            rests on a choice.
+          </li>
+        </ul>
+      </Sheet>
+
       <Sheet title="The verdicts" wide>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-5">
           {Object.entries(VERDICTS).map(([k, v]) => (
@@ -137,7 +179,7 @@ export const MethodPanel = () => (
         </div>
       </Sheet>
 
-      <Sheet title="Three dates">
+      <Sheet title="Dates">
         <div className="grid grid-cols-[112px_1fr] gap-x-4 gap-y-2 text-[15.5px]">
           <span className="font-mono text-[12px] pt-0.5" style={{ color: LABEL }}>March 2026</span>
           <span>First edition: 35 findings, published as "mathematical signatures".</span>
@@ -145,6 +187,8 @@ export const MethodPanel = () => (
           <span>Audit: every figure counted again from the text. Most headline numbers failed.</span>
           <span className="font-mono text-[12px] pt-0.5" style={{ color: LABEL }}>December 2026</span>
           <span>Second edition: each finding carries its verdict, and the new counts are added.</span>
+          <span className="font-mono text-[12px] pt-0.5" style={{ color: LABEL }}>12 Dec 2026</span>
+          <span>Review: the new counts made again by separate code. The corrections are listed on this page.</span>
         </div>
       </Sheet>
 

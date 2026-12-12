@@ -266,8 +266,8 @@ export const MasterCanvas = ({ tiles = [], onOpen = () => {} }) => {
           <div className="rounded-xl border p-4" style={{ background: T.panel, borderColor: `${T.teal}66` }}>
             <div className="text-[17px] mb-1.5" style={{ color: T.gold, fontFamily: '"Righteous", display' }}>After the letters: {strict} of 29, or {opens}</div>
             <p className="text-[14.5px] leading-relaxed" style={{ color: T.dim, fontFamily: BODY }}>
-              In {strict} of the 29 surahs, the first or second word after the letters is a word for the revelation from a list fixed before
-              counting: the Book, the Recitation, the Reminder, the sending-down, the signs. Among the 32 other long surahs this happens
+              In {strict} of the 29 surahs, the first or second word after the letters is a word for the revelation from a list of five carried
+              over from the May audit: the Book, the Recitation, the Reminder, the sending-down, the signs. Among the 32 other long surahs this happens
               in {others.narrow}. A wider list, drawn up afterwards, gives {opens} of 29 against {others.wide} of 32. The count is made by a written rule and can be repeated.
             </p>
             <div className="flex flex-wrap gap-2 mt-3">

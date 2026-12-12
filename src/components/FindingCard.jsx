@@ -46,9 +46,9 @@ export const FindingCard = ({ P, level: Title = 'h2' }) => {
   return (
     <article id={anchorOf(P.id)}
              className={`panel-card rounded-2xl overflow-hidden flex flex-col ${P.wide ? 'md:col-span-2 2xl:col-span-3' : ''}`}
-             style={{ background: T.panel, border: `1px solid ${T.border}`, boxShadow: '0 8px 40px rgba(0,0,0,0.5)' }}
+             style={{ '--vc': V.color, boxShadow: '0 8px 40px rgba(0,0,0,0.5)' }}
              aria-labelledby={`pt-${P.id}`}>
-      <header className="p-5 md:p-6 border-b relative overflow-hidden" style={{ borderColor: T.border, borderTop: `3px solid ${V.color}` }}>
+      <header className="p-5 md:p-6 border-b relative overflow-hidden" style={{ borderColor: T.border }}>
         <div className="panel-header-bg absolute inset-0 pointer-events-none"/>
         <div className="flex flex-wrap items-center gap-2 mb-3 relative z-10">
           <span className="text-[11.5px] font-mono" style={{ color: LABEL }}>{tag}</span>
@@ -108,7 +108,7 @@ export const FindingCard = ({ P, level: Title = 'h2' }) => {
           </>}
           {P.caveat && <>
             <dt className="font-mono text-[11px] pt-[3px]" style={{ color: LABEL }}>Limits</dt>
-            <dd className="text-[13.5px] leading-normal" style={{ color: T.dim }}>{iso(P.caveat)}</dd>
+            <dd className="text-[13.5px] leading-normal max-w-[104ch]" style={{ color: T.dim }}>{iso(P.caveat)}</dd>
           </>}
         </dl>
       </footer>

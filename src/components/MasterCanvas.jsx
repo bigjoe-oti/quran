@@ -132,7 +132,7 @@ export const MasterCanvas = ({ tiles = [], onOpen = () => {} }) => {
                     <button key={t.verdict} type="button" onClick={() => onOpen(t.tab)}
                             className="flex items-center gap-3 rounded-xl px-4 py-2.5 border text-left transition-colors hover:bg-white/5
                                        focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
-                            style={{ background: T.panel, borderColor: `${V.color}77`, borderTop: `3px solid ${V.color}` }}>
+                            style={{ background: `linear-gradient(165deg, ${V.color}2B, ${V.color}0D 42%, transparent 78%), ${T.panel}`, borderColor: `${V.color}80` }}>
                       <span className="text-3xl tabular-nums" style={{ color: T.text, fontFamily: '"Righteous", display' }}>{t.n}</span>
                       <span className="flex flex-col">
                         <span className="text-[13.5px]" style={{ color: T.text, fontFamily: BODY, fontWeight: 600 }}>

@@ -1,0 +1,169 @@
+import React from 'react';
+import { T, VERDICTS } from '../constants/data';
+import { CORPUS, CENSUS } from '../constants/facts';
+
+const BODY = '"Advent Pro", "Amiri", sans-serif';
+const LABEL = '#8FA9C4';
+const num = n => n.toLocaleString('en-US');
+
+const MEANING = {
+  NEW: 'Counted in December 2026, with its chance figure and its limits.',
+  HOLDS: 'The main statement stands after re-checking. Small fixes are noted on the card.',
+  CORRECTED: 'Something real is there, but its size or its meaning changed.',
+  ARITHMETIC: 'The sum is right, but it measures nothing in the text.',
+  WITHDRAWN: 'The figures do not come out of the text.',
+  OPEN: 'Neither shown nor ruled out.',
+  MISS: 'Tested the same way as the findings; came out at chance level.',
+  READING: 'An interpretation, not a count. Counting can neither confirm nor refute it.',
+};
+
+const Sheet = ({ title, children, wide }) => (
+  <section className="rounded-2xl border p-5 md:p-6 mb-6" style={{ background: T.panel, borderColor: T.border, breakInside: 'avoid', columnSpan: wide ? 'all' : undefined }}>
+    <h2 className="text-xl leading-tight mb-3" style={{ color: T.gold, fontFamily: '"Righteous", display' }}>{title}</h2>
+    <div className={`text-[16px] leading-[1.7] flex flex-col gap-3 ${wide ? '' : 'max-w-[72ch]'}`}
+         style={{ color: 'rgba(232,238,246,0.92)', fontFamily: BODY }}>{children}</div>
+  </section>
+);
+
+const A = ({ href, children }) => (
+  <a href={href} target="_blank" rel="noreferrer" className="underline underline-offset-2 hover:text-white" style={{ color: T.teal }}>{children}</a>
+);
+
+// The Quran's own letters, kept in their left-to-right place inside an English sentence.
+const Ar = ({ children }) => <bdi lang="ar" style={{ fontFamily: '"Amiri", serif', fontSize: '1.15em' }}>{children}</bdi>;
+
+// How the numbers on this site are produced, and what the site does not claim.
+export const MethodPanel = () => (
+  <div className="flex flex-col gap-6">
+    <div className="max-w-3xl">
+      <h1 className="text-[28px] md:text-4xl mb-3" style={{ color: T.gold, fontFamily: '"Righteous", display' }}>How the counting is done</h1>
+      <p className="ar-note text-[15.5px]" lang="ar" style={{ color: T.goldLt }}>
+        كل عدٍّ في هذا الموقع مأخوذ من نص المصحف نفسه ويمكن تكراره. تُقارَن الأرقام بالمصادفة، ويُعرض مع النتائج مختارات مما جُرّب ولم يثبت.
+      </p>
+    </div>
+
+    <div className="md:columns-2 gap-6">
+      <Sheet title="The text">
+        <p>
+          Every count is made on the Tanzil "simple clean" text of the Quran in the Hafs reading: 114 surahs, {num(CORPUS.verses)} verses.
+          Letters are folded to the 28 of the alphabet: <Ar>أ إ آ</Ar> count as <Ar>ا</Ar>, <Ar>ة</Ar> as <Ar>ه</Ar>, <Ar>ى ئ</Ar> as <Ar>ي</Ar>,
+          and <Ar>ؤ</Ar> as <Ar>و</Ar>. The hamza on the line (<Ar>ء</Ar>) is not counted. This edition of the text carries no vowel marks.
+        </p>
+        <p>
+          The basmala that heads 112 surahs is counted (19 letters each), which gives {num(CORPUS.letters)} letters; without it the text
+          has {num(CORPUS.letters - 112 * 19)}. Where a card uses another spelling it says so: the card on the number 19 uses the Uthmani
+          spelling, and two cards compare eight transmissions of the text. Where a card gives a spread in per cent, it is the coefficient
+          of variation taken with the population standard deviation.
+        </p>
+      </Sheet>
+
+      <Sheet title="Chance">
+        <p>
+          A count means little until it is set against chance. For each test the same count is repeated on shuffled labels or on random
+          stand-ins, with the random seed fixed so that a run can be repeated. For the test of the 14 letters against the alphabet, the
+          count is made on every one of the {num(CENSUS.total)} ways to choose 14 letters from 28. The other tests use tens of thousands
+          of random tries or more, or an exact formula.
+        </p>
+        <p>
+          The p-value on a card is the share of those tries that did at least as well as the real text. It is one-sided, and it is not
+          corrected for the number of tests run. Most tests were written down before they were run. Where a figure comes from a
+          follow-up added after a first result, or a test was chosen after seeing the data, the card says so.
+        </p>
+        <p>
+          The December search stored about 250 chance figures. By the strictest correction for that many, a figure has to be below
+          about 0.0002 to stand on its own. The statement after the letters, the first word, and "that" against "this" pass that bar.
+          The density of <Ar>آية</Ar> passes on one of its two tests and was not blind. The other findings (the kept wordings, the
+          written shapes, the abjad order, the timing, the closing, the rhyme, the number 19) do not pass it singly and are best read
+          as leads. The tests that found nothing are shown only in part.
+        </p>
+      </Sheet>
+
+      <Sheet title="Long surahs">
+        <p>
+          Most surahs without letters are short, and short texts behave differently: their letter mix is narrower and more scattered.
+          So most comparisons are made among the 61 long surahs: the 29 with letters and the 32 others that are at least as long as the
+          shortest of them (Surah 68, 1,305 letters). Where a card compares with all 85 other surahs, or uses all 114, it says so. Two
+          first-edition findings, the entropy gap and the PCA separation, disappear once length is matched.
+        </p>
+      </Sheet>
+
+      <Sheet title="Words, roots and time">
+        <p>
+          Counts of words, roots and word classes use the morphology of the Quranic Arabic Corpus (version 0.4), which tags every word
+          of the same text.
+        </p>
+        <p>
+          The text does not date its surahs. Where a card speaks of time it uses the traditional order of revelation, or the traditional
+          Meccan and Medinan labels, and says so. The finding on time is also checked against a clock taken from the text alone, the
+          average length of a surah's verses, which is a weaker measure.
+        </p>
+      </Sheet>
+
+      <Sheet title="From script to chart">
+        <p>
+          Every chart that plots surahs or letters (the dot strips, the scatters, the letter census, the map on the first page) draws
+          data that a script writes straight from the text, and the script checks itself against the May audit before it writes anything.
+          The first edition drew several charts from values typed in by hand, which is how wrong figures went unseen.
+        </p>
+        <p>
+          The tables and count bars on the cards are typed from the output of each test. Three charts kept from the first edition
+          still draw stored values: the spread of articulation scores and the Fourier peaks, both of which were run again, and the
+          brainwave bands, which are the usual EEG bands and not a count from the text.
+        </p>
+      </Sheet>
+
+      <Sheet title="What this site does not claim">
+        <p>
+          No count here proves what an author intended, and none says what the letters mean. The site reports what can be counted and
+          repeated, shows where its first edition was wrong, and leaves questions of meaning to readers and scholars.
+        </p>
+        <p>
+          The cards on the classical names of the <Ar>حم</Ar> surahs, on brainwave studies and on sound lie outside the text. They are
+          kept as pointers to what others have written, with the corrections the audit made.
+        </p>
+      </Sheet>
+
+      <Sheet title="The verdicts" wide>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-5">
+          {Object.entries(VERDICTS).map(([k, v]) => (
+            <div key={k} className="flex flex-col items-start gap-1.5">
+              <span className="text-[11.5px] px-2 py-0.5 rounded border shrink-0 whitespace-nowrap"
+                    style={{ background: `${v.color}1F`, borderColor: `${v.color}77`, color: T.text, fontWeight: 600 }}>
+                <b style={{ color: v.color }}>{v.glyph}</b> {v.label}
+              </span>
+              <span className="text-[14.5px] leading-snug" style={{ color: T.dim }}>{MEANING[k]}</span>
+            </div>
+          ))}
+        </div>
+      </Sheet>
+
+      <Sheet title="Three dates">
+        <div className="grid grid-cols-[112px_1fr] gap-x-4 gap-y-2 text-[15.5px]">
+          <span className="font-mono text-[12px] pt-0.5" style={{ color: LABEL }}>March 2026</span>
+          <span>First edition: 35 findings, published as "mathematical signatures".</span>
+          <span className="font-mono text-[12px] pt-0.5" style={{ color: LABEL }}>May 2026</span>
+          <span>Audit: every figure counted again from the text. Most headline numbers failed.</span>
+          <span className="font-mono text-[12px] pt-0.5" style={{ color: LABEL }}>December 2026</span>
+          <span>Second edition: each finding carries its verdict, and the new counts are added.</span>
+        </div>
+      </Sheet>
+
+      <Sheet title="Sources">
+        <p>
+          Quran text: Tanzil Project, <A href="https://tanzil.net">tanzil.net</A> (simple clean and Uthmani editions).
+        </p>
+        <p>
+          Morphology: Quranic Arabic Corpus, version 0.4, <A href="https://corpus.quran.com">corpus.quran.com</A>, used under the GNU
+          General Public License.
+        </p>
+        <p>
+          The eight transmissions (Hafs, Shu'ba, Warsh, Qalun, al-Duri, al-Susi, al-Bazzi, Qunbul): the texts of the King Fahd Glorious
+          Quran Printing Complex, <A href="https://qurancomplex.gov.sa">qurancomplex.gov.sa</A>.
+        </p>
+        <p>
+          Order of revelation and the Meccan and Medinan labels: Tanzil's surah metadata.
+        </p>
+      </Sheet>
+    </div>
+  </div>
+);

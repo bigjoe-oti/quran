@@ -7,11 +7,11 @@ import Defs from './Defs';
 export const ExactPolygon = ({ sides, angleText, formula, highlightRatio }) => {
   const { showTooltip, hideTooltip, moveTooltip } = useTooltip();
 
-  const cx=146, cy=128, r=76;
+  const cx=146, cy=150, r=76;
   const pts = Array.from({length:sides}, (_,i) => polar(cx,cy,r,(360/sides)*i));
   const ptsStr = pts.map(p=>`${p.x.toFixed(2)},${p.y.toFixed(2)}`).join(' ');
   return (
-    <svg viewBox="0 0 292 242" className="w-full h-full"
+    <svg viewBox="0 0 292 262" className="w-full h-full"
          role="img" aria-label={`Regular ${sides}-gon. Interior angle ${angleText}. ${formula}`}>
       <Defs/>
       <circle cx={cx} cy={cy} r={r+18} fill="url(#pGrid)" opacity=".35" clipPath="none"/>
@@ -36,7 +36,7 @@ export const ExactPolygon = ({ sides, angleText, formula, highlightRatio }) => {
       <text x={cx} y="20" fill={T.gold} fontSize="17" fontWeight="900" textAnchor="middle" filter="url(#fGold)">{angleText}</text>
       <text x={cx} y="39" fill={T.text} fontSize="11"   textAnchor="middle" opacity=".9">{formula}</text>
       {highlightRatio && <text x={cx} y="56" fill={T.teal} fontSize="10.5" textAnchor="middle">{highlightRatio}</text>}
-      <text x={cx} y="235" fill={T.muted} fontSize="9" textAnchor="middle">Regular {sides}-gon · Interior Angle Identity</text>
+      <text x={cx} y="254" fill="#8FA9C4" fontSize="9" textAnchor="middle">A regular {sides}-sided polygon and its interior angle</text>
     </svg>
   );
 };

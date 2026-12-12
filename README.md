@@ -1,109 +1,103 @@
-# Quran Muqattaat Analysis — الحروف المقطعة
+# The Opening Letters of the Quran, Re-counted from the Text
 
-A production-ready, high-performance web application for the deterministic mathematical analysis of the Quran's 14 initiatory letters (Al-Muqatta'at).
+**الحروف المقطعة · الطبعة الثانية**
 
-The platform visualises **35 verifiable findings** across 13 analytical tabs — free from numerological adjustments, selective counting, or arbitrary rules. Every data point traces directly to a peer-reviewed source or a reproducible computational engine.
+Live site: [quranmath.vercel.app](https://quranmath.vercel.app)
 
----
+Fourteen letters of the Arabic alphabet open 29 of the Quran's 114 surahs. This site reports what can be counted about them and how each count compares with chance.
 
-## 🌟 Core Features
+## Second edition, December 2026
 
-- **Interactive Master Topology** (`MasterCanvas`): A mathematically constrained concentric ring map unifying the 14 letters, 29 Surahs, physiological resonance, and transcendental symmetries.
-- **Phonetic Architecture Engine**: Exhaustive enumeration of all **40,116,600** possible 14-letter subsets ($C(28,14)$) of the Arabic alphabet against the 16 Classical Makhraj (Sibawayhi, ~786 CE).
-- **Computational Analysis Engine** *(new — Phase 2)*: Four data-driven modules backed by live Python engine executions:
-  - `rasm_checksum.py` — 331,259-character 28-letter Rasm Uthmani frequency matrix
-  - `pca_muqattaat.py` — PCA eigenvector analysis (114 × 14, scikit-learn)
-  - `spatial_fft.py` — Spatial FFT periodicity detection (scipy.fft, 4-sigma threshold)
-- **Bilingual Interface**: Deep synchronisation of English and Arabic (`Reem Kufi`) typographies across all 35 panels.
-- **Deep Manuscript Aesthetics**: Sapphire `#0C1628` foundation with gold/cyan lighting, drop-shadow SVG filters, and glassmorphism bounding.
+The first edition (March 2026) printed 35 findings as "mathematical signatures of intentional design". In May 2026 every one of them was checked again, the counts against the text itself. One finding stands. The others were corrected, set aside as arithmetic only, withdrawn, or kept as a reading that counting cannot settle.
 
----
+This edition keeps all 35 on the page. Each card shows its verdict, the figure the first edition printed and the figure the text gives.
 
-## 🚀 Technology Stack
+| Verdict | Findings | Meaning |
+|---|---|---|
+| Holds | 1 | The main statement stands after re-checking |
+| Corrected | 14 | Something real is there, but its size or its meaning changed |
+| Arithmetic only | 4 | The sum is right, but it measures nothing in the text |
+| Withdrawn | 15 | The figures do not come out of the text |
+| A reading | 1 | An interpretation that counting can neither confirm nor refute |
+
+It also adds what new counting found in December 2026: 10 findings, one open question (the number 19), a selection of the tests that found nothing, and a note on where the question stands.
+
+The main new count: in 22 of the 29 surahs, the first or second word after the letters is a word for the revelation from a list fixed before counting (the Book, the Recitation, the Reminder, the sending-down, the signs). Among the 32 other long surahs this happens in 2. A wider list, drawn up after seeing what the first one missed, gives 26 of 29 against 3 of 32.
+
+Every tab and every card has its own link (for example `#new`, `#n1` for the first new finding, `#f22` for finding 22 of the first edition).
+
+## What the site does not claim
+
+No count here proves what an author intended, and none says what the letters mean. The site reports what can be counted and repeated, shows where its first edition was wrong, and leaves questions of meaning to readers and scholars.
+
+## How the counting is done
+
+- **Text.** The Tanzil "simple clean" text in the Hafs reading: 114 surahs, 6,236 verses. Letters are folded to the 28 of the alphabet (أ إ آ count as ا, ة as ه, ى ئ as ي, ؤ as و; the hamza on the line is not counted). With the basmala counted the text has 331,259 letters; without it, 329,131.
+- **Chance.** Each count is repeated on shuffled labels or on random stand-ins with a fixed random seed. For tests on the alphabet, the count is made on every one of the 40,116,600 ways to choose 14 letters from 28.
+- **Long surahs.** Most surahs without letters are short, and short texts behave differently. Comparisons are made among the 61 long surahs: the 29 with letters and the 32 others at least as long as the shortest of them (Surah 68, 1,305 letters).
+- **Words and roots.** Word-level counts use the morphology of the Quranic Arabic Corpus, version 0.4.
+- **Time.** The text does not date its surahs. Where a card speaks of time it uses the traditional order of revelation and says so.
+- **Misses.** Tests are written down before they are run, and the ones that found nothing are listed on the site with their figures.
+
+The site's Method page gives the same account in full.
+
+## Sources
+
+- Quran text: [Tanzil Project](https://tanzil.net), simple clean and Uthmani editions (Creative Commons Attribution 3.0).
+- Morphology: [Quranic Arabic Corpus](https://corpus.quran.com), version 0.4 (GNU General Public License).
+- The eight transmissions compared on two cards: the texts of the [King Fahd Glorious Quran Printing Complex](https://qurancomplex.gov.sa).
+- Order of revelation and the Meccan and Medinan labels: Tanzil's surah metadata.
+
+## The code
 
 | Layer | Technology |
 |---|---|
 | Frontend | React 18, Vite 6 |
-| Architecture | Modular DDA — decoupled components, constants, utils, context |
-| Styling | Vanilla CSS + Tailwind CSS v3 utility layer |
-| Data | Hardcoded precision matrices from Python engines (zero API latency) |
-| Analytics | Python 3 · NumPy · scikit-learn · SciPy · xml.etree |
-| Deployment | Vercel (auto-deploy on `main` push) + Vercel Analytics |
-| Typography | Righteous · Advent Pro · Reem Kufi · Crimson Pro |
-
----
-
-## 📁 Project Architecture
+| Styling | Tailwind CSS 3 and one stylesheet |
+| Charts | Hand-written SVG, no chart library |
+| Hosting | Vercel, deployed from `main`, with Vercel Analytics |
+| Type | Righteous, Advent Pro, Reem Kufi, IBM Plex Sans Arabic, Amiri |
 
 ```
 src/
-├── App.jsx                     # Root shell, tab router, panel grid
-├── index.css                   # Design system, animations, theme tokens
-├── main.jsx                    # Entry point + Vercel Analytics
+├── App.jsx                       # shell: tabs, page links, card index, card grid
+├── index.css                     # theme and layout
+├── main.jsx                      # entry point
 ├── components/
-│   ├── Defs.jsx                # Global SVG filter/gradient definitions
-│   ├── MasterCanvas.jsx        # Master Topology concentric ring viz
-│   ├── MiscCharts.jsx          # ~18 specialised SVG chart components
-│   ├── AnalyticsCharts.jsx     # 4 Computational Analysis viz (Phase 2)
-│   ├── ControlChart.jsx        # Statistical control chart
-│   ├── OutlierBarChart.jsx     # Outlier-highlighting bar chart
-│   ├── ExactPolygon.jsx        # Regular polygon calculator viz
-│   ├── AdvancedRadar.jsx       # Qaf/Nun radar chart
-│   └── RotatingCuboctahedron.jsx  # Animated 3D cuboctahedron
+│   ├── MasterCanvas.jsx          # overview: verdict tally and the map of letters and surahs
+│   ├── FindingCard.jsx           # one finding: verdict, statement, chart, first edition vs re-count
+│   ├── MethodPanel.jsx           # how the counting is done
+│   ├── EditionCharts.jsx         # charts drawn for the second edition
+│   ├── MiscCharts.jsx            # charts kept from the first edition
+│   ├── AnalyticsCharts.jsx       # the Fourier chart
+│   ├── ControlChart.jsx, ExactPolygon.jsx, RotatingCuboctahedron.jsx
+│   ├── Header.jsx, Footer.jsx, Defs.jsx
 ├── constants/
-│   ├── data.jsx                # All data constants (T, MUQLETT, PANELS data,
-│   │                           #   LETTER_FREQ_DATA, ENTROPY_DATA, PCA_DATA,
-│   │                           #   FFT_DATA, MAHAL_PCAX/Y, etc.)
-│   └── panels.jsx              # PANELS array (35 items) + TABS definition
-├── context/
-│   └── TooltipContext.jsx      # Global tooltip state provider
-└── utils/
-    └── math.js                 # polar, stats, fmt, clamp, toRad, e, phi, pi, C, Q
+│   ├── panels.jsx                # the cards: 35 first-edition findings and the new ones
+│   ├── facts.js                  # chart data written by a script from the text (do not edit by hand)
+│   └── data.jsx                  # theme tokens, verdicts, stored chart values
+├── context/TooltipContext.jsx
+└── utils/math.js
 ```
 
----
+`src/constants/facts.js` is generated: a script reads the text and writes the counts the charts plot. The counting scripts and the audit records are kept outside this repository.
 
-## 📦 Local Deployment
+`ARCHITECTURE.md`, `IDE_DEPLOYMENT_PROMPT.md` and `QuranMuqattaatAnalysis.jsx` are first-edition files kept for the record. Their figures are superseded by this edition.
+
+### Run it locally
 
 ```bash
 git clone https://github.com/bigjoe-oti/quran
 cd quran
 npm install
-npm run dev          # Development server → localhost:5173
-npm run build        # Production bundle
+npm run dev       # development server on localhost:5173
+npm run build     # production bundle in dist/
 ```
 
-### Python Analysis Engines (optional, for data regeneration)
+## Corrections
 
-```bash
-pip install numpy scikit-learn scipy
-python3 rasm_checksum.py    # 28-letter corpus matrix + Shannon entropy
-python3 pca_muqattaat.py    # PCA eigenvector segregation analysis
-python3 spatial_fft.py      # Spatial FFT periodicity detection
-```
+If a figure on the site does not match your own count of the text, open an issue on this repository with the surah, the letter or word, and your count.
 
----
+## Credit
 
-## 📐 Analytical Scope — 35 Findings, 13 Tabs
-
-| Phase | Tabs | Panels | Focus |
-|---|---|---|---|
-| **Phase 1** | Master Topology → Orthogonal Spikes | 0–8 | Geometry, constants, anomalies, statistical outliers |
-| **Phase 2** | Prime Networks → Frequencies & Effect | 9–30 | Systemic stability, phonetics, heritage, EEG evidence |
-| **Phase 3** | Computational Analysis *(new)* | 31–34 | Rasm entropy, PCA eigenvectors, FFT spatial periodicity |
-
-### Phase 3 — Computational Analysis Modules
-
-| Module | Finding | Key Result |
-|---|---|---|
-| **الجدول الكبير** — Macro-Ledger | 28-letter frequency census | 14 Muqattaat letters = 63.4% of 331,259-char corpus |
-| **خريطة الكثافة** — Entropy Heatmap | Shannon entropy per surah | Muqattaat μ = 4.042 vs 3.982 bits/char (+0.060 Δ) |
-| **الحمض النووي** — PCA Structural DNA | Eigenvector segregation | Centroid distance = **1.3651σ** (2.73× significance threshold) |
-| **الدورية المكانية** — Spatial FFT | Periodic signal detection | Nun (ن) at **16.97σ**, period = entire corpus (335,623 chars) |
-
----
-
-## 📄 License & Attribution
-
-Designed and Engineered by **Yousef Ali | J. Servo LLC (2026)**
-[www.jservo.com](https://www.jservo.com)
+Designed and built by **Yousef Ali, J. Servo LLC** (2026) · [www.jservo.com](https://www.jservo.com)

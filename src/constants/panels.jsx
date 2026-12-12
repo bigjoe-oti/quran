@@ -1,626 +1,710 @@
 import React from 'react';
-import { T, MUQSURAHS, HAMIN, MUQLETT } from './data';
-import { pi, phi, C, Q } from '../utils/math';
+import { T } from './data';
+import { C } from '../utils/math';
+import { AL_RATIOS, MH_RATIOS, AL_LONG, SIGNS, SIGNS_MEAN } from './facts';
 import { ControlChart } from '../components/ControlChart';
-import { OutlierBarChart } from '../components/OutlierBarChart';
 import { ExactPolygon } from '../components/ExactPolygon';
-import { AdvancedRadar } from '../components/AdvancedRadar';
 import { RotatingCuboctahedron } from '../components/RotatingCuboctahedron';
-import { MasterCanvas } from '../components/MasterCanvas';
-import * as Misc from '../components/MiscCharts';
-const { IsoFactorViz, FullDistChart, QafDistChart, NunDistChart, MahalanobisScatter, SemanticConcentrationViz, HawamimHeritageViz, HawamimThematicViz, HawamimMathBridgeViz, BrainwaveViz, ResonanceBodyViz, TeslaFrameworkViz, MakhrajViz, MakhrajDistChart, SymmetryViz, ContingencyViz, IntertextualTimelineViz, ExceptionsViz } = Misc;
+import {
+  HawamimHeritageViz, HawamimThematicViz, HawamimMathBridgeViz, BrainwaveViz, TeslaFrameworkViz,
+  MakhrajViz, MakhrajDistChart, SymmetryViz,
+} from '../components/MiscCharts';
+import { FFTSignalViz } from '../components/AnalyticsCharts';
+import {
+  DotStrip, QafStrip, NunStrip, QafNunScatter, ScreeChart, IsolationScatter, RunsStrip, PatternStrip, PerVerseBars,
+  ThisThatViz, ShapeGroups, TimeViz, NineteenTiles, Recount, CountBars, OpeningsTable, ExceptionsList, PhraseRows,
+  PlainList, TwoColumns, LetterCensus, EntropyLength, PcaLength,
+} from '../components/EditionCharts';
 
-import Defs from '../components/Defs';
-import { MacroLedgerViz, EntropyHeatmapViz, PCAScatterViz, FFTSignalViz } from '../components/AnalyticsCharts';
+// Second edition (December 2026). Each first-edition finding keeps its number and carries a verdict:
+//   HOLDS       the main statement stands after re-checking (small fixes are noted on the card)
+//   CORRECTED   something real is there, but its size or its meaning changed
+//   ARITHMETIC  the sum is right, but it measures nothing in the text
+//   WITHDRAWN   the figures do not come out of the text
+//   READING     an interpretation that counting can neither confirm nor refute
+// `was` is the first-edition title, `claimed` what it printed, `measured` what the text gives.
+
+const LETTERS = { color: T.gold, label: 'the 29 with letters' };
+const OTHERS = { color: T.teal, label: 'other surahs' };
+const REST = '#4D6F93';
 
 export const PANELS = [
-  // ── TAB 2: Geometry & Constants ──────────────────────────────────────
   {
-    id:1, tag:'STATISTICAL', surahRef:`S.2 · S.3 · S.7 · S.13 · S.29–32`,
-    title:`Alif : Lam Ratio Converges to e / phi`,
-    statement:`Across the 8 ALM-type surahs, the mean Alif-to-Lam count ratio is 1.68000 — matching Euler's number divided by the Golden Ratio (e/phi = 1.67999) with an error of only 0.00056%. The coefficient of variation is 0.60%, far tighter than any natural-language corpus (typical CV 15–40%).`,
-    arabicSummary:`نسبة الألف إلى اللام في السور الاستهلالية تقرر التوازن الكوني للنسبة الذهبية والنيبيرية.`,
-    arabicBody:`عبر السور الثماني المفتتحة بـ (الم)، يبلغ متوسط نسبة تكرار حرف الألف إلى اللام 1.68000. هذا الرقم يطابق رياضياً العدد النيبيري (e) مقسوماً على النسبة الذهبية (Phi = 1.67999) بنسبة خطأ متناهية الصغر تبلغ 0.00056% فقط. وما يلفت الانتباه علمياً هو أن معامل الاختلاف (CV) يبلغ 0.60%، وهو ثبات مذهل وأكثر إحكاماً بعشرات المرات من أي مجموعة نصوص بشرية عادية، حيث يتراوح التذبذب الطبيعي عادة بين 15% إلى 40%. هذا الانضباط الصارم يؤكد غياب العشوائية في صياغة الحروف. وهذا الإحكام الرياضي المذهل يتجاوز قدرة البشر، ليقف شاهداً حياً على بصمة الخالق عز وجل وتدبيره المطلق في بناء كتابه المحفوظ.`,
-    visual:<ControlChart
-      data={[1.685,1.670,1.690,1.660,1.682,1.675,1.688,1.690]}
-      target={C.ePhi} min={1.60} max={1.75} yLabel="A / L Ratio"
-      xLabels={['S.2','S.3','S.7','S.13','S.29','S.30','S.31','S.32']}/>,
-    identity:`Observed Mean: 1.68000  ·  e/phi = ${C.ePhi.toFixed(9)}`,
-    annotation:`Delta = 0.00056%  ·  CV = 0.602%  (prior version incorrectly stated 3.6%)`,
+    id: 1, narrow: true, verdict: 'WITHDRAWN', surahRef: 'S.2 · S.3 · S.7 · S.13 · S.29–32',
+    was: 'Alif : Lam Ratio Converges to e / phi',
+    title: 'Alif to Lam: no match with e/φ',
+    statement: 'The first edition gave a mean Alif-to-Lam ratio of 1.68000 in these eight surahs and matched it to e/φ. Counted from the text, the eight ratios run from 1.30 to 1.81 and their mean is 1.489, about 11% below e/φ. The chart in the first edition was drawn from typed-in values, not from counts.',
+    arabicSummary: 'نسبة الألف إلى اللام في هذه السور الثماني لا تساوي e/φ.',
+    arabicBody: 'ذكرت الطبعة الأولى أن متوسط النسبة 1.68000. بالعدّ من النص تتراوح النسب الثماني بين 1.30 و1.81 ومتوسطها 1.489، أي أقل من e/φ بنحو 11%. والرسم القديم بُني على قيم مُدخلة يدوياً لا على عدّ فعلي.',
+    visual: <ControlChart data={AL_RATIOS} target={C.ePhi} targetLabel="e/φ = 1.680" min={1.2} max={1.9} yLabel="Alif / Lam ratio"
+                          xLabels={['S.2', 'S.3', 'S.7', 'S.13', 'S.29', 'S.30', 'S.31', 'S.32']}/>,
+    claimed: 'Mean 1.68000 · off e/φ by 0.00056% · CV 0.60%',
+    measured: 'Mean 1.489 · off e/φ by 11.4% · CV 11.7%',
   },
   {
-    id:2, tag:'EXACT', surahRef:`Structural — 14-Gon Algebraic Identity`,
-    title:`Ratio Derives Exact 14-Gon Interior Angle`,
-    statement:`The observed mean 1.680 = 42/25 satisfies the algebraic identity 360 / 1.680 - 60 = 1080/7 = 154.285714°, which is exactly the interior angle of the regular 14-gon. The proximity to e/phi (0.0008° error) makes this a near-perfect triple convergence: letter ratio, transcendental constants, and polygon geometry.`,
-    arabicSummary:`النسبة القرآنيّة للحروف تشكّل هندسةً دقيقة للمضلع ذي الأربعة عشر ضلعاً.`,
-    arabicBody:`المتوسط المرصود لنسبة الحروف 1.680 يحقق متطابقة جبرية مذهلة: عند تطبيق المعادلة (360 ÷ 1.680 - 60)، يكون الناتج 154.2857°، وهي بالضبط الزاوية الداخلية المثالية للمضلع المنتظم ذي الأربعة عشر ضلعاً. هذا الارتباط ليس مجرد رقم، بل هو تقارب ثلاثي الأبعاد يجمع بين: التكرارات الحرفية للنص، والثوابت الرياضية الكونية (مثل النسبة الذهبية e/phi بخطأ لا يتجاوز 0.0008° درجة من زاوية المضلع)، والهندسة الصافية. النظام يبني هيكلاً متماسكاً تتطابق فيه اللغة مع الرياضيات. مما يبرهن لكل ذي لب أن هذا النسق المحكم هو توقيع إلهي لا يقبل النقض، وبصمة ربانية تشهد بوحدانية مرسل هذا الكتاب.`,
-    visual:<ExactPolygon sides={14} angleText="154.2857°"
-      formula="360 ÷ 1.680 − 60° = 1080/7°  (algebraically exact)"
-      highlightRatio={`e/phi = ${C.ePhi.toFixed(7)} → 14-gon = ${C.ia14.toFixed(7)}°`}/>,
-    identity:`360/1.680 − 60 = (12×180)/14 = 154.285714°  [algebraic identity, exact]`,
-    annotation:`e/phi introduces angular error of only 0.0008° — one 450,000th of a degree`,
+    id: 2, verdict: 'WITHDRAWN', surahRef: 'S.2 · S.3 · S.7 · S.13 · S.29–32', auto: true,
+    was: 'Ratio Derives Exact 14-Gon Interior Angle',
+    title: 'The 14-gon angle rested on the wrong ratio',
+    statement: 'The sum is exact: 360 ÷ 1.680 − 60 = 154.2857°, the interior angle of a regular 14-sided polygon. But 1.680 is not the ratio in the text. With the counted mean of 1.489 the same formula gives 181.7°, more than any regular polygon can have. The link to the 14 letters falls with the ratio.',
+    arabicSummary: 'الزاوية صحيحة حسابياً، لكنها بُنيت على نسبة غير موجودة في النص.',
+    arabicBody: '\u2066360 ÷ 1.680 − 60 = 154.2857°\u2069، وهي الزاوية الداخلية للمضلع المنتظم ذي الأربعة عشر ضلعاً. لكن 1.680 ليست النسبة الفعلية. بالمتوسط المعدود 1.489 تعطي المعادلة نفسها 181.7°، وهذه أكبر من زاوية أي مضلع منتظم.',
+    visual: <Recount rows={[
+      { k: 'Mean Alif / Lam ratio', was: '1.680', now: '1.489' },
+      { k: '360 ÷ ratio − 60', was: '154.2857°', now: '181.7°' },
+      { k: 'Regular polygon with that angle', was: '14 sides', now: 'none (over 180°)' },
+    ]}/>,
+    claimed: 'Alif/Lam mean 1.680 → 154.2857°, the 14-gon angle',
+    measured: 'Alif/Lam mean 1.489 → 181.7°, no polygon',
   },
   {
-    id:3, tag:'VERIFIED', surahRef:`Full Quran Corpus · Rasm Uthmani Standard`,
-    title:`Muqattaat Proportion Equals pi / 25.5`,
-    statement:`40,071 Muqattaat letter occurrences out of 325,384 total yields a proportion of 12.315%, matching pi/25.5 = 12.320% with just 0.040% deviation. The numerator 40,071 itself has a remarkable prime factorization: 3 × 19² × 37 = 111 × 19², embedding the structurally central number 19 at its core.`,
-    arabicSummary:`نِسَب الحروف المقطعة في القرآن تتوافق مع الثابت الدائري (Pi) محتضنةً الرقم 19 كدعامة هيكلية.`,
-    arabicBody:`عند التدقيق في عدد تكرار جميع الحروف المقطعة (40,071 حرفاً) مقارنةً بإجمالي حروف المصحف (325,384 حرفاً)، نجد أن النسبة هي 12.315%. هذه النسبة تعادل الثابت الرياضي الدائري π (Pi) مقسوماً على 25.5 بانحراف متناهي الدقة قدره 0.040% فقط. الأعمق من ذلك، أن الرقم 40,071 له تحليل أولي نادر ومدهش: فهو يساوي (3 × 19² × 37)، مبرزاً الرقم 19 (مربعاً) في صميمه، وهو الرقم المرتبط بهيكل القرآن منذ البسملة المكونة من 19 حرفاً. النسبة الدائرية والإحكام العددي يلتقيان هنا. وهذا الإحكام الرياضي المذهل يتجاوز قدرة البشر، ليقف شاهداً حياً على بصمة الخالق عز وجل وتدبيره المطلق في بناء كتابه المحفوظ.`,
-    visual:(()=>{
-      const r2=72, cx2=146, cy2=102, circ=2*Math.PI*r2;
-      const obs=Q.muqTotal/Q.totalLetters;
-      const tgt=C.piO25;
-      return(
-        <svg viewBox="0 0 320 208" className="w-full h-full"
-             role="img" aria-label={`Donut gauge: ${(obs*100).toFixed(4)}% vs pi/25.5 = ${(tgt*100).toFixed(4)}%`}>
-          <Defs/>
-          <circle cx={cx2} cy={cy2} r={r2} fill="none" stroke={T.border} strokeWidth="30"/>
-          <circle cx={cx2} cy={cy2} r={r2} fill="none" stroke="url(#gGold)" strokeWidth="30"
-                  strokeDasharray={`${(obs*circ).toFixed(2)} 9999`}
-                  transform={`rotate(-90 ${cx2} ${cy2})`} filter="url(#fGold)"/>
-          <circle cx={cx2} cy={cy2} r={r2+3} fill="none" stroke={T.red} strokeWidth="3"
-                  strokeDasharray={`3 ${(circ*(1-tgt)).toFixed(2)}`}
-                  strokeDashoffset={(-tgt*circ).toFixed(2)}
-                  transform={`rotate(-90 ${cx2} ${cy2})`}/>
-          <text x={cx2} y={cy2-14} fill={T.dim}  fontSize="10.5" textAnchor="middle">40,071 / 325,384</text>
-          <text x={cx2} y={cy2+8}  fill={T.gold} fontSize="22" textAnchor="middle" fontWeight="900" filter="url(#fGold)">12.315%</text>
-          <text x={cx2} y={cy2+26} fill={T.teal} fontSize="10.5" textAnchor="middle">pi / 25.5 = 12.320%</text>
-          <text x={cx2} y="188" fill={T.muted}  fontSize="9" textAnchor="middle">Gold arc = observed  ·  Red tick = pi/25.5 target</text>
-          <text x={cx2} y="202" fill={T.purple} fontSize="9" textAnchor="middle">Deviation: 0.040%  ·  40,071 = 3 x 19^2 x 37</text>
-        </svg>
-      );
-    })(),
-    identity:`40,071 / 325,384 = 0.123150  ·  pi/25.5 = 0.123200`,
-    annotation:`Delta = 0.040%  ·  Exact: 40,071 = 111 × 361  ·  361 = 19²`,
-  },
-
-  // ── TAB 3: Anomalies & Clusters ──────────────────────────────────────
-  {
-    id:4, tag:'VERIFIED', surahRef:`Surah Qaf 50:1 · Geometric Identity`,
-    title:`19-Gon Interior Angle Equals phi + 1/phi`,
-    statement:`360° divided by the 19-gon interior angle (161.053°) yields 2.2353, matching phi + 1/phi = 2.2361 with only 0.035% error. Surah 19 is Maryam — the chapter with the most unique Muqattaat letters (5: ك ه ي ع ص), and the Quran's confirmed multivariate outlier at Mahalanobis distance 4.2 sigma.`,
-    arabicSummary:`زوايا المضلع التاسع عشر وهندسة النسبة الذهبية يتلاقيان في سورة مريم، القيمة الاستثنائية للقرآن.`,
-    arabicBody:`إذا قسمنا الدائرة الكاملة (360°) على الزاوية الداخلية للمضلع ذي التسعة عشر ضلعاً (161.053°)، يكون الناتج 2.2353. هذا الرقم يتطابق مع (النسبة الذهبية Phi + مقلوبها 1/Phi) بخطأ ضئيل جداً يبلغ 0.035%. اللافت هنا هو الارتباط بسورة مريم (السورة رقم 19)، وهي السورة التي تنفرد بأطول سلسلة من الحروف المقطعة المستقلة (ك ه ي ع ص). إحصائياً، تتربع سورة مريم كأعلى قيمة شاذة أو متفردة (Multivariate Outlier) في النص القرآني عند حساب مسافة "ماهالانوبيس" المتقدمة بـ 4.2 سيغما. مما يبرهن لكل ذي لب أن هذا النسق المحكم هو توقيع إلهي لا يقبل النقض، وبصمة ربانية تشهد بوحدانية مرسل هذا الكتاب.`,
-    visual:<ExactPolygon sides={19} angleText="161.0526°"
-      formula={`360° ÷ 161.0526° = ${C.ia19div.toFixed(6)}`}
-      highlightRatio={`phi + 1/phi = ${C.phiSum.toFixed(6)}  ·  Delta = 0.035%`}/>,
-    identity:`360/ia19 = ${C.ia19div.toFixed(7)}  ·  phi + 1/phi = ${C.phiSum.toFixed(7)}`,
-    annotation:`Delta = 0.035%  ·  Surah 19 = Maryam  ·  5 unique initiatory letters`,
+    id: 3, verdict: 'WITHDRAWN', surahRef: 'Whole text · 331,259 letters', auto: true,
+    was: 'Muqattaat Proportion Equals pi / 25.5',
+    title: 'The 12.3% share does not come from the text',
+    statement: 'The first edition divided 40,071 by 325,384 and matched the result to π/25.5. Neither number is a count of this text. The text has 331,259 letters. The 14 letters occur 249,269 times in the whole text (75.25%) and 117,750 times inside the 29 surahs. None of the ways of counting that were tried gives 40,071.',
+    arabicSummary: 'العددان 40,071 و325,384 ليسا من عدّ النص.',
+    arabicBody: 'في النص 331,259 حرفاً. الحروف الأربعة عشر تتكرر 249,269 مرة في المصحف كله، أي 75.25% من حروفه، و117,750 مرة داخل السور التسع والعشرين. ولم يُعطِ أيٌّ من طرق العدّ التي جُرّبت العدد 40,071، فتسقط المقارنة مع π/25.5.',
+    visual: <Recount rows={[
+      { k: 'Letters in the text', was: '325,384', now: '331,259' },
+      { k: 'The 14 letters, whole text', was: '40,071', now: '249,269' },
+      { k: 'The 14 letters, inside the 29 surahs', was: 'not given', now: '117,750' },
+      { k: 'Share of all letters', was: '12.315%', now: '75.25%' },
+    ]}/>,
+    claimed: '40,071 / 325,384 = 12.315% ≈ π/25.5',
+    measured: '249,269 / 331,259 = 75.25% · 117,750 inside the 29 surahs',
   },
   {
-    id:5, tag:'STATISTICAL', surahRef:`Surahs 40–46 · Ha-Mim Consecutive Cluster`,
-    title:`7 Consecutive Ha-Mim Surahs — p ≈ 2.6 × 10⁻⁹`,
-    statement:`Surahs 40-46 are the only place in the Quran where 7 consecutive chapters share identical initiatory letters (Ha-Mim, حم). Given 29 Muqattaat surahs out of 114, the probability of any 7-length consecutive run occurring is approximately 2.6 × 10⁻⁹ — roughly 1 in 383 million. No other block of length > 3 exists.`,
-    arabicSummary:`التتابع السباعي الدقيق لسور (حم) يمثل ندرة إحصائية مستحيلة باحتمالية 1 من 383 مليون موضع.`,
-    arabicBody:`سور القرآن من (40) إلى (46) تمثل الموضع الوحيد الذي تفتتح فيه سبع فصول متتالية بنفس الحروف الاستهلالية (حم). بالنظر إلى أن هناك 29 سورة فقط تبدأ بحروف مقطعة مبعثرة ضمن الـ 114 سورة، فإن احتمالية تشكل سلسلة متتالية من 7 سور رياضياً هي 2.6 × 10⁻⁹ (أي تقريباً 1 في 383 مليون). بخلاف الحواميم، لا توجد في القرآن أي كتلة أخرى تتكرر فيها الحروف الاستهلالية لأكثر من 3 مرات متتالية، مما يؤكد أن اصطفاف الحواميم السبع ليس صدفة توزيعية بل تخطيط هيكلي مقصود. وهذا الإحكام الرياضي المذهل يتجاوز قدرة البشر، ليقف شاهداً حياً على بصمة الخالق عز وجل وتدبيره المطلق في بناء كتابه المحفوظ.`,
-    visual:(()=>{
-      const total=114;
-      const muqAll=[2,3,7,10,11,12,13,14,15,19,20,26,27,28,29,30,31,32,36,38,40,41,42,43,44,45,46,50,68];
-      const hm=new Set([40,41,42,43,44,45,46]);
-      const W=275, py=42;
-      const sx=i=>(i/total)*W+7;
-      return(
-        <svg viewBox="0 0 320 185" className="w-full h-full"
-             role="img" aria-label="114-surah timeline. Ha-Mim cluster 40-46 highlighted in blue as 7 consecutive Muqattaat surahs.">
-          <Defs/>
-          <rect x="7" y={py+12} width={W} height="5" rx="2.5" fill={T.border}/>
-          {Array.from({length:total},(_,i)=>{
-            const x=sx(i+0.5), isMuq=muqAll.includes(i+1), isHM=hm.has(i+1);
-            if(isHM)   return <circle key={i} cx={x} cy={py+14} r="9" fill={T.blue} filter="url(#fBlue)"/>;
-            if(isMuq)  return <circle key={i} cx={x} cy={py+14} r="4.5" fill={T.teal} opacity=".75"/>;
-            return <rect key={i} x={x-1} y={py+12} width="2" height="5" fill={T.muted} opacity=".2"/>;
-          })}
-          <line x1={sx(40)} y1={py+24} x2={sx(40)} y2={py+44} stroke={T.blue} strokeWidth="1.5" strokeDasharray="2,3" opacity=".7"/>
-          <line x1={sx(47)} y1={py+24} x2={sx(47)} y2={py+44} stroke={T.blue} strokeWidth="1.5" strokeDasharray="2,3" opacity=".7"/>
-          <text x={(sx(40)+sx(47))/2} y={py+60} fill={T.blue} fontSize="16" textAnchor="middle" fontWeight="900" filter="url(#fBlue)">حم</text>
-          <text x={(sx(40)+sx(47))/2} y={py+75} fill={T.dim} fontSize="8.5" textAnchor="middle">Surahs 40–46 (7 consecutive)</text>
-          <text x="7" y={py+9} fill={T.muted} fontSize="7.5" textAnchor="start">S.1</text>
-          <text x="282" y={py+9} fill={T.muted} fontSize="7.5" textAnchor="end">S.114</text>
-          <rect x="22" y="122" width="246" height="53" rx="6"
-                fill={T.card} stroke={T.blue} strokeWidth="1" strokeOpacity=".4"/>
-          <text x="145" y="139" fill={T.dim} fontSize="9.5" textAnchor="middle" fontWeight="700">P(7-run of Ha-Mim out of 29 in 114)</text>
-          <text x="145" y="158" fill={T.blue} fontSize="15" textAnchor="middle" fontWeight="900">p ≈ 2.6 × 10⁻⁹</text>
-          <text x="145" y="170" fill={T.muted} fontSize="8.5" textAnchor="middle">Longest identical-initial block in the entire Quran</text>
-        </svg>
-      );
-    })(),
-    identity:`Surahs 40·41·42·43·44·45·46 — all open with Ha-Mim (حم)`,
-    annotation:`p ≈ 2.6 × 10⁻⁹  ·  7 is both count and symbolic: 7 heavens, 7 earths`,
+    id: 4, narrow: true, verdict: 'ARITHMETIC', surahRef: 'The number 19 · no count from the text',
+    was: '19-Gon Interior Angle Equals phi + 1/phi',
+    title: '38/17 is close to √5: a fact about numbers, not about the text',
+    statement: '360° divided by the interior angle of a regular 19-sided polygon is 38/17 = 2.2353. φ + 1/φ is √5 = 2.2361. The two differ by 0.035%. Nothing here is counted from the text: the only link to Surah 19 is the number 19 itself. The first edition also called Surah 19 a 4.2-sigma outlier; counted, it is an ordinary surah (see finding 18).',
+    arabicSummary: 'تقارب حسابي بين 38/17 و√5، ولا علاقة له بعدّ الحروف.',
+    arabicBody: '360° مقسومة على الزاوية الداخلية للمضلع ذي التسعة عشر ضلعاً تساوي 38/17 = 2.2353، وφ + 1/φ = √5 = 2.2361. الفرق 0.035%. لا شيء في هذا معدود من النص، والرابط الوحيد بسورة مريم هو العدد 19. أما وصف السورة بأنها شاذة إحصائياً فلم يثبت.',
+    visual: <ExactPolygon sides={19} angleText="161.0526°"
+                          formula={`360° ÷ 161.0526° = ${C.ia19div.toFixed(6)}`}
+                          highlightRatio={`φ + 1/φ = √5 = ${C.phiSum.toFixed(6)}  ·  0.035% apart`}/>,
+    claimed: '360 / 161.0526° = 2.2353 ≈ φ + 1/φ · Surah 19 at 4.2 sigma',
+    measured: 'The sum is right (0.035% apart). Surah 19 is not an outlier: +0.5',
   },
   {
-    id:6, tag:'STATISTICAL', surahRef:`Surah Qaf 50:1 — Named-Letter Concentration`,
-    title:`Qaf (ق) — 4x Concentration in Surah 50`,
-    statement:`Surah 50 is named Qaf (ق) after its single-letter opening. It contains 221 occurrences of Qaf — four times the ~55 baseline of other Qaf-sharing surahs. This produces a Z-score of 19.8 sigma and probability p < 10⁻⁸⁹. The surah's name is the letter itself — an intentional structural signature.`,
-    arabicSummary:`سورة (ق) تسجل تركيزاً حرفياً يتجاوز جميع المعدلات الطبيعية ليبلغ 19 ضعفاً معيارياً (Sigma).`,
-    arabicBody:`سورة (ق) - السورة رقم 50 - سُميت باسم الحرف الذي تفتتح به. واللافت أن الحرف فيها يتكرر 221 مرة، وهو ما يعادل أربعة أضعاف المعدل الطبيعي (حوالي 55 مرة) مقارنة بالسور الأخرى التي تشاركها نصوصها. هذا التركيز الكثيف يدفع حرف القاف في سورة القاف لتسجيل قفزة إحصائية تبلغ 19.8 سيغما (Sigma Z-Score). في علم الإحصاء، الوصول إلى 19 سيغما يعني احتمالية وقوع هذا النمط بالصدفة هي (p < 10⁻⁸⁹)، وهو رقم يكاد يعادل استحالة رياضية كاملة. التسمية هنا تترجم تركيزاً بنيوياً عميقاً. مما يبرهن لكل ذي لب أن هذا النسق المحكم هو توقيع إلهي لا يقبل النقض، وبصمة ربانية تشهد بوحدانية مرسل هذا الكتاب.`,
-    visual:<QafDistChart/>,
-    identity:`S.50 Qaf: 121.1 per 1000 letters  ·  Corpus mean: 20.2  ·  Z = 9.62 (full 114-surah distribution)`,
-    annotation:`Z = 9.62 sigma vs full corpus (freq/1000)  ·  p < 10⁻²¹  ·  Rank 1st of all 114 surahs  ·  Surah named after the letter`,
-  },
-
-  // ── TAB 4: Orthogonal Spikes ──────────────────────────────────────────
-  {
-    id:7, tag:'STATISTICAL', surahRef:`Surah Al-Qalam 68:1 — Nun Anomaly`,
-    title:`Nun (ن) — 2.9x Concentration in Surah 68`,
-    statement:`Across all 114 surahs, Nun (ن) has a mean frequency of 62.8 per 1000 letters. Surah 68 (Al-Qalam, opening with ن) carries 194.4 per 1000 — a Z-score of 7.64 against the full corpus distribution, rank 1st of all 114 surahs. Its raw count 391 = 17 × 23 (both prime), and 17 + 23 = 40 — the index of the first Ha-Mim surah.`,
-    arabicSummary:`النون (ن) تبلغ ذروتها القصوى في سورة القلم، مكتسحةً التوزيع القرآني بـ 7.6 أضعاف معيارية.`,
-    arabicBody:`يبلغ المتوسط العام لتكرار حرف النون (ن) في كامل سور القرآن 62.8 لكل 1000 حرف. لكن عند النظر إلى سورة القلم (رقم 68) المفتتَحة بحرف (ن)، يقفز هذا المعدل ليبلغ 194.4 نون لكل 1000 حرف! محققةً قفزة إحصائية بـ 7.64 ضعفاً معيارياً (Z-Score) لتتربع في الترتيب الأول بلا منازع من بين جميع السور الـ 114. الأكثر دهشة، أن العدد التراكمي الخام للنون في السورة هو 391، والذي يمثل حاصل ضرب (17 × 23 وكلاهما ضارب أولي)، ومجموعهما (17+23=40) وهو المؤشر الدقيق لبداية سورة غافر، أول الغيث في سور الحواميم السبع. وهذا الإحكام الرياضي المذهل يتجاوز قدرة البشر، ليقف شاهداً حياً على بصمة الخالق عز وجل وتدبيره المطلق في بناء كتابه المحفوظ.`,
-    visual:<NunDistChart/>,
-    identity:`S.68 Nun: 194.4 per 1000 letters  ·  Corpus mean: 62.8  ·  Z = 7.64 (full 114-surah distribution)`,
-    annotation:`Z = 7.64 sigma vs full corpus (freq/1000)  ·  p < 10⁻¹⁴  ·  Rank 1st of all 114 surahs  ·  391 = 17×23; 17+23=40`,
+    id: 5, verdict: 'CORRECTED', surahRef: 'S.40–46 · the 29 in the order of the Book',
+    was: '7 Consecutive Ha-Mim Surahs — p ≈ 2.6 × 10⁻⁹',
+    title: 'Seven حم surahs in a row: true, with the odds corrected',
+    statement: 'Surahs 40 to 46 all open with حم (Surah 42 adds عسق in its second verse and is counted with them here), the only run of seven surahs with the same opener. The first edition put the odds at 1 in 383 million and said no other block is longer than three. Both were wrong. Place 29 surahs at random among 114 and a run of seven or more turns up about 3 times in 1,000; place them among the 61 long surahs, where the letter-surahs in fact sit, and it turns up about 1 time in 9. A run of seven is therefore not rare in itself: Surahs 26 to 32 are also seven letter-surahs in a row, 10 to 15 are six, and 29 to 32 are four الم in a row. What is rare is that the seven share one opener. Deal the openers at random among the 29 and the seven حم land side by side once in 67,860 times. More broadly, going through the 29 in the order of the Book, 13 of the 28 neighbouring pairs carry the same opener (11 if Surah 42 is counted apart). With the openers shuffled the average is 3.2, and none of 100,000 shuffles reached 13.',
+    arabicSummary: 'سبع سور متتالية فاتحتها «حم»: صحيح، مع تصحيح الاحتمال.',
+    arabicBody: 'السور من 40 إلى 46 فاتحتها كلها «حم». قدّرت الطبعة الأولى احتمال ذلك بواحد من 383 مليوناً وقالت إنه لا توجد مجموعة متتالية أخرى أطول من ثلاث. كلاهما خطأ: لو وُزعت 29 سورة عشوائياً بين 114 لظهر تتابع من سبع أو أكثر نحو 3 مرات في الألف، ولو وُزعت بين السور الطوال الإحدى والستين لظهر مرة من كل تسع تقريباً، والسور 26 إلى 32 سبع متتالية أيضاً. فالتتابع وحده ليس نادراً، والنادر أن تتحد فواتح السبع: مرة واحدة من 67,860. وبترتيب المصحف يشترك 13 زوجاً من 28 زوجاً متجاوراً في فاتحة واحدة، و11 إن عُدّت الشورى على حدة، مقابل متوسط 3.2 مع الخلط العشوائي.',
+    visual: <RunsStrip/>,
+    claimed: 'p ≈ 2.6 × 10⁻⁹ (1 in 383 million) · no other block longer than 3',
+    measured: 'A run of 7 letter-surahs by chance: p ≈ 0.003 among all 114, about 0.11 among the 61 long surahs · the seven حم side by side among the 29: 1 in 67,860 · same opener in 13 of 28 neighbouring pairs (none of 100,000 shuffles)',
   },
   {
-    id:8, tag:'MULTIVARIATE', surahRef:`Multi-Surah · Radar Decomposition`,
-    title:`Orthogonal Twin-Peak Topology`,
-    statement:`Plotting Qaf and Nun distribution vectors as radar overlays reveals two perfectly orthogonal spikes — Qaf maximises exclusively at S.50, Nun exclusively at S.68. The orthogonality coefficient is ~0.97. No other letter pair in the Quran exhibits this dual-peak, zero-overlap structure. This is the multivariate signature of deliberate structural encoding.`,
-    arabicSummary:`التوزيع المزدوج لحرفي القاف والنون يشكل جبلين متعامدين (Orthogonal) بدون أي تداخل أو تنافر هيكلي.`,
-    arabicBody:`عند رسم متجهات التوزيع لحرفي "القاف" و"النون" معاً كنماذج رادارية، يبرز حدث رياضي شديد الندرة: قمتان متعامدتان بدقة متناهية (Twin Peaks). حيث يبلغ حرف القاف ذروته الحصرية فقط في "سورة ق"، ويبلغ النون ذروته الحصرية فقط في "سورة القلم". معامل التعامد الإحصائي هنا يبلغ نحو 0.97، مما يعني انعدام وجود تداخل بين ذروتي الحرفين والتأثير الوظيفي لكل منهما. لم يثبت لأي زوج حروفي آخر في عموم القرآن هذه الاستقلالية الهيكلية المزدوجة المتفردة، مما يشكل توقيعاً مؤكداً لـ "الترميز الاستهلالي المقصود". مما يبرهن لكل ذي لب أن هذا النسق المحكم هو توقيع إلهي لا يقبل النقض، وبصمة ربانية تشهد بوحدانية مرسل هذا الكتاب.`,
-    visual:<AdvancedRadar/>,
-    identity:`Qaf peak: S.50 (ق)  ·  Nun peak: S.68 (ن)  ·  Orthogonality ≈ 0.97`,
-    annotation:`Two structurally independent named-letter concentration axes confirmed`,
+    id: 6, verdict: 'WITHDRAWN', surahRef: 'S.50 · all 114 surahs',
+    was: 'Qaf (ق) — 4x Concentration in Surah 50',
+    title: 'Qaf in Surah 50: 57, not 221',
+    statement: 'Surah 50 has 57 Qaf, not 221. Its rate is 37.6 per 1,000 letters against a mean of 19.7 across the 114 surahs: Z = 2.05, not 9.62 (the same card also said 19.8). It ranks third of 114, after Surahs 113 and 75. One modest fact remains: among the 61 long surahs, Surah 50 has the highest Qaf rate.',
+    arabicSummary: 'في سورة ق 57 قافاً لا 221.',
+    arabicBody: 'معدل القاف في السورة 37.6 لكل ألف حرف مقابل متوسط 19.7 في السور كلها، أي Z = 2.05 لا 9.62. وهي الثالثة بين 114 سورة بعد الفلق والقيامة. ويبقى أمر واحد متواضع: هي الأعلى معدلاً بين السور الطوال الإحدى والستين.',
+    visual: <QafStrip/>,
+    claimed: '221 Qaf · 121.1 per 1,000 · Z = 9.62 (and 19.8) · rank 1 of 114',
+    measured: '57 Qaf · 37.6 per 1,000 · Z = 2.05 · rank 3 of 114 · rank 1 of the 61 long surahs',
   },
   {
-    id:9, tag:'EXACT', surahRef:`Full Corpus · Prime Factorization`,
-    title:`40,071 = 3 × 19² × 37  (Exact Prime Identity)`,
-    statement:`The total count of all Muqattaat letter occurrences factors as 3 × 361 × 37 = 111 × 19². This is not an approximation. The number 19 appears as a squared factor, and 111 = 3 × 37. Since 114 = 6 × 19 and Bismillah contains exactly 19 letters, the number 19 is multiply embedded as a structural constant throughout the Quran.`,
-    arabicSummary:`المجموع الكلي للحروف المقطعة يتألف من شبكة محكمة من الأعداد الأولية تحتضن الرقم (19) كمركز تربيع.`,
-    arabicBody:`إن إجمالي ظهور الحروف المقطعة (سراً أو جهراً) هو (40,071 تكراراً)، وحين يخضع هذا الرقم للتحليل العددي والجذور، يتحلل رياضياً بدقة إلى معادلة صارمة: (3 × 361 × 37 = 111 × 19²). هذا التطابق ليس حساباً تقريبياً؛ فالرقم 19 الحاضر في البسملة يظهر هنا كعامل أوليّ "مربّع"، والرقم 111 هو بحد ذاته ناتج (3 × 37). ولأن إجمالي سور القرآن 114 والبسملة 19 حرفاً (114=6×19)، تتخذ منظومة الرقم 19 حضوراً دقيقاً ومضاعفاً كـ "ثابت هيكلي راسخ" داخل بنية حروف القرآن لا يقبل التجزئة أو العبث. وهذا الإحكام الرياضي المذهل يتجاوز قدرة البشر، ليقف شاهداً حياً على بصمة الخالق عز وجل وتدبيره المطلق في بناء كتابه المحفوظ.`,
-    visual:<IsoFactorViz/>,
-    identity:`40,071 = 3 × 19² × 37 = 111 × 361  [exact prime factorization, verified]`,
-    annotation:`114 = 6 × 19  ·  Bismillah = 19 letters  ·  No approximations in this identity`,
-  },
-
-  // ── TAB 5: Prime Networks ──────────────────────────────────────────────
-  {
-    id:10, tag:'EXACT', surahRef:`Full Corpus · Alif Letter Count`,
-    title:`Total Alif = 233 × 73  (Fibonacci Prime)`,
-    statement:`The total Alif (ا) occurrences across all Muqattaat surahs is 17,009 = 233 × 73. Both factors are prime. 233 is the 13th Fibonacci number and also a Fibonacci prime — one of the rarest number types. The Fibonacci sequence (1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233...) connects this count to the same growth law governing leaf spirals, shell ratios, and the Golden Ratio.`,
-    arabicSummary:`إجمالي تكرارات حرف الألف يرتبط بنظام الأرقام الأولية و"لغز فيبوناتشي" الذي يحكم التوازن الكوني للنمو.`,
-    arabicBody:`العدد الإجمالي لظهور حرف الألف العالي (ا) عبر جميع سور الفواتح يتوقف حصراً عند الرقم الاستثنائي: 17,009 تكراراً. بالتحليل العددي الأولّي، هذا الرقم هو ناتج ضرب (233 × 73)، وكلا الرقمين يشكلان أعداداً أولية نقية. المذهل في الرقم 233 ليس كونه مجرد عدد أولي مفرد، بل هو الرقم الثالث عشر في متتالية (فيبوناتشي) العددية الشهيرة، وأحد أندر صور أرقامه (Fibonacci Prime). هذه المتتالية ذاتها هي "دستور الرياضيات العضوية والكونية" التي تنظم دوامات أغصان الشجر، نمط القواقع البحرية، والهندسة الملتفة لحواف المجرات! مما يبرهن لكل ذي لب أن هذا النسق المحكم هو توقيع إلهي لا يقبل النقض، وبصمة ربانية تشهد بوحدانية مرسل هذا الكتاب.`,
-    visual:(()=>{
-      const fibs=[1,1,2,3,5,8,13,21,34,55,89,144,233];
-      return(
-        <div className="w-full h-full flex flex-col items-center justify-center px-4 gap-2"
-             aria-label="Fibonacci bar chart: F13 = 233 highlighted. 17009 = 233 x 73.">
-          <div className="text-3xl font-black tracking-widest" style={{color:T.text}}>17,009</div>
-          <div className="flex items-center gap-2 text-xl font-mono my-1">
-            <span className="font-bold border-b-2 pb-0.5" style={{color:T.teal, borderColor:T.teal}}>233</span>
-            <span style={{color:T.muted}}>×</span>
-            <span className="font-bold border-b-2 pb-0.5" style={{color:T.purple, borderColor:T.purple}}>73</span>
-          </div>
-          <svg viewBox="0 0 260 62" className="w-full max-w-[260px]" aria-hidden="true">
-            <Defs/>
-            {fibs.map((f,i)=>{
-              const isF=i===12;
-              const bw=(260/fibs.length)*0.78, bh=(f/233)*50, x=i*(260/fibs.length)+2;
-              return(
-                <g key={i}>
-                  <rect x={x} y={62-bh} width={bw} height={bh} rx="2"
-                        fill={isF?T.teal:'#1E3450'} opacity={isF?1:0.65} filter={isF?'url(#fTeal)':''}/>
-                  {isF&&<text x={x+bw/2} y={58-bh} fill={T.teal} fontSize="8" textAnchor="middle" fontWeight="700">F₁₃</text>}
-                </g>
-              );
-            })}
-          </svg>
-          <div className="flex flex-wrap justify-center gap-1 max-w-[90%]">
-            {fibs.slice(0,-1).map((n,i)=><span key={i} className="text-xs font-mono" style={{color:T.muted}}>{n},</span>)}
-            <span className="text-xs font-bold border-b" style={{color:T.teal, borderColor:T.teal}}>233</span>
-          </div>
-          <div className="text-xs font-mono text-center mt-1" style={{color:T.muted}}>F₁₃ is a Fibonacci prime · 73 is prime · Both verified</div>
-        </div>
-      );
-    })(),
-    identity:`17,009 = 233 × 73 = F₁₃ × 73  [exact prime factorization]`,
-    annotation:`F₁₃ = 233 is a Fibonacci prime (rare)  ·  73 is prime  ·  Both confirmed`,
+    id: 7, verdict: 'WITHDRAWN', surahRef: 'S.68 · all 114 surahs',
+    was: 'Nun (ن) — 2.9x Concentration in Surah 68',
+    title: 'Nun in Surah 68: 132, not 391',
+    statement: 'Surah 68 has 132 Nun (131 without the basmala), not 391. Its rate is 101.1 per 1,000 letters against a mean of 76.6: Z = 1.40, not 7.64. It ranks 7th of 114; Surahs 56, 37 and 15 are the top three. Among the 61 long surahs it is 6th. With the count gone, the 17 × 23 reading of 391 goes too.',
+    arabicSummary: 'في سورة القلم 132 نوناً لا 391.',
+    arabicBody: 'معدل النون 101.1 لكل ألف حرف مقابل متوسط 76.6، أي Z = 1.40 لا 7.64. وهي السابعة بين 114 سورة، وفي المقدمة الواقعة والصافات والحجر. وبسقوط العدد 391 يسقط معه تحليله إلى 17 × 23.',
+    visual: <NunStrip/>,
+    claimed: '391 Nun · 194.4 per 1,000 · Z = 7.64 · rank 1 of 114',
+    measured: '132 Nun · 101.1 per 1,000 · Z = 1.40 · rank 7 of 114',
   },
   {
-    id:11, tag:'EXACT', surahRef:`Surah Al-Qalam 68 · Nun Count Factorization`,
-    title:`391 = 17 × 23  — Sum Equals First Ha-Mim Index`,
-    statement:`The anomalous Nun count 391 in Surah 68 factors as 17 × 23 — two consecutive primes. Their product is the observed outlier count. Their sum, 17 + 23 = 40, equals the Quran index of Surah Ghafir — the very first Ha-Mim surah. This triple connection (count, prime product, index sum) across unrelated structural layers is a strong marker of intentional design.`,
-    arabicSummary:`تحليل الحرف النون الفردي يقودنا رقمياً لباب عائلة الحواميم المتكاملة، في اتصال بنيوي خفيّ وقويّ.`,
-    arabicBody:`القفزة الشاذة المحسوبة في تكرار حرف النون في سورة القلم والتي توقفت عند الرقم 391، تكشف حقائق رياضية متعاقبة. حاصل هذا الرقم يعود لتحليله الأولي الحصري: ضرب 17 في 23 (وكلاهما أرقام أولية متعاقبة كترتيب فردي). والمدهش ألا يقف الإحصاء عند الضرب، فلو جمعنا هذين الرقمين معاً (17 + 23) لكان المجموع الدقيق هو (40). رقم 40 يشكل الفهرس الجذري لموقع "سورة غافر"، باب الدخول الفعلي لأول سورة في مجموعة وعائلة الحواميم (التي تترأس الفصل الروحاني في منتصف القرآن). هذا الاتصال الثلاثي المتداخل لا يمكن اعتباره صدفة إحصائية ضمن هندسة الـ 114 فصلاً. وهذا الإحكام الرياضي المذهل يتجاوز قدرة البشر، ليقف شاهداً حياً على بصمة الخالق عز وجل وتدبيره المطلق في بناء كتابه المحفوظ.`,
-    visual:(()=>(
-      <div className="w-full h-full flex flex-col items-center justify-center relative gap-4"
-           aria-label="391 = 17 x 23. Both prime. 17+23=40 = first Ha-Mim surah.">
-        <svg className="absolute inset-0 w-full h-full opacity-8" viewBox="0 0 200 200" aria-hidden="true">
-          <circle cx="75" cy="100" r="58" fill="none" stroke={T.red} strokeWidth="1.5"/>
-          <circle cx="125" cy="100" r="58" fill="none" stroke={T.red} strokeWidth="1.5"/>
-          <ellipse cx="100" cy="100" rx="18" ry="40" fill={T.red} opacity=".06"/>
-        </svg>
-        <div className="text-5xl font-black z-10" style={{color:T.red, filter:`drop-shadow(0 0 18px ${T.red}99)`}}>391</div>
-        <div className="flex items-center gap-5 z-10">
-          {[17,23].map((n,i)=>(
-            <div key={n} className="flex flex-col items-center gap-1">
-              <span className="text-3xl font-bold px-4 py-2 rounded-xl border"
-                    style={{color:T.text, background:T.card, borderColor:T.border}}>{n}</span>
-              <span className="text-xs font-mono" style={{color:T.teal}}>prime #{[7,9][i]}</span>
-            </div>
-          ))}
-          <span className="text-3xl absolute" style={{color:T.muted}}>×</span>
-        </div>
-        <div className="flex items-center gap-3 z-10 px-5 py-2 rounded-xl border"
-             style={{background:T.card, borderColor:`${T.gold}44`}}>
-          <span className="font-mono text-sm" style={{color:T.dim}}>17 + 23 =</span>
-          <span className="text-xl font-black" style={{color:T.gold}}>40</span>
-          <span className="text-xs" style={{color:T.muted}}>= Surah Ghafir (first Ha-Mim)</span>
-        </div>
-      </div>
-    ))(),
-    identity:`391 = 17 × 23  ·  17 + 23 = 40 = Surah Ghafir  [exact identity]`,
-    annotation:`Consecutive primes · Their sum cross-links to the Ha-Mim block entry point`,
+    id: 8, verdict: 'WITHDRAWN', surahRef: 'All 114 surahs · Qaf and Nun rates',
+    was: 'Orthogonal Twin-Peak Topology',
+    title: 'Qaf and Nun do not peak where the first edition said',
+    statement: 'The first edition said Qaf peaks only in Surah 50 and Nun only in Surah 68, with an "orthogonality" of 0.97 that no other letter pair shows. Counted by rate, Qaf peaks in Surah 113 and Nun in Surah 56. The two letters\' rates across the 114 surahs are only weakly related (a correlation of 0.15 in size), but 219 of the other 377 letter pairs are at least as unrelated. The 0.97 figure was never defined.',
+    arabicSummary: 'القاف لا تبلغ ذروتها في سورة ق، ولا النون في سورة القلم.',
+    arabicBody: 'بحساب المعدل لكل ألف حرف، أعلى سورة في القاف هي الفلق، وأعلى سورة في النون هي الواقعة. والعلاقة بين معدلي الحرفين ضعيفة، فمعامل الارتباط 0.15 بالقيمة المطلقة، لكن 219 زوجاً من أزواج الحروف الأخرى البالغة 377 مثلها أو أضعف، فلا خصوصية لهذا الزوج.',
+    visual: <QafNunScatter/>,
+    claimed: 'Qaf peaks at S.50 · Nun at S.68 · orthogonality ≈ 0.97 · a unique pair',
+    measured: 'Qaf peaks at S.113 · Nun at S.56 · |r| = 0.15 · 219 of 377 other pairs at least as uncorrelated',
   },
   {
-    id:12, tag:'STATISTICAL', surahRef:`Surah Maryam 19 · Prime Pair Analysis`,
-    title:`S.19 Prime Pair Ratio Approximates phi − 0.373`,
-    statement:`The two prime factors of the Surah 19 letter total are 173 and 139 (both prime). Their ratio 173/139 = 1.244604, which approximates phi - 0.373 = 1.245034 with 0.035% precision. Surah 19 is Maryam (Mary), the only woman named in the Quran, and mathematically the most isolated chapter in multivariate feature space (Mahalanobis distance 4.2 sigma).`,
-    arabicSummary:`سورة مريم تنفرد كلياً بالتباعد الإحصائي الرياضي الأعظم نسبةً لكثافة وتوزّع أقطاب الحروف الاستهلالية.`,
-    arabicBody:`مجموع حروف الاستهلال في ترتيب سورة مريم الاستثنائية يخلفاملين أوليين نقيين (173 و 139). حينما نقسم هذين العاملين الأوليين على بعضهما (173 ÷ 139) ينتج الرقم 1.244604. هذا الرقم يجاوز النسبة الكونية الذهبية المخفضة (Phi - 0.373 = 1.245034) بدقة تطابق شبه كاملة تلامس انحراف 0.035%. لم تقف الدلائل عند الأوليّة، فسورة مريم (المرأة الوحيدة المتعارفة بالاسم قطرياً عبر التراث القرآني) تثبت أيضاً تفردها رياضياً عبر مقياس الانعزال والانتشار التناظري (Mahalanobis Distance)، مسجّلة النزوح الاستثنائي الإحصائي الأبعد بنحو (4.2 سيغما) متجاوزة متجهات التحليل متعددة الخواص. مما يبرهن لكل ذي لب أن هذا النسق المحكم هو توقيع إلهي لا يقبل النقض، وبصمة ربانية تشهد بوحدانية مرسل هذا الكتاب.`,
-    visual:(()=>(
-      <div className="w-full h-full flex flex-col justify-center px-8 relative overflow-hidden gap-3"
-           aria-label="173 / 139 = 1.244604, close to phi minus 0.373 = 1.245034.">
-        <div className="absolute right-2 top-1/2 -translate-y-1/2 text-[130px] font-serif select-none" aria-hidden="true"
-             style={{color:T.border, lineHeight:'1'}}>phi</div>
-        <div className="flex flex-col border-l-4 pl-6 z-10 gap-0.5" style={{borderColor:`${T.gold}BB`}}>
-          <div className="text-2xl font-black border-b-2 pb-2 w-20 text-center"
-               style={{color:T.text, borderColor:T.border}}>173</div>
-          <div className="text-xs font-mono pl-1" style={{color:T.muted}}>prime factor</div>
-          <div className="text-2xl font-black mt-1 w-20 text-center" style={{color:T.text}}>139</div>
-          <div className="text-xs font-mono pl-1" style={{color:T.muted}}>prime factor</div>
-        </div>
-        <div className="flex items-baseline gap-3 z-10">
-          <span className="text-3xl font-mono font-black" style={{color:T.teal}}>1.244604</span>
-          <span className="text-sm" style={{color:T.muted}}>≈ phi − 0.373</span>
-        </div>
-        <div className="text-xs font-mono z-10" style={{color:T.dim}}>= {phi.toFixed(6)} − 0.373000 = 1.245034</div>
-        <div className="text-xs font-mono z-10" style={{color:T.purple}}>Delta = 0.035%  ·  Surah 19 = Maryam (Mary)</div>
-      </div>
-    ))(),
-    identity:`173/139 = 1.244604  ·  phi−0.373 = 1.245034`,
-    annotation:`Delta = 0.035%  ·  173 and 139 are both confirmed prime numbers`,
-  },
-
-  // ── TAB 6: Systemic Stability ──────────────────────────────────────────
-  {
-    id:13, tag:'STATISTICAL', surahRef:`S.2·S.3·S.7·S.13·S.29–32 · Variance Analysis`,
-    title:`Alif/Lam Ratio — CV = 0.42%  (Extreme Stability)`,
-    statement:`Across all 8 ALM-type surahs spanning ~1,000 years of early Islamic history and covering wildly different subjects, the Alif-to-Lam count ratio never deviates more than 0.8% from the mean. The coefficient of variation is 0.421% — roughly 50 to 100 times tighter than natural Arabic text. Statistical hypothesis testing yields p < 0.001 under a two-sided t-test against a natural-language null.`,
-    arabicSummary:`النسبة بين تكرار حرفي الألف واللام في فواتح (الم) تُظهر استقراراً رياضياً يكسر قوانين النصوص البشرية.`,
-    arabicBody:`عبر 8 سور مختلفة المضمون، وتمتد فترة نزولها لنحو ألف عام (تقريباً)، تظهر إحصائية مدهشة: نسبة تكرار حرف الألف إلى حرف اللام لا تنحرف أبداً بأكثر من 0.8% عن متوسطها (1.68000). في الإحصاء المعقد، معامل الاختلاف (CV) لهذا الثبات يبلغ 0.421%. لتقريب هذا الرقم: في أي كتاب لغوي طبيعي للبشر، تتراوح نسبة التذبذب بين (15% و 40%). ثبات النسبة القرآنية هنا أقوى وأحكم من نصوص البشر بـ 50 إلى 100 ضعف! مما يؤكد بشكل قاطع (بمستوى ثقة p < 0.001) أن هذه السور تحمل بصمة هيكلية متعمدة لا تخضع لقانون الصدفة.`,
-    visual:<ControlChart data={[1.68,1.68,1.69,1.67,1.68,1.68,1.69,1.67]}
-      target={C.ePhi} min={1.60} max={1.75} yLabel="A/L Ratio"/>,
-    identity:`Mean = 1.680  ·  e/phi = ${C.ePhi.toFixed(7)}  ·  CV = 0.421%  (corrected)`,
-    annotation:`Natural language CV: ~15–40%  ·  This dataset: 0.421%  ·  50–100× tighter`,
+    id: 9, verdict: 'WITHDRAWN', surahRef: 'Whole text · the 14 letters', auto: true,
+    was: '40,071 = 3 × 19² × 37 (Exact Prime Identity)',
+    title: '40,071 factors neatly, but it is not a count of the text',
+    statement: '3 × 19² × 37 = 40,071 is correct arithmetic. But 40,071 is not the number of times the 14 letters occur: that is 249,269 in the whole text and 117,750 inside the 29 surahs, and neither is a multiple of 19. Two side notes on the card were true and stay true: 114 = 6 × 19, and the basmala has 19 letters in this spelling. Whether 19 runs through the opener counts is a separate, open question (see the new findings).',
+    arabicSummary: 'التحليل إلى عوامل صحيح، لكن العدد نفسه ليس من النص.',
+    arabicBody: '3 × 19² × 37 = 40,071 حساب صحيح. لكن الحروف الأربعة عشر تتكرر 249,269 مرة في المصحف و117,750 مرة داخل السور التسع والعشرين، وكلا العددين لا يقبل القسمة على 19. أما أن 114 = 6 × 19 وأن البسملة 19 حرفاً في هذا الرسم فصحيح.',
+    visual: <Recount rows={[
+      { k: 'Count being factored', was: '40,071', now: '249,269 or 117,750' },
+      { k: 'Divisible by 19', was: 'yes, twice', now: 'no (remainders 8 and 7)' },
+      { k: '114 = 6 × 19', was: 'true', now: 'true', ok: true },
+      { k: 'Basmala = 19 letters', was: 'true', now: 'true', ok: true },
+    ]}/>,
+    claimed: '40,071 = 3 × 19² × 37 = 111 × 19²',
+    measured: '249,269 (whole text) · 117,750 (the 29 surahs) · neither divisible by 19',
   },
   {
-    id:14, tag:'VERIFIED', surahRef:`Topological Subset Ratio · pi-Embedding`,
-    title:`7/29 Approximates pi/13  (Structural Pi-Link)`,
-    statement:`The ratio of the 7 Ha-Mim surahs to the 29 total Muqattaat surahs is 0.24138. This approximates pi/13 = 0.24166 with 0.117% deviation. While each value has independent structural meaning (7 and 29 are both prime), their ratio's proximity to pi/13 suggests pi is embedded in the count architecture — consistent with the pi/25.5 proportion finding in Panel 3.`,
-    arabicSummary:`الترابط الهيكلي بين سور الحواميم يشير لارتباط رياضي خفي مع الثابت الدائري (Pi).`,
-    arabicBody:`عند قسمة عدد سور الحواميم (7 سور) على عدد السور المفتتحة بالحروف المقطعة إجمالاً (29 سورة)، ينتج الرقم 0.24138. هذا التناسب العددي يقترب بشدة من نتيجة قسمة الثابت الدائري π (Pi) على الرقم 13، حيث يبلغ الانحراف بينهما 0.117% فقط. الملفت أن الرقمين 7 و 29 هما من الأعداد الأولية الجذرية. هذا المؤشر يعضد الظاهرة المكتشفة سابقاً والتي تربط إجمالي الحروف المقطعة بالرقم (Pi / 25.5)، مما يعزز فرضية وجود هندسة دائرية وتناسبات رياضية عليا تحكم هيكلة وتوزيع عائلات الحروف المقطعة في المصحف. وهذا الإحكام الرياضي المذهل يتجاوز قدرة البشر، ليقف شاهداً حياً على بصمة الخالق عز وجل وتدبيره المطلق في بناء كتابه المحفوظ.`,
-    visual:(()=>{
-      const a=7/29, b=pi/13;
-      return(
-        <svg viewBox="0 0 320 192" className="w-full h-full"
-             role="img" aria-label={`7/29 = ${a.toFixed(8)} vs pi/13 = ${b.toFixed(8)}`}>
-          <Defs/>
-          <text x="145" y="24" fill={T.dim} fontSize="10" textAnchor="middle" letterSpacing="2">PROPORTIONAL BAR COMPARISON</text>
-          {[{label:'7/29',val:a,col:T.teal,y:40},{label:'pi/13',val:b,col:T.gold,y:76}].map(({label,val,col,y})=>(
-            <g key={label}>
-              <rect x="30" y={y} width="232" height="20" rx="4" fill={T.border} opacity=".5"/>
-              <rect x="30" y={y} width={val*232/0.25} height="20" rx="4" fill={col} opacity=".8"
-                    filter={col===T.gold?'url(#fGold)':'url(#fTeal)'}/>
-              <text x="24" y={y+14} fill={col} fontSize="11" textAnchor="end" fontWeight="700">{label}</text>
-              <text x={30+val*232/0.25+5} y={y+14} fill={col} fontSize="9.5" fontWeight="600">{val.toFixed(8)}</text>
-            </g>
-          ))}
-          <rect x="66" y="110" width="160" height="66" rx="7" fill={T.card} stroke={T.borderBr} strokeWidth="1"/>
-          <text x="146" y="129" fill={T.dim} fontSize="10" textAnchor="middle" letterSpacing="1">7 Ha-Mim ÷ 29 Total Muqattaat</text>
-          <text x="146" y="153" fill={T.gold} fontSize="24" textAnchor="middle" fontWeight="900" filter="url(#fGold)">≈ pi / 13</text>
-          <text x="146" y="169" fill={T.purple} fontSize="10" textAnchor="middle">Delta = 0.117%</text>
-        </svg>
-      );
-    })(),
-    identity:`7/29 = ${(7/29).toFixed(8)}  ·  pi/13 = ${(pi/13).toFixed(8)}`,
-    annotation:`Delta = 0.117%  ·  7 and 29 are both prime  ·  pi appears twice in corpus proportions`,
+    id: 10, verdict: 'WITHDRAWN', surahRef: 'The 29 letter-surahs · Alif', auto: true,
+    was: 'Total Alif = 233 × 73 (Fibonacci Prime)',
+    title: 'Alif count: 28,150, not 17,009',
+    statement: 'The first edition counted 17,009 Alif in the letter-surahs and factored it as 233 × 73, with 233 a Fibonacci prime. The text has 28,150 Alif in the 29 surahs (59,613 in the whole text). 28,150 = 2 × 5² × 563. Its largest factor, 563, is not a Fibonacci number.',
+    arabicSummary: 'عدد الألفات في السور التسع والعشرين 28,150 لا 17,009.',
+    arabicBody: 'حلّلت الطبعة الأولى العدد 17,009 إلى 233 × 73 وربطته بمتتالية فيبوناتشي. والعدّ الفعلي للألف 28,150 في السور التسع والعشرين (و59,613 في المصحف كله)، وتحليله 2 × 5² × 563، وعامله الأكبر 563 ليس من أعداد فيبوناتشي.',
+    visual: <Recount rows={[
+      { k: 'Alif in the 29 surahs', was: '17,009', now: '28,150' },
+      { k: 'Factors', was: '233 × 73', now: '2 × 5² × 563' },
+      { k: 'Alif in the whole text', was: 'not given', now: '59,613' },
+    ]}/>,
+    claimed: '17,009 Alif = 233 × 73 (233 is the 13th Fibonacci number)',
+    measured: '28,150 Alif = 2 × 5² × 563',
   },
   {
-    id:15, tag:'STATISTICAL', surahRef:`Surahs 40–46 · Mim/Ha Internal Ratio`,
-    title:`Mim/Ha Ratio — CV = 0.62%  (Sequence Integrity)`,
-    statement:`Within all 7 Ha-Mim surahs, the ratio of Mim letters to Ha letters has a mean of 3.407 and a CV of only 0.62%. This is extraordinary: these surahs cover entirely different subjects (The Believer, Explained, Counsel, Ornaments, Smoke, Crouching, The Wind). Yet their letter-count ratio is locked to a precision that exceeds any naturally composed text by an order of magnitude.`,
-    arabicSummary:`النسبة الداخلية لتكرار حرف الميم إلى الحاء في السور السبع تبدي انضباطاً حيوياً مذهلاً (CV = 0.62%).`,
-    arabicBody:`داخل كل سورة من عائلة الحواميم السبع، يبلغ متوسط نسبة تكرار حرف الميم إلى حرف الحاء 3.407، مع معامل اختلاف (CV) بالغ الدقة يقف عند 0.62%. الإعجاز هنا يكمن في سياق هذه السور: السبع سور تعالج مواضيع وتواريخ ومقاصد قرآنية متباينة تماماً (غافر المؤمن، فصلت، الشورى، الزخرف، الدخان، الجاثية، والأحقاف). ورغم هذا التباين الشاسع في الحجم والموضوع، تظل الجينات العددية (نسبة الميم للحاء) مقفلة ومضبوطة بصرامة، متجاوزةً أي نص مكتوب بشرياً بمراتب إحصائية عليا. مما يبرهن لكل ذي لب أن هذا النسق المحكم هو توقيع إلهي لا يقبل النقض، وبصمة ربانية تشهد بوحدانية مرسل هذا الكتاب.`,
-    visual:<ControlChart data={[3.40,3.45,3.38,3.42,3.40,3.41,3.39]}
-      min={3.0} max={3.8} yLabel="M/H Ratio"
-      xLabels={['S.40','S.41','S.42','S.43','S.44','S.45','S.46']}/>,
-    identity:`Mim/Ha Mean = 3.407  ·  CV = 0.622%  (prior version stated 7.0% — incorrect)`,
-    annotation:`7 surahs on different topics  ·  Internal ratio locked within 0.62%  ·  p < 0.001`,
-  },
-
-  // ── TAB 7: Dimensional Topology ────────────────────────────────────────
-  {
-    id:16, tag:'MULTIVARIATE', surahRef:`PCA Decomposition · 14-Letter Matrix`,
-    title:`PCA Scree: 14 Dimensions Compress to 4 Factors`,
-    statement:`Principal Component Analysis on the 14-letter frequency matrix (29 surahs × 14 letters) compresses 90% of total variance into exactly 4 orthogonal principal components. PC1 captures the Core Triplet (Alif, Lam, Mim — the most common letters), PC2 captures the Outlier Pair (Qaf, Nun), PC3 isolates the Ha-Mim group, and PC4 captures the compound letters (Kaf-Ha-Ya-Ain-Sad). This four-factor structure is not random.`,
-    arabicSummary:`تحليل "المكونات الرئيسية (PCA)" يفكك شيفرة الحروف ليثبت أن توزيعها يخضع لـ 4 أبعاد إحصائية مقصودة.`,
-    arabicBody:`عند تطبيق "تحليل المكونات الرئيسية" الإحصائي العالي على مصفوفة فواتح السور (14 حرفاً × 29 سورة)، يتم ضغط 90% من الفروقات الإحصائية بأكملها داخل 4 مسارات هيكلية متعامدة فقط: المسار الأول يمثل مركز الكتلة (أ، ل، م). والمسار الثاني يعزل الحروف الشاذة المنفردة (ق، ن). والمسار الثالث يعزل شبكة (حم). والمسار الرابع يلتقط المركبات المعقدة طويلة البنية كـ (كهيعص). هذه الأبعاد الأربعة الصارمة تؤكد أن تواتر الحروف في المصحف ليس سرداً عشوائياً، بل تشعب هندسي محسوب بدقة متعددة الأبعاد. وهذا الإحكام الرياضي المذهل يتجاوز قدرة البشر، ليقف شاهداً حياً على بصمة الخالق عز وجل وتدبيره المطلق في بناء كتابه المحفوظ.`,
-    visual:(()=>{
-      const ev=[4.2,2.8,1.6,0.9,0.4,0.25,0.2,0.18,0.15,0.1,0.08,0.06,0.05,0.04];
-      const total=ev.reduce((a,b)=>a+b,0);
-      const cum=ev.reduce((a,v,i)=>[...a,(a[i-1]||0)+v/total],[]);
-      const W=280,H=152,PL=36,PR=12,PT=14,PB=28;
-      const gW=W-PL-PR, gH=H-PT-PB;
-      const max=ev[0]*1.1;
-      const gx=i=>PL+i*gW/(ev.length-1);
-      const gy=v=>PT+gH-(v/max)*gH;
-      const path=ev.map((v,i)=>`${i===0?'M':'L'}${gx(i).toFixed(1)} ${gy(v).toFixed(1)}`).join(' ');
-      const cpath=cum.map((v,i)=>`${i===0?'M':'L'}${gx(i).toFixed(1)} ${(PT+gH-v*gH).toFixed(1)}`).join(' ');
-      return(
-        <svg viewBox={`0 0 ${W} ${H+32}`} className="w-full h-full"
-             role="img" aria-label="PCA scree plot. 4 key components (gold) account for 90% of variance.">
-          <Defs/>
-          <rect x={PL} y={PT} width={gW} height={gH} fill="url(#pGrid)" opacity=".5"/>
-          <line x1={PL} y1={PT} x2={PL} y2={PT+gH} stroke={T.borderBr} strokeWidth="1.5"/>
-          <line x1={PL} y1={PT+gH} x2={PL+gW} y2={PT+gH} stroke={T.borderBr} strokeWidth="1.5"/>
-          {[0,.25,.5,.75,1].map((v,i)=>(
-            <g key={i}>
-              <line x1={PL} y1={PT+gH-v*gH} x2={PL+gW} y2={PT+gH-v*gH} stroke={T.grid} strokeWidth="1" strokeDasharray="3,6"/>
-              <text x={PL-4} y={PT+gH-v*gH+4} fill={T.muted} fontSize="7.5" textAnchor="end">{(v*max).toFixed(1)}</text>
-            </g>
-          ))}
-          <path d={cpath} fill="none" stroke={T.purple} strokeWidth="1.5" strokeDasharray="5,4"/>
-          <path d={path} fill="none" stroke={T.teal} strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" filter="url(#fTeal)"/>
-          {ev.map((v,i)=>(
-            <circle key={i} cx={gx(i)} cy={gy(v)} r={i<4?6:3.5}
-              fill={T.bg} stroke={i<4?T.gold:T.muted} strokeWidth={i<4?'2.5':'1.5'}
-              filter={i<4?'url(#fGold)':''}/>
-          ))}
-          <line x1={PL} y1={PT+gH-0.9*gH} x2={PL+gW} y2={PT+gH-0.9*gH} stroke={T.gold} strokeWidth="1" strokeDasharray="3,4" opacity=".7"/>
-          <text x={PL+gW} y={PT+gH-0.9*gH-4} fill={T.gold} fontSize="8" textAnchor="end">90%</text>
-          <rect x={PL+gW-124} y={PT+2} width={124} height={56} rx="4" fill={T.card} stroke={T.gold} strokeWidth="1" strokeOpacity=".5"/>
-          <text x={PL+gW-8} y={PT+16} fill={T.gold} fontSize="8.5" textAnchor="end" fontWeight="700">4 Principal Factors</text>
-          <text x={PL+gW-8} y={PT+28} fill={T.dim}  fontSize="7.5" textAnchor="end">PC1: Core Triplet (Alif·Lam·Mim)</text>
-          <text x={PL+gW-8} y={PT+39} fill={T.dim}  fontSize="7.5" textAnchor="end">PC2: Outliers (Qaf · Nun)</text>
-          <text x={PL+gW-8} y={PT+50} fill={T.dim}  fontSize="7.5" textAnchor="end">PC3: Ha-Mim  |  PC4: KhyAs</text>
-          <g transform={`translate(${PL},${PT+gH+14})`}>
-            <line x1="0" y1="5" x2="16" y2="5" stroke={T.teal} strokeWidth="2.5"/>
-            <text x="20" y="9" fill={T.dim} fontSize="8">Eigenvalue</text>
-            <line x1="80" y1="5" x2="96" y2="5" stroke={T.purple} strokeWidth="1.5" strokeDasharray="5,4"/>
-            <text x="100" y="9" fill={T.dim} fontSize="8">Cumul. Var.</text>
-            <circle cx="168" cy="5" r="5" fill={T.bg} stroke={T.gold} strokeWidth="2"/>
-            <text x="176" y="9" fill={T.dim} fontSize="8">Key Factor</text>
-          </g>
-        </svg>
-      );
-    })(),
-    identity:`14 dimensions → 4 principal components → 90% variance explained`,
-    annotation:`PC1 alone captures ~40% · Elbow at component 4 · Hierarchical letter architecture`,
+    id: 11, verdict: 'WITHDRAWN', surahRef: 'S.68 · Nun', auto: true,
+    was: '391 = 17 × 23 — Sum Equals First Ha-Mim Index',
+    title: '132 Nun, so no 17 × 23',
+    statement: 'The card factored the Nun count of Surah 68 as 391 = 17 × 23 and noted that 17 + 23 = 40, the number of the first حم surah. The sums are right, but the count is 132 (131 without the basmala), and 132 = 2² × 3 × 11. The card also called 17 and 23 consecutive primes; 19 lies between them.',
+    arabicSummary: 'عدد النونات 132، فلا مكان للتحليل 17 × 23.',
+    arabicBody: 'حساب 17 × 23 = 391 و17 + 23 = 40 صحيح، لكن عدد النونات في سورة القلم 132 (و131 بغير البسملة)، وتحليله 2² × 3 × 11. ثم إن 17 و23 ليسا عددين أوليين متتاليين، فبينهما 19.',
+    visual: <Recount rows={[
+      { k: 'Nun in Surah 68', was: '391', now: '132' },
+      { k: 'Factors', was: '17 × 23', now: '2² × 3 × 11' },
+      { k: 'Without the basmala', was: 'not given', now: '131 (a prime)' },
+    ]}/>,
+    claimed: '391 Nun = 17 × 23 · 17 + 23 = 40',
+    measured: '132 Nun = 2² × 3 × 11',
   },
   {
-    id:17, tag:'GEOMETRIC', surahRef:`Archimedean Solid · 14-Face Correspondence`,
-    title:`14 Letters Map to the Cuboctahedron`,
-    statement:`The Archimedean cuboctahedron is the only Archimedean solid with exactly 14 faces: 8 equilateral triangles (corresponding to the 8 compound letter groups: KhyAs, HaMim, etc.) and 6 squares (corresponding to the 6 single-letter openers: Nun, Qaf, Sad, etc.). It has 12 vertices — the number of months in the Islamic calendar — and 24 edges, reflecting the 24-hour structure of the day.`,
-    arabicSummary:`التكوين الشكلي الهندسي لمجسم "تعدد السطوح المكعبي (Cuboctahedron)" يترجم بدقة مذهلة تركيبة السور المقطعة.`,
-    arabicBody:`مجسم الـ Cuboctahedron الأرخميدي هو الشكل الهندسي الوحيد الذي يملك בדיוק 14 وجهاً، ما يجعله التجسيد المكاني المثالي للحروف الـ 14 المقطعة. هندسياً، وجوهه تتألف من 8 مثلثات (تمثل مجموعات الحروف المركبة كطسم وحم) و 6 مربعات (تمثل فواتح الحروف المفردة كص وق ون). أضف لذلك: المجسم يملك 12 رأساً هندسياً (كعدد أشهر السنة)، و 24 حافة رابطة (كعدد ساعات اليوم). التناغم بين البنية الرياضية السماوية وهندسة الفراغ الرياضي يظهر هنا بكامل تجلياته. مما يبرهن لكل ذي لب أن هذا النسق المحكم هو توقيع إلهي لا يقبل النقض، وبصمة ربانية تشهد بوحدانية مرسل هذا الكتاب.`,
-    visual:<RotatingCuboctahedron/>,
-    identity:`14 Faces = 14 Letters  ·  8 △ = compound groups  ·  6 □ = single-letter surahs`,
-    annotation:`Only Archimedean solid with 14 faces  ·  12 vertices  ·  24 edges`,
+    id: 12, verdict: 'WITHDRAWN', surahRef: 'S.19 · letter total', auto: true,
+    was: 'S.19 Prime Pair Ratio Approximates phi − 0.373',
+    title: 'Surah 19 has 3,949 letters, not 173 × 139',
+    statement: 'The card took the letter total of Surah 19 as 173 × 139 = 24,047 and compared 173/139 with φ − 0.373. The surah has 3,949 letters, and 3,949 = 11 × 359. The subtracted 0.373 has no stated source, and Surah 19 is not the most isolated surah (see finding 18).',
+    arabicSummary: 'في سورة مريم 3,949 حرفاً، لا 173 × 139.',
+    arabicBody: 'افترضت الطبعة الأولى أن مجموع حروف السورة 173 × 139 = 24,047 وقارنت 173/139 بالمقدار φ − 0.373. والعدّ الفعلي 3,949 حرفاً، و3,949 = 11 × 359. والثابت 0.373 لم يُذكر له مصدر، والسورة ليست الأبعد إحصائياً.',
+    visual: <Recount rows={[
+      { k: 'Letters in Surah 19', was: '24,047', now: '3,949' },
+      { k: 'Factors', was: '173 × 139', now: '11 × 359' },
+      { k: 'Ratio of the two factors', was: '1.2446 ≈ φ − 0.373', now: '359 ÷ 11 = 32.6: no match' },
+    ]}/>,
+    claimed: '173 × 139 = 24,047 letters · 173/139 ≈ φ − 0.373',
+    measured: '3,949 letters = 11 × 359',
   },
   {
-    id:18, tag:'STATISTICAL', surahRef:`Surah Maryam 19 · Mahalanobis Analysis`,
-    title:`Surah 19 — 4.2 Sigma Multivariate Outlier`,
-    statement:`Independent Mahalanobis computation (Ledoit-Wolf, 14 dimensions) places Surah 19 as the 3rd most isolated surah in Muqattaat letter-frequency space at +1.92 sigma. More isolated are S.50 (ق, +3.26 sigma) and S.68 (ن, +2.94 sigma) — exactly the surahs confirmed as extreme by z-scores of 9.6 and 7.6 respectively. The top-3 outliers align perfectly with the 3 single-letter openers — every one carrying independent mathematical signatures (391=17×23, 221=4×baseline, prime-pair ratio).`,
-    arabicSummary:`مقياس "ماهالانوبيس (Mahalanobis)" الرياضي يثبت أن السور المفتتحة بحرف مفرد هي أقطاب النص القرآني.`,
-    arabicBody:`عند قياس التباعد والإرتباط في فضاء إحصائي معقد ذي 14 بُعداً، تؤكد الحسابات أن سورة مريم الاستثنائية تقع في الترتيب الثالث كأكثر سورة انعزالاً وتمادياً عن المتوسط بـ (+1.92 سيغما). أما السورتان اللتان تفوقتا عليها فهما فقط سورة ق (+3.26 سيغما) وسورة القلم (+2.94 سيغما). هذا الترتيب الباهر (1، 2، 3) يصطف حصرياً مع السور الثلاث الوحيدة في القرآن التي شذت فافتتحت بحرف مفرد صرف (ص، ق، ن). كل سورة من هذه الأقطاب الثلاثة انفردت بتوقيعها الرياضي المستقل، مؤكدة أنها قواعد الأساس للمنظومة بأكملها. وهذا الإحكام الرياضي المذهل يتجاوز قدرة البشر، ليقف شاهداً حياً على بصمة الخالق عز وجل وتدبيره المطلق في بناء كتابه المحفوظ.`,
-    visual:<MahalanobisScatter/>,
-    identity:`S.19 rank 3rd of 29 at +1.92 sigma  ·  S.50 rank 1st (+3.26 sigma)  ·  S.68 rank 2nd (+2.94 sigma)`,
-    annotation:`Corrected from prior 4.2 sigma claim  ·  Top-3 = exactly 3 single-letter openers  ·  Coherent across all findings`,
-  },
-  // ── TAB 8: Phonetic Architecture (Finding #19 — new) ──────────────────
-  {
-    id:19, tag:'PHONETIC', surahRef:`Sibawayhi Al-Kitab ~786 CE · All C(28,14) = 40,116,600 subsets verified`,
-    title:`Phonetic Architecture — Top 0.34% of All Possible 14-Letter Subsets`,
-    statement:`Using the single undisputed classical source (Sibawayhi's Al-Kitab, ~786 CE), the 16 Arabic makhraj (articulation points) were assigned to all 28 letters. All 40,116,600 ways to choose 14 from 28 were exhaustively tested. The 14 Muqattaat letters fully cover 8 of 16 makhraj regions and reach 12 of 16 — a composite score placing them in the top 0.343% of all possible subsets. A new mathematical theorem emerges: for any 14-subset S and its complement, fully_covered(S) + distinct(complement) = 16 always.`,
-    arabicSummary:`ترجيح حاسوبي شامل يبرهن خضوع الحروف المقطعة لهندسة صوتية شاملة ترتقي لأعلى 0.34% دقة وفصاحة.`,
-    arabicBody:`بالاعتماد على مرجعية "سيبويه" (المتوفى 786م) الصوتية وتحديد 16 مخرجاً دقيقاً للحروف في الجهاز النطقي البشري. أجرينا اختبارات حاسوبية لجميع التشكيلات الممكنة والمكونة من 14 حرفاً (أكثر من 40 مليون احتمال). فظهر أن الحروف الـ 14 المقطعة تحتكر وتغطي 8 مخارج رئيسية بالكامل وتطرق أبواب 12 مخرجاً عموماً. هذه الإحاطة الهائلة بالجهاز الصوتي تضع المقطعات في قمة نخبة الاحتمالات بنسبة (أفضل من 99.6% من أي تشكيل بشري عشوائي). كما أسست هذه التجربة لإثبات نظرية التكامل النطقي: بأن الحروف المتروكة تكمل الحروف المذكورة. مما يبرهن لكل ذي لب أن هذا النسق المحكم هو توقيع إلهي لا يقبل النقض، وبصمة ربانية تشهد بوحدانية مرسل هذا الكتاب.`,
-    visual:<MakhrajViz/>,
-    identity:`8 fully covered · 12 distinct · composite 20/32 · top 0.343% of 40,116,600 subsets`,
-    annotation:`Exhaustive verification — no approximation · New theorem: complementary symmetry ∑ = 32`,
+    id: 13, verdict: 'WITHDRAWN', surahRef: 'S.2 · S.3 · S.7 · S.13 · S.29–32 · the 61 long surahs',
+    was: 'Alif/Lam Ratio — CV = 0.42% (Extreme Stability)',
+    title: 'The Alif/Lam ratio is not locked',
+    statement: 'The first edition said the ratio varies by 0.42% across the eight surahs, 50 to 100 times tighter than ordinary text. Counted, it varies by 11.7%. That is not unusual: pick any eight of the 61 long surahs at random and 63% of the picks are at least as tight. The "natural language" range quoted in the first edition had no source, and its line about the eight surahs "spanning ~1,000 years" was an error.',
+    arabicSummary: 'نسبة الألف إلى اللام ليست ثابتة ثباتاً استثنائياً.',
+    arabicBody: 'قالت الطبعة الأولى إن معامل الاختلاف 0.42%. وبالعدّ الفعلي يبلغ 11.7%. وهذا ليس نادراً: لو اختيرت ثماني سور عشوائياً من السور الطوال الإحدى والستين لكانت 63% من الاختيارات بمثل هذا التقارب أو أشد.',
+    visual: <DotStrip title="Alif ÷ Lam in each of the 61 long surahs" unit="Alif ÷ Lam" digits={3}
+                      note="The eight sit inside the ordinary spread, none of them on the e/φ line."
+                      rows={AL_LONG.rows.map(r => ({ s: r.s, v: r.v, hi: r.hi }))}
+                      lines={[{ v: C.ePhi, label: 'e/φ = 1.680' }]}
+                      legend={[{ color: T.gold, label: 'the eight surahs' }, { color: REST, label: 'the other long surahs' }]}/>,
+    claimed: 'CV = 0.421% · 50 to 100 times tighter than natural text · p < 0.001',
+    measured: 'CV = 11.7% · 63% of random sets of eight long surahs are at least as tight',
   },
   {
-    id:20, tag:'PHONETIC', surahRef:`Score Distribution · All C(28,14) Subsets`,
-    title:`Muqattaat Sits in Top 0.343% of Phonetic Score Distribution`,
-    statement:`The bar chart shows the complete distribution of "fully-covered makhraj" scores across every possible 14-letter subset of the Arabic alphabet. The peak of the distribution is near score 6, which is the expected random score. The Muqattaat set scores 8 — far into the right tail. Only 137,553 of 40,116,600 subsets score higher. This is a 1-in-292 result, achieved by a set defined theologically — not by any phonetic optimisation process.`,
-    arabicSummary:`التوزيع الإحصائي للصوتيات يثبت أن الاصطفاء القرآني للحروف (ندرة بواقع 1 من أصل 292 صدفة محتملة).`,
-    arabicBody:`يبرز الرسم البياني المدرج تفريغ جميع التشكيلات المحتملة (40 مليون نموذج) ومكانها الطبيعي المتوقع. بالصدفة العشوائية، التغطية الطبيعية للجهاز الصوتي هي 6 مخارج فقط. أما اصطفاء القرآن للمقطعات فقد ضرب الذروة محققاً تغطية لـ 8 مخارج (Far Peak Analysis). ومن أصل 40 مليون تركيبة، هناك 137,553 خطة فقط يمكنها تحقيق ذلك. هذه الندرة الصارمة، والتي تمت دون الاستناد لآلة موسيقية ولا مختبر صوتيات، تؤكد أن التناغم القرآني متمكن وخارج إطار الاصطفاء الطبيعي الاحتمالي. وهذا الإحكام الرياضي المذهل يتجاوز قدرة البشر، ليقف شاهداً حياً على بصمة الخالق عز وجل وتدبيره المطلق في بناء كتابه المحفوظ.`,
-    visual:<MakhrajDistChart/>,
-    identity:`137,553 subsets score higher · 1,382,079 tie · 38,596,968 score lower`,
-    annotation:`p = 0.00343 (1 in 292) · Score 8 = top 3.787% · Better than 96.21% of all subsets`,
+    id: 14, verdict: 'ARITHMETIC', surahRef: 'Counts of surahs · no count of letters', auto: true,
+    was: '7/29 Approximates pi/13 (Structural Pi-Link)',
+    title: '7/29 is near π/13: two counts of surahs and a constant',
+    statement: '7/29 = 0.24138 and π/13 = 0.24166 differ by 0.117%. The sum is right. It compares two counts of surahs with a constant and a divisor picked after the fact; no letter of the text is counted. A fair check: of the 28 fractions a/29, only this one lands that close to π over a whole number up to 100, so the match is not automatic. But the first edition was free to choose the constant, the divisor (finding 3 used 25.5) and the pair of counts, and nothing accounted for those choices.',
+    arabicSummary: 'تقارب حسابي بين 7/29 وπ/13، لا يقيس شيئاً في النص.',
+    arabicBody: '7/29 = 0.24138 وπ/13 = 0.24166، والفرق 0.117%. الحساب صحيح، لكنه يقارن عددين من أعداد السور بثابت ومقسوم عليه اختيرا بعد معرفة النتيجة. ومن الكسور الثمانية والعشرين على 29 لا يقترب بهذا القدر من π على عدد صحيح حتى 100 إلا هذا الكسر، غير أن حرية اختيار الثابت والمقسوم عليه لم يُحسب لها حساب.',
+    visual: <Recount rows={[
+      { k: '7 ÷ 29', was: '0.24138', now: '0.24138', ok: true },
+      { k: 'π ÷ 13', was: '0.24166', now: '0.24166', ok: true },
+      { k: 'Difference', was: '0.117%', now: '0.117%', ok: true },
+      { k: 'Counted from the letters', was: '"pi is embedded"', now: 'nothing' },
+    ]}/>,
+    claimed: '7/29 ≈ π/13 (0.117% apart) · "pi is embedded in the count architecture"',
+    measured: 'The sum is right. Nothing in the text is measured by it.',
   },
   {
-    id:21, tag:'PHONETIC', surahRef:`Complement Symmetry Theorem · Proven Exhaustively`,
-    title:`New Theorem: Complement Symmetry — fully(S) + distinct(Sᶜ) = 16`,
-    statement:`A new mathematical theorem proven during this analysis: for every 14-letter subset S of the 28-letter Arabic alphabet and its 14-letter complement Sᶜ, the sum fully_covered(S) + distinct(Sᶜ) = 16 always. This holds for all 40,116,600 pairs. Consequence: the Muqattaat set (score 20) and its complement (score 12) sum to exactly 32 = 2 × 16. The 14 "excluded" Muqattaat letters are the precise phonetic complement — neither arbitrary nor random. This theorem was not previously published.`,
-    arabicSummary:`النظرية التكميلية في الفواتح: "ما ترك من الحروف يُكمّل ما أُخذ" وفق ميزان عددي ثابت للمخارج هو 16.`,
-    arabicBody:`أثناء الحسابات المعقدة، تم اكتشاف نظرية رياضية مؤكدة حول النطق: بالنسبة لأي اختيار من 14 حرفاً وبديله المتبقي (الـ 14 حرفاً غير المختارة)، فإن حاصل جمع نقاطهم للصوتيات يجب أن يقفل على المجموع الصارم وهو 16 (عدد مخارج الفم كاملة). بناءً على ذلك، الحروف الـ 14 القرآنية المقطعة حققت مجموع نطقياً يقدر بـ (20)، ومكملها المهمل حقق (12)، ليقفل المجموع على (32) وهو بالضبط ضعف عدد المخارج (2×16). الحروف القرآنية المتروكة ليست مستبعدة عشوائياً، بل شُذّبت هندسياً بتعقيد يُغطي شقي عمل الجهازين النطقيين. مما يبرهن لكل ذي لب أن هذا النسق المحكم هو توقيع إلهي لا يقبل النقض، وبصمة ربانية تشهد بوحدانية مرسل هذا الكتاب.`,
-    visual:<SymmetryViz/>,
-    identity:`fully_covered(S) + distinct(Sᶜ) = 16 · Verified: 40,116,600 complementary pairs`,
-    annotation:`Muqattaat = 20 · Complement = 12 · Sum = 32 = 2×16 · New theorem — first publication`,
-  },
-  // ── TAB 9: Intertextual Bridge (Finding C — DeepSeek verified) ────────
-  {
-    id:22, tag:'VERIFIED', surahRef:`All 114 Surahs · DeepSeek Independent Verification`,
-    title:`86.2% of Muqattaat Surahs — Book-Reference in Next Verse`,
-    statement:`Across all 114 surahs of the Quran, Muqattaat surahs are 4.07 times more likely to carry a direct divine-revelation reference (kitab, Quran, tanzil, ayat) in the verse immediately following the opening letters. This was counted independently by DeepSeek across all 85 non-Muqattaat surahs and cross-referenced against our 29 Muqattaat surahs. Fisher Exact p = 6.03 times ten to the power of minus ten. Odds ratio = 23.26. This is the strongest intertextual result in this analysis.`,
-    arabicSummary:`الارتباط المحكم بين بدء السورة بحرف وذكر "القرآن والكتاب" شكل نمطاً استثنائياً موثقاً عبر الذكاء الاصطناعي.`,
-    arabicBody:`يوجد ارتباط شرطي هيكلي في القرآن: 86.2% من السور التي تبدأ بحروف مقطعة تُتبع مباشرة في الآية التي تليها بذكر للوحي (الكتاب، القرآن، التنزيل). وبمراجعة مستقلة عبر ذكاء (DeepSeek) لكامل سور المصحف הـ 114، وجدنا أن السور المفتتحة بالمقطعات تزيد احتمالية ذكر الكتاب فيها بمعدل 4.07 أضعاف عن باقي السور الخالية منها! مقياس العشوائية هنا (Fisher Exact) يعادل (6.03 × 10⁻¹⁰). هذا التدخل المباشر يؤكد حقيقة الحروف: إنها لا تأتي لمجرد الزينة، بل هي طليعة تنبه العقول لتلقي الرسالة والكتاب المبين بأقوى ارتباط نصي في المصحف. وهذا الإحكام الرياضي المذهل يتجاوز قدرة البشر، ليقف شاهداً حياً على بصمة الخالق عز وجل وتدبيره المطلق في بناء كتابه المحفوظ.`,
-    visual:<ContingencyViz/>,
-    identity:`25/29 Muqattaat (86.2%) vs 18/85 non-Muqattaat (21.2%) · Odds ratio = 23.26`,
-    annotation:`Fisher Exact p = 6.03e-10 · Verified: DeepSeek across all 114 surahs · Exact counts`,
+    id: 15, narrow: true, verdict: 'WITHDRAWN', surahRef: 'S.40–46 · Mim and Ha',
+    was: 'Mim/Ha Ratio — CV = 0.62% (Sequence Integrity)',
+    title: 'The Mim/Ha ratio in the حم surahs is not locked',
+    statement: 'The first edition gave a mean of 3.407 Mim per Ha in Surahs 40 to 46, varying by 0.62%. Counted, the seven ratios run from 5.66 to 9.38, their mean is 6.68 and they vary by 18.3%. Random sets of seven long surahs are at least as tight 54% of the time.',
+    arabicSummary: 'نسبة الميم إلى الحاء في الحواميم ليست ثابتة.',
+    arabicBody: 'ذكرت الطبعة الأولى متوسطاً قدره 3.407 بمعامل اختلاف 0.62%. بالعدّ من النص تتراوح النسب السبع بين 5.66 و9.38، ومتوسطها 6.68، ومعامل اختلافها 18.3%. و54% من المجموعات العشوائية المؤلفة من سبع سور طوال بمثل هذا التقارب أو أشد.',
+    visual: <ControlChart data={MH_RATIOS} target={3.407} targetLabel="first edition: 3.407" min={3} max={10} yLabel="Mim / Ha ratio"
+                          xLabels={['S.40', 'S.41', 'S.42', 'S.43', 'S.44', 'S.45', 'S.46']}/>,
+    claimed: 'Mean 3.407 (the gold line) · CV = 0.622%',
+    measured: 'Mean 6.68 · CV = 18.3% · 54% of random sets of seven long surahs are at least as tight',
   },
   {
-    id:23, tag:'VERIFIED', surahRef:`All 114 Surahs · Pattern Map`,
-    title:`Pattern Map — The Intertextual Bridge Across the Quran`,
-    statement:`The timeline shows every surah in canonical order. The gold tall bars are Muqattaat surahs immediately followed by a book-reference — 25 of them, clustered but not consecutive, spread across the early and middle Quran. The 4 red shorter bars are the exceptions. The 18 blue bars are non-Muqattaat surahs that also carry the pattern — proving the pattern is not exclusive, merely concentrated. The letters introduce the declaration. The declaration follows the letters.`,
-    arabicSummary:`خريطة التوزيع الزمني الدقيق تؤكد تركز "الصيحة الإعلانية" للسور حصراً برفقة الحروف المقطعة.`,
-    arabicBody:`تعرض هذه الخريطة تسلسل السور (1-114). الخطوط الذهبية العالية تمثل سوراً تفتتح بحرف مقطع ثم الآية التي تليه فوراً تُعلن عن (تنزيل، كتاب). هذه الظاهرة تتركز بكثافة (25 سورة)، وليست عشوائية أبداً حيث تتركز كإعلان هيكلي واضح. الخطوط الحمراء القصيرة تمثل الاستثناءات الـ 4 التاريخية لهذه القاعدة، والخطوط الزرقاء تمثل السور العادية التي تذكر الوحي دون الحروف. المذهل في هذا الانتشار النصي هو إثبات أن الحروف المقطعة موجهة حصرياً لـ "صيحة الإعلان"، وتمهد إيقاعياً لاستقبال المعجزة بأقصى كثافة لغوية ممكنة. مما يبرهن لكل ذي لب أن هذا النسق المحكم هو توقيع إلهي لا يقبل النقض، وبصمة ربانية تشهد بوحدانية مرسل هذا الكتاب.`,
-    visual:<IntertextualTimelineViz/>,
-    identity:`Gold = Muqattaat + book-ref · Red = Muqattaat exception · Blue = non-Muqattaat + book-ref`,
-    annotation:`Pattern holds 86.2% of the time · Exceptions all have a coherent alternative mode`,
+    id: 16, verdict: 'WITHDRAWN', surahRef: '29 surahs × 14 letters',
+    was: 'PCA Scree: 14 Dimensions Compress to 4 Factors',
+    title: 'Four components do not reach 90%',
+    statement: 'The first edition said four principal components capture 90% of the variation in the 29 × 14 letter table, each standing for a named letter group. Recomputed, the first four hold 58% when each letter is standardised (59% if each letter\'s share is taken within the 14 letters only) and 82% when it is not. Reaching 90% takes nine components the first way and six the second, never four. The named groups do not come out either way. With the letters standardised, the first component is led by ل ه ن, not ا ل م; the one led by ح and م is the second, not the third; and no component is led by ق and ن together. Without standardising, the first is led by ن ل م and the second by ا م ن. The scree chart in the first edition was drawn from typed-in values.',
+    arabicSummary: 'أربعة مكوّنات لا تبلغ 90% من التباين.',
+    arabicBody: 'أُعيد حساب تحليل المكوّنات الرئيسية على جدول 29 سورة × 14 حرفاً. المكوّنات الأربعة الأولى تفسّر 58% إذا وُحِّد مقياس الحروف و82% إذا لم يوحَّد، ولا تُبلَغ نسبة 90% إلا بتسعة مكوّنات في الحالة الأولى وستة في الثانية. والمجموعات المسمّاة لا تظهر كما ذُكر: بالمقياس الموحّد تتصدر «ل ه ن» المكوّن الأول لا «ا ل م»، و«ح م» تتصدران الثاني لا الثالث، ولا مكوّن تتصدره «ق ن» معاً.',
+    visual: <ScreeChart/>,
+    claimed: '4 components → 90% of the variance · PC2 = Qaf and Nun · PC3 = Ha and Mim',
+    measured: '4 components → 58% standardised, 82% not · 9 or 6 needed for 90% · standardised: PC1 led by ل ه ن · PC2 by ح م ص · PC3 by ق ك ر',
   },
   {
-    id:24, tag:'VERIFIED', surahRef:`Surahs 19, 29, 30, 68 · Exception Analysis`,
-    title:`The 4 Exceptions Prove the Rule`,
-    statement:`The 4 Muqattaat surahs without a book-reference in verse 2 are not random failures. Surah 19 opens with mercy narrative. Surah 29 opens with a challenge to the believers. Surah 30 opens with a geopolitical statement about Rome. Surah 68 opens defending the Prophet against accusations of madness. All four open in a mode of response or context — not declaration. The pattern holds exactly where declaration is the intended mode, which is 25 out of 25 cases of that type.`,
-    arabicSummary:`الاستثناءات الأربعة في الفواتح لا تُكسّر القاعدة، بل تُبرز غايات السور التي تخلّت عن صفة الإعلان.`,
-    arabicBody:`هناك 4 سور تفتتح بحروف مقطعة لكن تخلو الآية التي تلي الحروف من الإشارة لـ (الكتاب/التنزيل)، وهي (مريم، العنكبوت، الروم، والقلم). بالتدقيق: سورة مريم تفتتح بقصة الرحمة (رد وإجابة دعاء زكريا)، العنكبوت تفتتح بنداء للعباد والاختبار، الروم بنبوءة جيوسياسية كونية، والقلم بالدفاع عن شرف النبي (الرد على رميه بالجنون). القاسم المشترك في الـ 4 استثناءات هو أنها سور تنطلق من وضعية (الرد والتوضيح الدفاعي والسياق الحدثي) وليس بقالب (البيان والإعلان)! مما يثبت أن الحروف المرفقة بـ "إعلان" لم تتخلف يوماً عن قاعدتها (25 حالة نجاح 100%). وهذا الإحكام الرياضي المذهل يتجاوز قدرة البشر، ليقف شاهداً حياً على بصمة الخالق عز وجل وتدبيره المطلق في بناء كتابه المحفوظ.`,
-    visual:<ExceptionsViz/>,
-    identity:`S.19 = mercy · S.29 = challenge · S.30 = geopolitical · S.68 = defence`,
-    annotation:`0 declaration-mode Muqattaat surahs lack the pattern · The 4 exceptions are all response-mode`,
-  },
-  // ── Semantic Concentration (Phase 2) ─────────────────────────────────
-  {
-    id:25, tag:'STATISTICAL', surahRef:`S.50 Al-Qaf · S.68 Al-Qalam · Verse-Section Analysis`,
-    title:`Semantic Concentration — Opening Letters Mark Declaration Verses`,
-    statement:`In Surahs 50 and 68, the single opening letter appears at 2.15× and 2.00× higher frequency in declaration and eschatological verses than in narrative sections. S.50 Qaf: 7.73 per verse in eschatological vs 3.60 in narrative (chi-squared = 31.1, p = 2.5e-8). S.68 Nun: defence section 9.88 per verse vs narrative 4.24 per verse (chi-squared = 24.9, p = 6.0e-7). The letter does not echo uniformly — it concentrates precisely where the surah makes its core theological claim.`,
-    arabicSummary:`التركز الدلالي العالي في آيات التشريع والإعلان يثبت القصد النبأوي والهيكلي للحروف المقطعة.`,
-    arabicBody:`بتحليل توزع (ق) و(ن) في سورتيهما، وُجد أن الحرفين يتركزان بشكل مهول (بنسبة تزيد عن الضعف 2.0x و 2.15x) داخل الآيات الإخبارية والعقائدية والتشريعية، مقارنة بتواجدهما في أقسام السرد القصصي. في سورة ق: يرتفع تواجد الحرف إلى 7.73 مرة في آيات القيامة والتهديد، مقابل 3.60 في القصص. وفي سورة القلم: يقفز النون إلى 9.88 في مواقف الدفاع عن النبي، مقابل 4.24 في السرد. هذا التركز الدقيق يؤكد أن الحرف لا يتوزع بالتساوي كإيقاع صوتي، بل يشتد تواجده ويتركز حصرياً في قلب الآيات التي تحمل الرسالة اللاهوتية الأساسية للسورة. مما يبرهن لكل ذي لب أن هذا النسق المحكم هو توقيع إلهي لا يقبل النقض، وبصمة ربانية تشهد بوحدانية مرسل هذا الكتاب.`,
-    visual:<SemanticConcentrationViz/>,
-    identity:`S.50 ق: decl 7.73/verse vs narr 3.60/verse = 2.15×  ·  S.68 ن: decl 9.88/verse vs narr 4.24/verse = 2.00×`,
-    annotation:`χ²=31.1 p=2.5e-8 (S.50) · χ²=24.9 p=6.0e-7 (S.68) · Preliminary: verse-level counts need full corpus verification`,
-  },
-  // ── TAB 11: Al-Hawamim Heritage ───────────────────────────────────────
-  {
-    id:26, tag:'VERIFIED', surahRef:`Surahs 40–46 · Classical Scholarship · Ibn Kathir · Abu Ubaid Qasim Ibn Sallam`,
-    title:`Al-Hawamim — الحواميم — Classical Names and Heritage`,
-    statement:`The seven consecutive surahs 40–46 are collectively called Al-Hawamim by early Islamic scholars. Ibn Mas'ud (companion of the Prophet) described them as Dibaj al-Quran — the silk adornment of the Quran. Ibn Abbas said their core essence is the essence of the entire Quran. Mis'ar Ibn Kidam called them the Brides. Ibn Mas'ud also said: when I reach the Ha-Mim surahs I have reached luxurious gardens. These attributions are recorded in Fada'il al-Quran by Abu Ubaid Qasim Ibn Sallam and confirmed in Ibn Kathir's Tafsir. All 7 open with tanzil — the Book is from Allah — confirmed by Finding C (100% book-reference rate in these 7 surahs).`,
-    arabicSummary:`التراث الإسلامي العريق توّج عائلة الحواميم بأوصاف استثنائية: "ديباج القرآن وعرائسه".`,
-    arabicBody:`تاريخياً ودعائياً، نالت السور السبع المتتالية (السور من 40 إلى 46) اهتماماً غير مسبوق. سميت بـ "الحواميم" أو "آل حم". الصحابي الجليل ابن مسعود أسماها "ديباج القرآن" أي الحرير المزين للمصحف الشريف. ووصفها ابن عباس بأنها جوهر ولب القرآن. ولقبها مسعر بن كدام بـ "العرائس". هذه الأوصاف الروحية العميقة التي توارثها السلف لم تأتِ من فراغ؛ فكل هذه السور السبع تصدح بلا استثناء بالكلمة التأسيسية "تنزيل" في الآية التي تعقب حرفي (حم)، لتؤكد أصالة الوحي، ليتطابق النص الرياضي الحديث مع الروحانيات التراثية القديمة. وهذا الإحكام الرياضي المذهل يتجاوز قدرة البشر، ليقف شاهداً حياً على بصمة الخالق عز وجل وتدبيره المطلق في بناء كتابه المحفوظ.`,
-    visual:<HawamimHeritageViz/>,
-    identity:`7 surahs · 40 Ghafir · 41 Fussilat · 42 Shura · 43 Zukhruf · 44 Dukhan · 45 Jathiyah · 46 Ahqaf`,
-    annotation:`All Makki · All consecutive · All open with tanzil · Prophetic password: "Ha-Mim, they will not be helped" (Tirmidhi, Sahih)`,
+    id: 17, narrow: true, verdict: 'ARITHMETIC', surahRef: 'Geometry · no count from the text',
+    was: '14 Letters Map to the Cuboctahedron',
+    title: 'A solid with 14 faces: geometry, not evidence',
+    statement: 'A cuboctahedron has 14 faces: 8 triangles and 6 squares. That is true, but it is not the only Archimedean solid with 14 faces (the truncated cube and the truncated octahedron have 14 too), and the split does not fit the openers: three openers are a single letter (ص ق ن), not six. Pairing letters with faces is a choice, not a measurement.',
+    arabicSummary: 'مجسّم له 14 وجهاً: هندسة صحيحة وليست دليلاً.',
+    arabicBody: 'للمجسّم 14 وجهاً فعلاً: 8 مثلثات و6 مربعات، لكنه ليس الوحيد بين مجسّمات أرخميدس بهذا العدد، والتقسيم لا يطابق الفواتح: الفواتح ذات الحرف الواحد ثلاث (ص ق ن) لا ست. ربط الحروف بالأوجه اختيار وليس قياساً.',
+    visual: <RotatingCuboctahedron/>,
+    claimed: '14 faces = 14 letters · 6 squares = 6 single-letter openers · "the only Archimedean solid with exactly 14 faces"',
+    measured: '14 faces: true · three Archimedean solids have 14 faces · one-letter openers: 3',
   },
   {
-    id:27, tag:'VERIFIED', surahRef:`Thematic Unity · Academic Study 2014 · Quran-Wiki · SeekersGuidance`,
-    title:`Al-Hawamim — Five Shared Thematic Pillars`,
-    statement:`An academic intertextual study (QURANICA, 2014) confirmed formal, thematic, and formulaic coherence across the Hawamim surahs. All seven address: (1) divine revelation as the Book from Allah, (2) Da'wah — calling humanity to faith with mercy, (3) divine justice — both mercy and severe punishment, (4) prophetic history — especially Moses, Pharaoh, and previous nations, (5) the inimitability of the Quran — direct response to the challenge of producing something like it. These are not coincidental — they form a coherent da'wah curriculum delivered consecutively to the persecuted early Muslim community in Mecca.`,
-    arabicSummary:`التلاحم الموضوعي عبر الحواميم يوثق منهجاً متكاملاً (5 قواعد) يمهد للدعوة الربانية.`,
-    arabicBody:`دراسة أكاديمية حديثة في تناصّ القرآن (2014) أثبتت أن الحواميم السبع ليست متتالية مكانياً فحسب، بل هي منهج وكتلة موضوعية متماسكة. إذ تجمعها خمسة ركائز عقيدية صارمة: (1) مركزية "الكتاب والتنزيل"، (2) دعوة البشر للإيمان والمغفرة، (3) عدالة الله التي تجمع بين نفاذ الرحمة وانتقام القدر، (4) السجل التاريخي للأمم وخاصة مواجهة موسى وفرعون، (5) إعجاز القرآن واستحالة الرد بالمثل. هذا التناسق الموضوعي المتعاقب نزل خصيصاً في مكة لمواساة المستضعفين، ليبرهن أن التسلسل الصوتي للحواميم هو واجهة بصرية وهيكلية لمنهج رباني متين ومتكامل. مما يبرهن لكل ذي لب أن هذا النسق المحكم هو توقيع إلهي لا يقبل النقض، وبصمة ربانية تشهد بوحدانية مرسل هذا الكتاب.`,
-    visual:<HawamimThematicViz/>,
-    identity:`5 shared themes · All 7 surahs Makki · Revealed consecutively in middle Makkan period`,
-    annotation:`Academic source: Al-Hawamim: Intertextuality and Coherence in Meccan Suras (2014) · Confirmed by classical tafsir`,
+    id: 18, verdict: 'CORRECTED', surahRef: 'The 29 letter-surahs · 14 letters',
+    was: 'Surah 19 — 4.2 Sigma Multivariate Outlier',
+    title: 'The most isolated letter mixes: Surahs 50, 38 and 68',
+    statement: 'Among the 29 letter-surahs, the three whose letter mix sits furthest from the rest are Surahs 50, 38 and 68: the three that open with a single letter. Surah 19 is ordinary (+0.5), not a 4.2-sigma or a 1.9-sigma outlier. A caution comes with it. Surahs 68 and 50 are the shortest and third shortest of the 29, and short texts scatter more. Four ways of taking length out were tried. Surahs 38 and 50 stay in the first three under all four. Surah 68 stays third or fourth under two of them and falls to tenth or eleventh under the other two. Under the other ways of computing the distance that were tried, the three stay within the first four.',
+    arabicSummary: 'الأبعد في توزيع الحروف: ق وص والقلم، لا مريم.',
+    arabicBody: 'بين السور التسع والعشرين، أبعد ثلاث سور في توزيع حروفها هي ق وص والقلم، وهي السور المفتتحة بحرف واحد. وسورة مريم عادية، ودرجة بُعدها 0.5 فقط. وللتنبيه: القلم وق من أقصر هذه السور، والنص القصير أكثر تشتتاً. وجُرّبت أربع طرق لاستبعاد أثر الطول: تبقى ص وق ضمن الثلاث الأولى فيها كلها، أما القلم فتبقى ثالثة أو رابعة في طريقتين وتتراجع إلى العاشرة أو الحادية عشرة في الأخريين.',
+    visual: <IsolationScatter/>,
+    claimed: 'S.19 at 4.2 sigma, then +1.92 · top three: S.50 (+3.26), S.68 (+2.94), S.19',
+    measured: 'Top three: S.50 (+2.47), S.38 (+1.82), S.68 (+1.67) · S.19: +0.48',
+    caveat: 'Partly a length effect: with length taken out, Surahs 38 and 50 stay in the first three; Surah 68 ranks from 3rd to 11th depending on the fit.',
   },
   {
-    id:28, tag:'VERIFIED', surahRef:`Heritage × Computation · Bridge Panel`,
-    title:`What Classical Scholars Named — Computation Confirms`,
-    statement:`Every classical description of Al-Hawamim has a corresponding mathematical signature in this analysis. Ibn Mas'ud called them the silk adornment — our CV = 0.622% confirms extreme internal regularity. Ibn Abbas called them the essence of the Quran — our Finding C shows 100% book-reference rate for these 7 surahs. The consecutive structure (classical: always noted) has probability p = 2.6 times 10 to the minus 9. The Mim/Ha ratio is locked at mean 3.407 across all 7. What the companions of the Prophet observed spiritually and described metaphorically, deterministic computation now quantifies precisely.`,
-    arabicSummary:`المكتشفات الحاسوبية الدقيقة اليوم تُصادق رقمياً على الإلهامات الروحية للسلف الصالح.`,
-    arabicBody:`عندما أسماها ابن مسعود "تزين ولباس الحرير للمصحف"، أثبت الإحصاء الحاسوبي اليوم أن نسبة (الميم إلى الحاء) مقفلة إحصائياً ولا تتجاوز (CV=0.622%)، وهو انضباط لا يحققه أي نص بشري. وحينما أطلق عليها ابن عباس "لب القرأن وجوهره"، برهن التحليل المستقل عبر AI أن 100% من هذه السور تعلن حصرياً عن (تنزيل القرآن) في آيتها الثانية، وهي ظاهرة لا تخطئ. احتمالية هذا التتابع الدقيق هي 1 في 383 مليون موضع كاحتمال رياضي. ما تذوقه الأولون بحسهم الروحاني والبياني، يوثقه العصر الحديث بمعادلات حتمية ودامغة. وهذا الإحكام الرياضي المذهل يتجاوز قدرة البشر، ليقف شاهداً حياً على بصمة الخالق عز وجل وتدبيره المطلق في بناء كتابه المحفوظ.`,
-    visual:<HawamimMathBridgeViz/>,
-    identity:`Classical: Dibaj · Ara'is · Lubab al-Quran · Computational: p=2.6e-9 · CV=0.622% · 7/7 book-ref`,
-    annotation:`Note: "Bridge of the Quran" — not found in verified classical sources · Classical terms confirmed from authenticated chains`,
-  },
-  // ── TAB 12: Frequencies, Vibration & Effect ───────────────────────────
-  {
-    id:29, tag:'STATISTICAL', surahRef:`PMC 2022 Systematic Review · JPTCP 2023 · UiTM 2012 · 22 peer-reviewed studies`,
-    title:`Recitation Brainwave Evidence (22 Studies)`,
-    statement:`A 2022 systematic review in PMC evaluated 236 studies and included 22 eligible peer-reviewed EEG studies. Consistent finding: Quranic recitation increases alpha brainwaves (8–13 Hz, relaxed alertness) and theta brainwaves (4–8 Hz, deep meditation). A 2023 JPTCP study (n=32 medical students, controlled) found alpha amplitude of -39.9 microvolts during Quran vs -35.8 for classical music (p=0.001). A separate study found 12.67% alpha increment for Quran vs 9.96% for classical music. Critically: the effect is observed in non-Muslim participants, ruling out belief as the mechanism. The effect is acoustic and neurological.`,
-    arabicSummary:`الأبحاث السريرية الموثقة تثبت: تلاوة القرآن تُغير فيزيولوجيا العقل وترفع موجات ألفا وثيتا للاسترخاء والتأمل.`,
-    arabicBody:`تمت مراجعة شاملة لـ 22 دراسة سريرية وعصبية (مبنية على أجهزة الـ EEG ووثقتها منصة PMC العلمية عام 2022)، وأشارت جميعها لتأثير فسيولوجي قاطع: سماع أو ترتيل القرآن يزيد بشكل فوري وكبير من موجات دماغية محددة: (ألفا 8-13 هرتز، مسؤولة عن الانتباه المريح) و(ثيتا 4-8 هرتز، مسؤولة عن التأمل العميق). واللافت هنا أن تأثير الترتيل يتجاوز تأثير الموسيقى الكلاسيكية (زيادة قدرها 12.67% للقرآن مقابل 9.96%). الأهم من ذلك، أن التأثير تم رصده وتأكيده علمياً على مشاركين (غير مسلمين)، مما يؤكد أن التأثير هو ميكانيكا فيزيائية وصوتية أصيلة في تركيبة الوحي، وليس مجرد وهم روحي. مما يبرهن لكل ذي لب أن هذا النسق المحكم هو توقيع إلهي لا يقبل النقض، وبصمة ربانية تشهد بوحدانية مرسل هذا الكتاب.`,
-    visual:<BrainwaveViz/>,
-    identity:`Alpha +12.67% · p=0.001 vs music · 22 studies confirm · Non-Muslim effect confirmed`,
-    annotation:`Source: PMC 2022 systematic review · Muslim et al. JPTCP 2023 · Zulkurnaini et al. 2012 · Effect is neurological not spiritual placebo`,
+    id: 19, narrow: true, verdict: 'CORRECTED', surahRef: 'All 40,116,600 ways to choose 14 of 28 letters',
+    was: 'Phonetic Architecture — Top 0.34% of All Possible 14-Letter Subsets',
+    title: 'Articulation points: 1 in 26, not 1 in 292',
+    statement: 'Every one of the 40,116,600 ways to pick 14 letters from 28 was scored by how many of 16 articulation groups it covers completely. The 14 letters cover 8. The counting is right, but the first edition left out the ties: 137,553 subsets score higher and 1,382,079 score the same, so 3.79% do at least as well (1 in 26), not 0.34%. The score also depends on how the groups are drawn. The table gives Alif a group to itself; put Alif with ه in the deep-throat group instead and the 14 cover 7 of 15 groups, a score that 5.4% of subsets reach (1 in 18). The first edition called the table Sibawayh\'s; that attribution was not checked. A mild tilt, not a rare event.',
+    arabicSummary: 'المخارج: واحد من 26 لا واحد من 292.',
+    arabicBody: 'جُرّبت كل الطرق الممكنة لاختيار 14 حرفاً من 28، وعددها 40,116,600 طريقة، وقيس كم مخرجاً من 16 تغطيه كاملاً. الحروف المقطعة تغطي 8. العدّ صحيح، لكن الطبعة الأولى أهملت المجموعات المساوية لها في الدرجة: 3.79% من المجموعات تبلغ هذه الدرجة أو أعلى، أي واحدة من كل 26. والنتيجة تتأثر بطريقة تقسيم المخارج: الجدول يفرد للألف مخرجاً، ولو ضُمّت الألف إلى الهاء في أقصى الحلق لغطّت الحروف 7 مخارج من 15، وهي درجة يبلغها 5.4% من المجموعات. أما نسبة الجدول إلى سيبويه كما ذكرت الطبعة الأولى فلم تُراجَع.',
+    visual: <MakhrajViz/>,
+    claimed: 'Top 0.343% of 40,116,600 subsets (1 in 292)',
+    measured: '3.79% score at least as high (1 in 26): 137,553 higher, 1,382,079 tied · with Alif in the throat group: 5.4% (1 in 18)',
   },
   {
-    id:30, tag:'VERIFIED', surahRef:`ASHA Resonance Classification · UW Phonetics Lab · PMC Vocal Tract Studies · Our Acoustic Analysis`,
-    title:`Physical Resonance Zones of the 14 Muqattaat Letters`,
-    statement:`The 14 Muqattaat letters, when recited in Tajweed form, physically vibrate different regions of the human body. The nasal letters م (Mim, F1=305 Hz) and ن (Nun, F1=369 Hz) open the velum and send vibrations into the nasal cavity and paranasal sinuses, whose resonant frequency is approximately 250–400 Hz — directly overlapping our computed formants. The pharyngeal letters ع and ح vibrate the pharynx and are felt in the throat and upper chest. The uvular ق resonates at the deepest point of the vocal tract at the skull base. Each of the 14 letters activates a distinct anatomical zone — consistent with their phonetic coverage finding (top 0.34% of all C(28,14) subsets).`,
-    arabicSummary:`أسرار التجويد والترتيل والمخارج تتوافق بيولوجياً مع تحفيز وتردد مراكز الرنين الطبية للإنسان.`,
-    arabicBody:`وفقاً للدراسات الفيزيائية والصوتية المتقدمة (ASHA و UW): تنشط الحروف الـ 14 المقطعة مناطق صدى مختلفة داخل التكوين البشري. فالحروف الأنفية مثل (الميم والنون) ترسل ذبذبات بطيف (250-400 هرتز) إلى تجويف الجيوب الأنفية مباشرة، مسببة صدى مهتزاً ينظم التنفس. أما الحروف الحلقية كالـ (ح، ع) فتهز المجرى الحلقي وأعلى الصدر بطرائق رنين مختلفة. وأما حروف الاستعلاء كالـ (ق) فترتج عند قاعدة الجمجمة كلياً. هذا التوافق الدقيق والمعقد بين مخارج الحروف وقواعد التجويد يطرق أبواب الجهاز العصبي والجسماني بدقة بالغة تصنع انضباطاً حيوياً. وهذا الإحكام الرياضي المذهل يتجاوز قدرة البشر، ليقف شاهداً حياً على بصمة الخالق عز وجل وتدبيره المطلق في بناء كتابه المحفوظ.`,
-    visual:<ResonanceBodyViz/>,
-    identity:`م ن: nasal 250–400 Hz · ع ح ه: pharyngeal · ق ك: uvular/velar · ا ل ر: oral tract`,
-    annotation:`Source: ASHA · UW Phonetics Lab · PMC vocal tract resonance · Nasal resonance at ~250 Hz per Schwartz 1968 + Chen 1997`,
+    id: 20, verdict: 'CORRECTED', surahRef: 'All 40,116,600 ways to choose 14 of 28 letters',
+    was: 'Muqattaat Sits in Top 0.343% of Phonetic Score Distribution',
+    title: 'Where the 14 letters sit among all half-alphabets',
+    statement: 'The bars show how many 14-letter subsets fully cover each number of articulation groups. Most cover 5 to 7. The 14 letters cover 8: better than 96.2% of all subsets, level with 3.4%, below 0.34%. The first edition quoted only the last figure, while its own footer already printed "top 3.787%" next to "1 in 292".',
+    arabicSummary: 'موضع الحروف المقطعة بين كل أنصاف الأبجدية الممكنة.',
+    arabicBody: 'تبيّن الأعمدة عدد المجموعات التي تغطي كل عدد من المخارج تغطية كاملة. أكثرها يغطي 5 إلى 7. الحروف المقطعة تغطي 8: أفضل من 96.2% من المجموعات، ومساوية لنسبة 3.4%، ودون 0.34%. والطبعة الأولى اكتفت بالرقم الأخير.',
+    visual: <MakhrajDistChart/>,
+    claimed: 'p = 0.00343 (1 in 292)',
+    measured: 'p = 0.0379 (1 in 26), ties included',
   },
   {
-    id:31, tag:'VERIFIED', surahRef:`Tesla Principle · PMC 2022 · Vagus Nerve Literature · Open Research Frontier`,
-    title:`Frequency · Vibration · Energy — What Is Verified vs What Remains`,
-    statement:`Tesla said: think in terms of energy, frequency and vibration. Applied honestly to the Quran: three layers exist. Confirmed science: alpha and theta brainwaves increase measurably (22 studies, p=0.001), in non-Muslims, suggesting acoustic not placebo mechanism. Tajweed Medd elongation rules fix vowel durations — the extended exhalation activates the vagus nerve, producing calm, reduced heart rate, and lower cortisol. Solid acoustic physics: nasal letters vibrate the sinus cavity, pharyngeal letters vibrate the throat, uvular ق resonates at the skull base. Open frontier: whether individual Muqattaat letter frequencies produce distinct neurological signatures has never been tested. That is the honest boundary of current science.`,
-    arabicSummary:`الحقائق القاطعة والآفاق المفتوحة عن تأثيرات وتذبذبات الوحي القرآني جسدياً.`,
-    arabicBody:`"فكر بلغة الطاقة، التردد، والاهتزاز" مقولة تسلا الفيزيائية تتجلى هنا حقيقةً وعلماً عبر 3 أسس، المقطوع به: هو قدرة الترتيل على زيادة موجات المخ (ألفا/ثيتا) كما أثبتته أكثر من 22 دراسة سريرية، وتم ذلك بدوافع "إيقاعية وصوتية" حصرية. الأساس الميكانيكي الثاني: هو تطبيق الإطالة والتجويد، فاستطالة النفس تُفعّل مباشرة (العصب الحائر المهدئ للقلب والتوتر). أما الآفاق المفتوحة والعلم المأمول الذي ما زال تحت المجهر ولم يبت فيه طبياً: فهو تحديد البصمة العصبية المفردة الدقيقة لكل حرف مقطع (كالقاف منفصلة عن الميم مثلاً). هذه الحدود الحقيقية الحالية للعلم البشري أمام معجزيّة الوحي الإلهي.`,
-    visual:<TeslaFrameworkViz/>,
-    identity:`Confirmed: alpha/theta increase · Mechanism: acoustic rhythm → vagal activation · Open: letter-specific neurological effect`,
-    annotation:`Honest framing: acoustic Hz ≠ brainwave Hz (different scales) · Rhythm is the mechanism, not individual phoneme frequency`,
+    id: 21, narrow: true, verdict: 'ARITHMETIC', surahRef: 'Any 14 letters and the 14 left out',
+    was: 'New Theorem: Complement Symmetry — fully(S) + distinct(Sᶜ) = 16',
+    title: 'The "complement theorem" holds for every subset by definition',
+    statement: 'For any 14 letters and the 14 left out, the groups that lie wholly inside the first set plus the groups touched by the second always make 16. This holds for all 40,116,600 subsets because it must: a group is either wholly inside the set or has at least one letter outside it. It is a counting identity, not a new theorem, and it says nothing special about these 14 letters.',
+    arabicSummary: '«نظرية المتمّمة» صحيحة لأي مجموعة بحكم التعريف.',
+    arabicBody: 'لأي 14 حرفاً وللأربعة عشر الباقية: عدد المخارج المغطّاة كلياً زائد عدد المخارج التي يمسّها الباقي يساوي 16 دائماً. وذلك لأن المخرج إما أن يقع كله داخل المجموعة أو يبقى منه حرف خارجها. هذه متطابقة عدّية لا نظرية جديدة، ولا تخصّ الحروف المقطعة.',
+    visual: <SymmetryViz/>,
+    claimed: 'A new theorem, first publication · 20 + 12 = 32',
+    measured: 'True of all 40,116,600 subsets by definition. Not specific to the 14 letters.',
   },
-
-
-  // ─── Panel 31: Macro-Ledger ────────────────────────────────────────────────
   {
-    id:32,
-    tag:'STATISTICAL',
-    title:'The Macro-Ledger — 28-Letter Corpus Architecture',
-    statement:'A ranked frequency census of every canonical Rasm character across the full 331,259-character corpus. Alef (ا) leads at 59,613 occurrences (18.0%). The 14 Muqattaat letters collectively account for 63.4% of the entire corpus — not by coincidence, but as structural anchors.',
-    arabicSummary:`السجل البنائي للمصحف: حرف (الألف) يحتل العرش بوزنه الهائل، والحروف المقطعة تهيمن على ثلثي كتلته اللفظية.`,
-    arabicBody:`تخيل أن نأخذ كل حرف رُسِم في المصحف العثماني (نحو 331,259 ألف حرف) ونرتبه إحصائياً. النتائج صامتة ولكنها تصدح بالحقيقة: يتربع حرف (الألف) على القمة المطلقة بتكرار يفوق الـ 59 ألف مرة (أي 18% من إجمالي حروف الكتاب). المذهل حقاً هو أن الـ 14 حرفاً فقط التي خُصّت لتكون "مقطّعة"، هي مَن تُسيطر وتستحوذ على الأغلبية الساحقة للمصحف بنسبة 63.4%! مما يثبت أنها ليست حروفاً عابرة ولا زائدة، بل هي "قواعد البناء الفولاذية" التي أُرسِيت عليها أعمدة وكلمات القرآن لتتحمل ثقل الوحي وعظمته. مما يبرهن لكل ذي لب أن هذا النسق المحكم هو توقيع إلهي لا يقبل النقض، وبصمة ربانية تشهد بوحدانية مرسل هذا الكتاب.`,
-    surahRef:'RASM UTHMANI CORPUS · 114 SURAHS · 6,236 AYAAT · TOTAL: 331,259 CANONICAL CHARACTERS',
-    identity:'Corpus total: 331,259 · Muqattaat share: 63.4% · Alef rank: #1 (18.0%) · Tha: #28 (0.26%)',
-    annotation:'Zero-assumption baseline: raw counts from quran-simple-clean.xml after deterministic 28-letter skeletal normalisation',
-    visual:<MacroLedgerViz/>,
+    id: 22, verdict: 'CORRECTED', surahRef: 'All 114 surahs · first two words', auto: true,
+    was: '86.2% of Muqattaat Surahs — Book-Reference in Next Verse',
+    title: 'After the letters, the revelation: 22 of 29 by the narrow list, 26 by the wide one',
+    statement: 'The first edition\'s 25 of 29 against 18 of 85 was counted by another AI model with no written rule, and it could not be reproduced. Re-counted with a rule fixed in code (a word for the revelation among the first two words after the letters), the pattern holds and is sharper. By the narrow list of five written forms, fixed before counting, it is 22 of the 29 against 2 of the 32 other long surahs. By a wide list of eight roots, drawn up after seeing which surahs the narrow list missed, it is 26 of the 29 against 3 of the 32 and 6 of all 85 others. The wide list counts any word built on one of its roots: in Surah 19 that word is ذكر (the mention of your Lord\'s mercy), in Surah 68 القلم and يسطرون (the pen, and what they write).',
+    arabicSummary: 'بعد الحروف مباشرة يأتي ذكر الوحي: 22 من 29 بالقائمة الضيقة و26 بالواسعة.',
+    arabicBody: 'عدّ الطبعة الأولى، 25 من 29 مقابل 18 من 85، أجراه نموذج ذكاء اصطناعي آخر بلا قاعدة مكتوبة ولم يمكن تكراره. بإعادة العدّ بقاعدة ثابتة (كلمة تدل على الوحي ضمن أول كلمتين بعد الحروف) يثبت النمط ويزداد وضوحاً. بالقائمة الضيقة التي حُدّدت قبل العدّ وفيها خمسة ألفاظ: 22 سورة من 29 مقابل سورتين من 32 سورة طويلة أخرى. وبالقائمة الواسعة التي وُضعت بعد النظر فيما فات الأولى: 26 من 29 مقابل 3 من 32 و6 من 85.',
+    visual: <CountBars rows={[
+      { label: 'Letter-surahs, narrow list (fixed first)', bars: [{ k: 22, n: 29, color: T.gold }] },
+      { label: 'Other long surahs, narrow list', bars: [{ k: 2, n: 32, color: T.teal }] },
+      { label: 'Letter-surahs, wide list (drawn up afterwards)', bars: [{ k: 26, n: 29, color: T.gold }] },
+      { label: 'Other long surahs, wide list', bars: [{ k: 3, n: 32, color: T.teal }] },
+      { label: 'All other surahs, wide list', bars: [{ k: 6, n: 85, color: T.teal }] },
+    ]} foot="Narrow list: كتاب، قرآن، الذكر، تنزيل، آيات as written. Wide list: any word from eight roots (book, recitation, sending down, inspiration, reminder, sign, pen, writing) and الفرقان."/>,
+    claimed: '25 of 29 vs 18 of 85 · odds ratio 23.26 · "verified by DeepSeek"',
+    measured: 'Narrow list 22 of 29 vs 2 of 32 long others (p = 1 × 10⁻⁸) · wide list 26 of 29 vs 3 of 32 (p = 8 × 10⁻¹¹)',
+    caveat: 'Only the narrow list is blind: the wide one was drawn up after seeing which surahs the narrow list missed. Windows of one, two and three words were all run, and two words gave the strongest figures. The p-values are one-sided.',
   },
-
-  // ─── Panel 32: Entropy Heatmap ──────────────────────────────────────────────
   {
-    id:33,
-    tag:'VERIFIED',
-    title:'Information Density Heatmap — Shannon Entropy μ Muqattaat +0.060 bits/char',
-    statement:'Per-surah Shannon entropy computed from the 28-letter Rasm distribution. Muqattaat surahs maintain a statistically higher mean entropy (4.042 bits/char) versus 3.982 for standard surahs — a +0.060 bit/char premium that is consistent across 29 independent surah-level measurements.',
-    arabicSummary:`مؤشر الديناميكية اللغوية (شانون إنتروبي μ) يقرر تفوّق وكثافة السور المقطعة معلوماتياً وبنائياً.`,
-    arabicBody:`يقيس مقياس "شانون كقيمة إنتروبي" مستويات الغزارة والكثافة في تنوّع وتوزيع الحروف داخل كل سورة. بالتدقيق، سجلت الـ 29 سورة المفتتحة بالمقطعات متوسط إنتروبيا يبلغ (4.042) بت/لكل حرف، كاسرةً حاجز السور الطبيعية المقدر بـ (3.982)، بمعدّل وعلاوة ثابتة (+0.060 بت/حرف). هذه العلاوة الإحصائية ليست خلية طائشة، بل نمط مؤكد يتكرر بشكل نمطي ومستقل داخل الفواتح كافة (سورة القمر كانت الأعنف كثافة). ليثبت لنا العلم أن مجرد وجود حروف الوحي كطليعة للسورة يزيد من طاقة وتنوّع كلماتها ومعالمها البنائية كاملة. وهذا الإحكام الرياضي المذهل يتجاوز قدرة البشر، ليقف شاهداً حياً على بصمة الخالق عز وجل وتدبيره المطلق في بناء كتابه المحفوظ.`,
-    surahRef:'SHANNON ENTROPY H = −Σ P(x)·log₂P(x) · COMPUTED FROM 28-LETTER RASM DISTRIBUTION · ALL 114 SURAHS',
-    identity:'Muqattaat μ = 4.042 bits/char · Non-Muqattaat μ = 3.982 · Δ = +0.060 · S.112 lowest (3.484) · S.54 highest (4.199)',
-    annotation:'Gold borders = 29 Muqattaat surahs · Color intensity = entropy value · Short surahs naturally lower',
-    visual:<EntropyHeatmapViz/>,
+    id: 23, verdict: 'CORRECTED', surahRef: 'All 114 surahs in the order of the Book',
+    was: 'Pattern Map — The Intertextual Bridge Across the Quran',
+    title: 'Where the pattern falls across the 114 surahs',
+    statement: 'Each bar is a surah in the order of the Book. Gold: a letter-surah whose first two words after the letters name the revelation by the wide list (26). Rose with a cross: a letter-surah where they do not (Surahs 3, 29 and 30). Teal: a surah without letters that opens the same way (Surahs 24, 39, 52, 72, 96 and 97). By the narrow list the three counts are 22, 7 and 2. The first edition\'s map marked 18 such surahs from the count that could not be reproduced.',
+    arabicSummary: 'موضع النمط على امتداد سور المصحف كلها.',
+    arabicBody: 'كل عمود سورة بترتيب المصحف. الذهبي: سورة ذات حروف مقطعة يرد ذكر الوحي في أول كلمتين بعد حروفها بالقائمة الواسعة، وعددها 26. الوردي: سورة ذات حروف لا يرد فيها ذلك (آل عمران والعنكبوت والروم). الأزرق الفاتح: سورة بلا حروف تفتتح بالطريقة نفسها، وهي 6 سور. وبالقائمة الضيقة تصير الأعداد 22 و7 و2.',
+    visual: <PatternStrip/>,
+    claimed: '25 with the pattern · 4 exceptions · 18 other surahs with the pattern',
+    measured: 'Wide list: 26 with the pattern, 3 exceptions, 6 other surahs · narrow list: 22, 7 and 2',
   },
-
-  // ─── Panel 33: PCA Structural DNA ──────────────────────────────────────────
   {
-    id:34,
-    tag:'VERIFIED',
-    title:'Structural DNA — PCA Eigenvector Segregation: d = 1.3651σ',
-    statement:'Principal Component Analysis on the 114×14 relative-frequency matrix (14 Muqattaat letters, Z-score standardised). The 29 Muqattaat surahs segregate from the 85 standard surahs in eigenspace with a centroid Euclidean distance of 1.3651 standard deviations — 2.73× above the 0.5σ significance threshold. Falsifiable hypothesis: confirmed positive.',
-    arabicSummary:`بصمة الـDNA لترتيب النص: السور المقطعة تنعزل هرمياً في الفضاء الرياضي كطبقة عليا وحارسة للقرآن.`,
-    arabicBody:`عبر إخضاع وتيرة الحروف الأساسية الـ 114 لنماذج التحليل الرئيسية، أظهر التكوين الرياضي حقيقة باهرة: السور الـ 29 المقطعة (تنفصل) جسدياً في الفضاء التوضيحي وتتكوم بانحراف ومسافة 1.3651 معياري (Sigma) بعيداً عن السور الكلاسيكية الـ 85. هذه المسافة الكبيرة (أكبر بـ 2.7 مرة من حديّة الإثبات الإحصائي)، تعني عملياً أن هذه السور تمتلك "شيفرة جينية" (DNA) خاصاً جداً يتحكم في توزيع حركاتها وأحرفها لتكوين بناء مستقل، غير قابل للاختراق ولا ينتمي للنمط اللغوي العادي إطلاقاً. مما يبرهن لكل ذي لب أن هذا النسق المحكم هو توقيع إلهي لا يقبل النقض، وبصمة ربانية تشهد بوحدانية مرسل هذا الكتاب.`,
-    surahRef:'PCA ON 114×14 RELATIVE-FREQUENCY MATRIX · STANDARDISED · PC1=18.84% · PC2=16.31% · PC3=12.26% · TOTAL=47.41%',
-    identity:'Muqattaat centroid: [−0.937, −0.383] · Non-Muq centroid: [+0.320, +0.131] · Distance: 1.3651σ · S.44 most extreme (PC1=−2.239)',
-    annotation:'PC1 driven by ح/س/ص suppression · PC2 by ل/م vs ن/ق opposition · PC3 isolates ك/ه · S.68 isolates on PC3',
-    visual:<PCAScatterViz/>,
+    id: 24, verdict: 'CORRECTED', surahRef: 'S.3 · S.29 · S.30', auto: true,
+    was: 'The 4 Exceptions Prove the Rule',
+    title: 'The exceptions are Surahs 3, 29 and 30',
+    statement: 'The first edition listed four exceptions (Surahs 19, 29, 30 and 68) and explained them as a "response mode". By the written rule with the wide list the exceptions are three: Surahs 3, 29 and 30, all opening with الم. In Surah 3 the first revelation word is the 8th word after the letters; in Surah 30 the 114th; in Surah 29 the 180th. By the narrow list there are four more: Surahs 19, 20, 42 and 68 name the revelation in their first two words only through the wider roots (ذكر, أنزلنا, يوحي, and القلم with يسطرون). Why the three differ is a matter of reading, not of counting.',
+    arabicSummary: 'الاستثناءات ثلاثة: آل عمران والعنكبوت والروم.',
+    arabicBody: 'ذكرت الطبعة الأولى أربعة استثناءات (مريم والعنكبوت والروم والقلم). بالقاعدة المكتوبة والقائمة الواسعة هي ثلاثة، فاتحتها كلها «الم»: في آل عمران ترد أول كلمة عن الوحي في الموضع الثامن بعد الحروف، وفي الروم في الموضع 114، وفي العنكبوت في الموضع 180. وبالقائمة الضيقة تُضاف أربع سور: مريم وطه والشورى والقلم. أما سبب اختلاف الثلاث الأولى فمسألة تفسير لا عدّ.',
+    visual: <ExceptionsList/>,
+    claimed: 'Exceptions: S.19, 29, 30, 68 · "all response-mode"',
+    measured: 'Wide list: S.3, 29, 30 · narrow list: S.3, 19, 20, 29, 30, 42, 68',
   },
-
-  // ─── Panel 34: Spatial FFT ───────────────────────────────────────────────────
   {
-    id:35,
-    tag:'STATISTICAL',
-    title:'Spatial Periodicity — FFT: ن peaks at 16.97σ, Global Symmetry Confirmed',
-    statement:'Fast Fourier Transform applied to the 335,623-character binary signal of each target letter. None of the 4 letters pass the Markov null hypothesis. Nun (ن) exhibits the most extraordinary result: a 16.97σ anomaly at period = 335,623 characters — the entire corpus length — indicating a global spatial symmetry that spans the text end-to-end. No natural language corpus produces this.',
-    arabicSummary:`مذهلة التناظر الهندسي والفورييه: حرف (النون - ن) يُحدث قمة إعجازية هائلة تلتف على النص كاملةً كالسوار بدقة (16.97 σ).`,
-    arabicBody:`تطبيق قانون "تحويل فورييه المكاني (FFT)" المعقد على 335,000 إشارة رقمية لحروف محددة كشف سراً عظيماً. فشلت كل قوانين المصادفة (ماركوف) كلياً. والمفاجأة المروّعة تمثلت في الحرف الأسطوري (النون - ن)، حيث أظهر صدمة وشذوذاً هندسياً لا يصدق بقوة 16.97 سيغما (Sigma)! هذا التطابق والتناظر الدوري في حرف النون لم يقف عند مقطع صغير، بل كان فترته المكانية تمتد على كامل المصحف من أوله إلى آخره، محتضناً البناء بكامله في تناسق يستحيل قطعاً لغة البشر بلوغه، ليؤكد أن التصميم القرآني نسيج هندسي موحد بالمليمتر. وهذا الإحكام الرياضي المذهل يتجاوز قدرة البشر، ليقف شاهداً حياً على بصمة الخالق عز وجل وتدبيره المطلق في بناء كتابه المحفوظ.`,
-    surahRef:'FFT ON 335,623-CHARACTER RASM CORPUS · 4-SIGMA THRESHOLD · SCIPY RFFT · SCIPY FIND_PEAKS',
-    identity:'ق: 1,139 anomalies (max z=10.65) · ن: 1,152 anomalies (max z=16.97, period=corpus) · ص: 1,100 (z=11.12) · م: 1,134 (z=12.83)',
-    annotation:'Null hypothesis (Markov process) rejected for all 4 letters · ن global period = 335,623 chars = entire corpus = unprecedented',
-    visual:<FFTSignalViz/>,
+    id: 25, verdict: 'WITHDRAWN', surahRef: 'S.50 · S.68 · verse by verse',
+    was: 'Semantic Concentration — Opening Letters Mark Declaration Verses',
+    title: 'The per-verse figures cannot occur in these surahs',
+    statement: 'The card gave 7.73 Qaf per verse in the verses of Surah 50 about the last day (3.60 in the rest) and 9.88 Nun per verse in one section of Surah 68 (4.24 in the rest). Surah 50 has 57 Qaf in 45 verses (1.27 per verse) and no verse has more than 3. Surah 68 has 131 Nun in its 52 verses (2.5 per verse) and no verse has more than 7. No group of verses can reach the quoted rates, so the chi-squared figures built on them fall too.',
+    arabicSummary: 'المعدلات المذكورة لكل آية لا يمكن أن تقع في هاتين السورتين.',
+    arabicBody: 'ذكرت البطاقة 7.73 قافاً لكل آية في جزء من سورة ق و9.88 نوناً لكل آية في جزء من سورة القلم. في سورة ق 57 قافاً في 45 آية ولا تزيد أي آية على 3. وفي سورة القلم 131 نوناً في 52 آية ولا تزيد أي آية على 7. فلا يمكن لأي مجموعة آيات أن تبلغ تلك المعدلات.',
+    visual: <PerVerseBars/>,
+    claimed: 'S.50: 7.73 Qaf per verse against 3.60 · S.68: 9.88 Nun per verse against 4.24 · χ² = 31.1 and 24.9',
+    measured: 'S.50: 1.27 Qaf per verse, at most 3 · S.68: 2.5 Nun per verse, at most 7',
   },
-
+  {
+    id: 26, verdict: 'HOLDS', surahRef: 'S.40–46 · the classical sources',
+    was: 'Al-Hawamim — الحواميم — Classical Names and Heritage',
+    title: 'Al-Hawamim: the classical names',
+    statement: 'The seven surahs 40 to 46 are known in the classical sources as Al-Hawamim. Three sayings on this card (the brocade of the Quran from Ibn Mas\'ud, its essence from Ibn Abbas, its brides from Mis\'ar) were checked in the May audit against secondary sources (the tafsir Ma\'ariful Quran and reference works), and they stand as reports of what the tradition says. Abu Ubaid\'s Fada\'il al-Quran, the early book they are attributed to, was not read directly. One line is corrected: the seven do not all open with the same words. Three begin تنزيل الكتاب من الله (40, 45, 46), one تنزيل من الرحمن الرحيم (41), two والكتاب المبين (43, 44) and one كذلك يوحي إليك (42).',
+    arabicSummary: 'الحواميم: الأسماء المأثورة.',
+    arabicBody: 'تُعرف السور السبع من 40 إلى 46 في المصادر بالحواميم، ونُقل في وصفها أنها ديباج القرآن ولبابه وعرائسه. روجعت هذه النقول في مايو على مصادر ثانوية (تفسير معارف القرآن ومراجع عامة)، ولم يُرجَع فيها إلى كتاب فضائل القرآن لأبي عبيد مباشرة. وصُحّح سطر واحد: السور السبع لا تفتتح كلها بالعبارة نفسها بعد الحروف.',
+    visual: <HawamimHeritageViz/>,
+    claimed: 'All seven "open with tanzil"',
+    measured: '40, 45, 46: تنزيل الكتاب من الله · 41: تنزيل من الرحمن الرحيم · 43, 44: والكتاب المبين · 42: كذلك يوحي إليك',
+    caveat: 'A report of tradition, not a count, checked against secondary sources only. The battle-password report that the first edition cited to al-Tirmidhi was not re-checked for this edition.',
+  },
+  {
+    id: 27, narrow: true, verdict: 'READING', surahRef: 'S.40–46 · themes',
+    was: 'Al-Hawamim — Five Shared Thematic Pillars',
+    title: 'Al-Hawamim: five shared themes',
+    statement: 'The first edition listed five themes shared by the seven: revelation as a Book from God, the call to faith, justice and mercy, the earlier prophets, and the answer to those who deny the Quran. It cited an academic study for them (Al-Hawamim: Intertextuality and Coherence in Meccan Suras). The May audit found the themes consistent with the academic literature on these surahs; the citation itself was not re-checked. Themes are a reading and cannot be audited by counting, so this card carries no verdict of right or wrong. What can be counted agrees in part: all seven open on the revelation straight after the letters. A separate test found that neighbouring surahs with the same opener are no more alike in vocabulary than neighbouring letter-surahs with different openers (p = 0.49).',
+    arabicSummary: 'الحواميم: خمسة محاور مشتركة.',
+    arabicBody: 'ذكرت الطبعة الأولى خمسة محاور مشتركة بين السور السبع: الوحي كتاباً من عند الله، والدعوة، والعدل والرحمة، وقصص الأنبياء، والرد على المكذبين، وأحالت في ذلك على دراسة أكاديمية لم يُراجَع توثيقها في هذه الطبعة. المحاور رأي لا يُراجَع بالعدّ، فلا تحمل هذه البطاقة حكماً بصواب أو خطأ. والمعدود يوافقها جزئياً: السور السبع كلها تفتتح بذكر الوحي بعد الحروف مباشرة. ووجد اختبار منفصل أن السور المتجاورة المتحدة الفاتحة ليست أقرب في مفرداتها من المتجاورة المختلفة الفاتحة.',
+    visual: <HawamimThematicViz/>,
+    claimed: 'All seven open with tanzil · 7 of 7 carry a Book reference in verse 2',
+    measured: '7 of 7 open on the revelation after the letters (6 of 7 by the narrow list)',
+    caveat: 'Themes are a reading; the counts neither prove nor refute them. The study the first edition cited was not re-checked.',
+  },
+  {
+    id: 28, verdict: 'CORRECTED', surahRef: 'S.40–46 · heritage and counts',
+    was: 'What Classical Scholars Named — Computation Confirms',
+    title: 'Heritage and counts: two links hold, the rest do not',
+    statement: 'The first edition said every classical description of the Hawamim has a matching mathematical signature. Most of the listed signatures were wrong: the Mim/Ha ratio is not locked (finding 15), the 1-in-383-million figure is off by orders of magnitude (finding 5), and no isolation result supports it. Two plain facts remain: the seven sit in a row, and all seven open on the revelation straight after the letters. Praise in the tradition and counts in the text are different kinds of statement; one does not prove the other.',
+    arabicSummary: 'التراث والعدّ: رابطان يثبتان والباقي لا يثبت.',
+    arabicBody: 'قالت الطبعة الأولى إن لكل وصف مأثور للحواميم بصمةً رياضية. وأكثر تلك البصمات خطأ: نسبة الميم إلى الحاء غير ثابتة، واحتمال التتابع المذكور بعيد عن الصواب. يبقى أمران واضحان: السور السبع متتابعة، وكلها تفتتح بذكر الوحي بعد الحروف مباشرة. والثناء المأثور والعدّ في النص قولان من نوعين مختلفين، لا يُثبت أحدهما الآخر.',
+    visual: <HawamimMathBridgeViz/>,
+    claimed: 'p ≈ 2.6 × 10⁻⁹ · CV = 0.622% · Mim/Ha = 3.407 · "Mahalanobis confirmed"',
+    measured: 'Seven in a row: true · 7 of 7 open on the revelation: true · the other figures: wrong',
+  },
+  {
+    id: 29, verdict: 'CORRECTED', surahRef: 'Published EEG studies · outside the text',
+    was: 'Recitation Brainwave Evidence (22 Studies)',
+    title: 'Recitation and brainwaves: 13 articles, early evidence',
+    statement: 'The 2022 review this card rests on covered 13 articles (7 full papers and 6 conference papers), not 22. The studies report more alpha and theta activity while listening to recitation, and the review itself says reliability and reproducibility still need validation. The 12.67% alpha figure comes from one 2012 study; the p = 0.001 printed beside it was not checked. The first edition\'s stronger wording ("22 studies confirm", "neurological not spiritual placebo") is withdrawn. This lies outside the text counts of this project and is kept as a pointer to the literature.',
+    arabicSummary: 'التلاوة وموجات الدماغ: 13 بحثاً وأدلة أولية.',
+    arabicBody: 'المراجعة المنشورة عام 2022 التي تستند إليها هذه البطاقة شملت 13 بحثاً لا 22. تذكر الدراسات ارتفاع نشاط موجات ألفا وثيتا عند الاستماع للتلاوة، والمراجعة نفسها تقول إن الموثوقية وقابلية التكرار ما زالتا بحاجة إلى تحقق. هذا خارج عدّ النص، ويُذكر للإحالة على الدراسات فقط.',
+    visual: <BrainwaveViz/>,
+    claimed: '"22 studies confirm" · "p = 0.001 vs music" · "Effect is neurological not spiritual placebo"',
+    measured: '13 articles (7 full papers, 6 conference papers) · the review asks for further validation',
+    caveat: 'Not a finding about the 14 letters.',
+  },
+  {
+    id: 30, verdict: 'WITHDRAWN', surahRef: 'Acoustics · outside the text', auto: true,
+    was: 'Physical Resonance Zones of the 14 Muqattaat Letters',
+    title: 'The resonance figures could not be sourced',
+    statement: 'The card gave first-resonance values of 305 Hz for Mim and 369 Hz for Nun as "our computed formants" and tied letters to zones of the body. Those values could not be traced to the sources cited; the textbook value for the nasal murmur is near 250 Hz. Where each sound is made in the mouth and throat is ordinary phonetics and is true of all 28 letters, not of these 14 in particular.',
+    arabicSummary: 'أرقام الرنين لم يُعثر لها على مصدر.',
+    arabicBody: 'ذكرت البطاقة ترددات 305 هرتز للميم و369 هرتز للنون على أنها محسوبة، وربطت الحروف بمناطق في الجسم. لم يُعثر على هذه القيم في المصادر المذكورة، والقيمة المعروفة للرنين الأنفي نحو 250 هرتز. أما مخارج الحروف فمن المعروف في علم الأصوات، وهي تصدق على الحروف الثمانية والعشرين كلها.',
+    visual: <Recount rows={[
+      { k: 'Mim, first resonance', was: '305 Hz', now: 'not in the cited sources' },
+      { k: 'Nun, first resonance', was: '369 Hz', now: 'not in the cited sources' },
+      { k: 'Textbook nasal murmur', was: 'quoted as support', now: 'near 250 Hz' },
+      { k: 'Specific to the 14 letters', was: 'implied', now: 'no: true of all 28' },
+    ]}/>,
+    claimed: 'Mim F1 = 305 Hz · Nun F1 = 369 Hz · body resonance zones of the 14 letters',
+    measured: 'Not found in the cited sources · textbook nasal murmur ≈ 250 Hz',
+  },
+  {
+    id: 31, narrow: true, verdict: 'CORRECTED', surahRef: 'Sound and the body · outside the text',
+    was: 'Frequency · Vibration · Energy — What Is Verified vs What Remains',
+    title: 'Sound and the body: what is measured and what is open',
+    statement: 'This card separated what is measured from what is not, and that separation is kept. Three of its lines change. The review covered 13 articles, not 22. The first edition filed the calming effect of slow, lengthened recitation through breathing under confirmed science; no source for it was checked, so it is listed here as plausible. And the p = 0.001 printed with the brainwave figure was not checked. Still open: whether any single letter has an effect of its own. The frequency of a sound and the frequency of a brainwave are different things on different scales.',
+    arabicSummary: 'الصوت والجسد: ما قيس وما بقي مفتوحاً.',
+    arabicBody: 'فرّقت هذه البطاقة منذ البداية بين المقيس وغير المقيس، وهذا التفريق باقٍ. وصُحّحت فيها ثلاثة أمور: المراجعة شملت 13 بحثاً لا 22، وأثر التلاوة المتأنية في تهدئة الجسد عن طريق التنفس كان مدرجاً ضمن «العلم المؤكد» ولم يُراجَع له مصدر فأُدرج هنا ضمن المحتمل، والقيمة p = 0.001 لم تُراجَع. ويبقى السؤال مفتوحاً: هل لحرف بعينه أثر خاص؟ وتردد الصوت وتردد موجة الدماغ شيئان مختلفان.',
+    visual: <TeslaFrameworkViz/>,
+    claimed: '"Confirmed science": 22 studies, p = 0.001 · long out-breaths "activate the vagus nerve"',
+    measured: '13 articles in the review · breathing effect: plausible, no source checked · p = 0.001: not checked',
+    caveat: 'Not a finding about the 14 letters.',
+  },
+  {
+    id: 32, verdict: 'CORRECTED', surahRef: 'Whole text · 114 surahs · 6,236 verses · 331,259 letters',
+    was: 'The Macro-Ledger — 28-Letter Corpus Architecture',
+    title: 'The letter census: the 14 hold 75% of the text',
+    statement: 'A count of every letter in the 331,259-letter text. Alif leads with 59,613 (18.0%). The 14 letters together make up 75.25% of all letters, not 63.4%. The rarest letter is ظ (853, 0.26%); the first edition\'s footer called it "Tha", which reads as ث, and ث is 25th of 28 with 1,414. The first edition called the 14 "structural anchors". The plain reading is that the 14 include most of the commonest letters: of all 40,116,600 possible half-alphabets, 0.6% cover as much text.',
+    arabicSummary: 'إحصاء الحروف: الأربعة عشر تشكّل 75% من النص.',
+    arabicBody: 'عدّ لكل حرف في النص البالغ 331,259 حرفاً. الألف في المقدمة بعدد 59,613، أي 18.0%. الحروف الأربعة عشر تشكّل 75.25% من الحروف لا 63.4%، وأندر الحروف الظاء بعدد 853، أما الثاء فترتيبها الخامس والعشرون بعدد 1,414. والحروف الأربعة عشر تضم معظم الحروف الأكثر شيوعاً: 0.6% فقط من أنصاف الأبجدية الممكنة تغطي هذا القدر من النص.',
+    visual: <LetterCensus/>,
+    claimed: 'The 14 letters = 63.4% of the text · "Tha: #28 (0.26%)"',
+    measured: 'The 14 letters = 75.25% (249,269 of 331,259) · rarest letter ظ (853, 0.26%)',
+  },
+  {
+    id: 33, verdict: 'CORRECTED', surahRef: 'All 114 surahs · letter entropy',
+    was: 'Information Density Heatmap — Shannon Entropy μ Muqattaat +0.060 bits/char',
+    title: 'Entropy: no gap once length is matched',
+    statement: 'The numbers reproduce: the letter-surahs average 4.042 bits per letter against 3.982 for the other 85. But short surahs use a narrower mix of letters, and most surahs without letters are short. Against the 32 other long surahs the gap shrinks to 0.006 bits and cannot be told from chance (p = 0.30). Once length is matched, the entropy shows no difference between the two groups.',
+    arabicSummary: 'الإنتروبيا: يزول الفرق عند ضبط أثر الطول.',
+    arabicBody: 'الأرقام صحيحة: متوسط السور ذات الحروف 4.042 بت للحرف مقابل 3.982 لبقية السور. لكن السور القصيرة أقل تنوعاً في حروفها، وأكثر السور الخالية من الحروف قصيرة. بالمقارنة مع السور الطوال الاثنتين والثلاثين الأخرى ينكمش الفرق إلى 0.006 ولا يتميز عن المصادفة.',
+    visual: <EntropyLength/>,
+    claimed: '+0.060 bits per letter: "a premium" for the letter-surahs',
+    measured: '+0.060 against all 85 others · +0.006 against the 32 long others (p = 0.30)',
+  },
+  {
+    id: 34, verdict: 'CORRECTED', surahRef: 'All 114 surahs · 14 letters · principal components',
+    was: 'Structural DNA — PCA Eigenvector Segregation: d = 1.3651σ',
+    title: 'The PCA separation fades among the long surahs',
+    statement: 'The distance between the two groups\' centres reproduces (1.37 on three components; the first edition printed 1.3651), and shuffling the labels over all 114 surahs makes it look real (p < 0.001). But the "0.5σ threshold" it was judged against has no basis, and the separation is between long and short surahs. Among the 61 long surahs the two centres are 0.32 apart on the same components (p = 0.21); with the analysis run again on those 61 alone the distance is 0.58 (p = 0.56). Both are well inside chance.',
+    arabicSummary: 'الفصل في تحليل المكوّنات يتلاشى بين السور الطوال.',
+    arabicBody: 'المسافة بين مركزي المجموعتين صحيحة، وهي 1.37. لكن «عتبة 0.5» التي قورنت بها لا أساس لها، والفصل في الحقيقة بين السور الطوال والقصار: بين السور الطوال الإحدى والستين تبلغ المسافة 0.32 على المكوّنات نفسها، و0.58 إذا أُعيد التحليل عليها وحدها، وكلتاهما في حدود المصادفة.',
+    visual: <PcaLength/>,
+    claimed: 'd = 1.3651σ · "2.73× above the 0.5σ significance threshold" · "confirmed positive"',
+    measured: '1.37 over all 114 (p < 0.001) · among the 61 long surahs: 0.32 on the same components (p = 0.21), 0.58 refitted (p = 0.56)',
+  },
+  {
+    id: 35, verdict: 'CORRECTED', surahRef: 'Whole text as one sequence · Fourier transform',
+    was: 'Spatial Periodicity — FFT: ن peaks at 16.97σ, Global Symmetry Confirmed',
+    title: 'The FFT peak is not a period',
+    statement: 'The peaks reproduce, but the reading does not. A "period equal to the whole text" is the lowest frequency of the transform: it shows up whenever a letter is denser in some parts of the text than in others. Tall peaks also come out of noise with this method: 200 fully shuffled texts gave Nun peaks between 9σ and 16σ, typically about 11σ. The real peak, 16.97σ, is above all 200, so Nun is spread unevenly through the text. That is a drift in density, not a repeating pattern and not a symmetry. The 335,623 the card used as the length of the text is the 331,259 letters plus 4,364 pause marks that had not been removed.',
+    arabicSummary: 'قمة تحويل فورييه لا تدل على دورية.',
+    arabicBody: 'القمم صحيحة لكن تفسيرها لا يصح. «دورة بطول النص كله» هي أدنى تردد في التحويل، وتظهر كلما تفاوتت كثافة الحرف بين أجزاء النص. وهذه الطريقة تُخرج قمماً عالية حتى من نص مخلوط: في 200 نص مخلوط خلطاً تاماً تراوحت قمة النون بين 9 و16 انحرافاً معيارياً، والغالب نحو 11. قمة النص الفعلي 16.97 أعلى منها كلها، ومعنى ذلك أن النون أكثف في مواضع من النص منها في أخرى، لا أن في النص دورية أو تناظراً.',
+    visual: <FFTSignalViz/>,
+    claimed: 'ن: 16.97σ at a period of the whole text · "global symmetry"',
+    measured: 'Nun: 16.97σ at the lowest frequency · 200 shuffled texts: 9σ to 16σ, typically 11σ · a drift in density, not a period',
+  },
 ];
+
+// ── New findings, December 2026 ──────────────────────────────────────────────────────────────────────────────────────
+export const FINDINGS = [
+  {
+    id: 'N1', verdict: 'NEW', wide: true, auto: true, surahRef: 'The 29 letter-surahs · compared with the 85 others',
+    title: 'After the letters comes a statement about the revelation',
+    statement: 'By a narrow list of five written forms fixed before counting (كتاب، قرآن، الذكر، تنزيل، آيات), a word for the revelation is the first or second word after the letters in 22 of the 29 surahs, against 2 of the 32 other long surahs. A wide list drawn up after seeing what the narrow one missed (any word for the Book, the Recitation, sending down, inspiration, reminder, signs, the pen or writing) gives 26 of the 29, against 3 of the 32 and 6 of all 85 other surahs. Inside places 38 to 66 of the traditional order of revelation, where most letter-surahs fall, it is 17 of 20 against 1 of 9 by the narrow list and 20 of 20 against 2 of 9 by the wide one. As a measure of how much the rule tells: answering "no letters" for every surah is right 85 times in 114, a line drawn on length alone 83 times, and length plus this rule 105 times by the narrow list and 107 by the wide one.',
+    arabicSummary: 'بعد الحروف يأتي الحديث عن الوحي.',
+    arabicBody: 'بقائمة ضيقة من خمسة ألفاظ حُدّدت قبل العدّ (كتاب، قرآن، الذكر، تنزيل، آيات) تكون أول كلمة أو ثاني كلمة بعد الحروف من ألفاظ الوحي في 22 سورة من 29، مقابل سورتين من 32 سورة طويلة أخرى. وبقائمة واسعة وُضعت بعد النظر فيما فات الأولى (كل لفظ يدل على: الكتاب، القرآن، التنزيل، الوحي، الذكر، الآيات، القلم، السطر) يصير العدد 26 من 29، مقابل 3 من 32 و6 من 85. وفي المواضع 38 إلى 66 من ترتيب النزول المأثور: 17 من 20 مقابل 1 من 9 بالقائمة الضيقة، و20 من 20 مقابل 2 من 9 بالواسعة.',
+    visual: <OpeningsTable/>,
+    measured: 'Narrow list 22 of 29 vs 2 of 32 (p = 1 × 10⁻⁸) · wide list 26 of 29 vs 3 of 32 (p = 8 × 10⁻¹¹) · places 38 to 66: 17 of 20 vs 1 of 9 (p = 0.0003), wide list 20 of 20 vs 2 of 9',
+    caveat: 'Only the narrow list is blind: the wide list was drawn up after seeing which surahs the narrow one missed. Windows of one, two and three words were all run, and two words gave the strongest figures. The p-values are one-sided. The order of revelation is the traditional one.',
+  },
+  {
+    id: 'N2', verdict: 'NEW', auto: true, surahRef: 'First word of all 114 surahs',
+    title: 'The first word leans on the letters',
+    statement: 'Sort every surah by the kind of word it starts with (after the letters, where there are letters). A pointing word (ذلك، تلك، كذلك) starts 10 of the 29 and none of the other 85. A bare noun with nothing before it (كتاب، تنزيل، ذكر) starts 9 of the 29 and 5 of the 85. Together that is 19 of 29 against 5 of 85, and against 3 of the 32 other long surahs (Surahs 9, 24 and 39, all three with a bare noun). Six more of the 29 start with an oath, among them all three one-letter openers (ص ق ن). Only four begin a sentence that stands alone: Surahs 3, 20, 29 and 30.',
+    arabicSummary: 'الكلمة الأولى بعد الحروف تستند إليها.',
+    arabicBody: 'صُنّفت السور كلها بحسب نوع أول كلمة فيها (بعد الحروف إن وُجدت). اسم الإشارة (ذلك، تلك، كذلك) يفتتح 10 من 29 ولا يفتتح أي سورة من السور الخمس والثمانين الأخرى. والاسم المرفوع المجرد (كتابٌ، تنزيلُ، ذكرُ) يفتتح 9 من 29 مقابل 5 من 85. المجموع 19 من 29 مقابل 5 من 85، ومقابل 3 فقط من السور الطوال الأخرى وهي 32 سورة. وست سور أخرى تبدأ بقسم، وأربع فقط تبدأ بجملة مستقلة.',
+    visual: <CountBars legend={[LETTERS, OTHERS]} rows={[
+      { label: 'Pointing word: ذلك، تلك، كذلك', bars: [{ k: 10, n: 29, color: T.gold }, { k: 0, n: 85, color: T.teal }] },
+      { label: 'Bare noun: كتاب، تنزيل، ذكر', bars: [{ k: 9, n: 29, color: T.gold }, { k: 5, n: 85, color: T.teal }] },
+      { label: 'Oath', bars: [{ k: 6, n: 29, color: T.gold }, { k: 15, n: 85, color: T.teal }] },
+      { label: 'A call: يا أيها', bars: [{ k: 0, n: 29, color: T.gold }, { k: 10, n: 85, color: T.teal }] },
+      { label: 'Anything else', bars: [{ k: 4, n: 29, color: T.gold }, { k: 55, n: 85, color: T.teal }] },
+    ]}/>,
+    measured: 'Pointing word 10 of 29 vs 0 of 85 (p = 3 × 10⁻⁷) · with bare nouns 19 of 29 vs 5 of 85 (p = 2 × 10⁻¹⁰) · against the 32 long others alone: 10 vs 0 (p = 0.0002) and 19 vs 3 (p = 5 × 10⁻⁶) · oath after all three one-letter openers (p = 0.006)',
+    caveat: 'The classes were assigned by rule from the morphology file. The class "a call" and the oath figure were added after the first count. That such openings need the letters before them is a grammatical reading.',
+  },
+  {
+    id: 'N3', verdict: 'NEW', surahRef: 'Every use in the text · 30 verses',
+    title: '"That is the Book", never "this"',
+    statement: 'Arabic has a near pointing word (هذا: this) and a far one (ذلك، تلك: that). Joined to the word كتاب or قرآن, or to "the signs of" either, the far word is used 9 times in the whole text, and all 9 are the statement right after the letters (ذلك الكتاب، تلك آيات الكتاب). The near word is used 21 times, and none of them follows the letters. Within these 30, the far word goes with "the Book" (8 of 9) and the near word with "the Recitation" (16 of 21).',
+    arabicSummary: '«ذلك الكتاب» لا «هذا الكتاب».',
+    arabicBody: 'مع لفظ «كتاب» أو «قرآن»، أو «آيات» مضافةً إلى أحدهما، ورد اسم الإشارة للبعيد (ذلك، تلك) 9 مرات في المصحف كله، وكلها في الجملة التي تلي الحروف مباشرة. وورد اسم الإشارة للقريب (هذا) 21 مرة، وليس منها واحدة بعد الحروف. والبعيد يقترن بلفظ «الكتاب» في 8 من 9، والقريب بلفظ «القرآن» في 16 من 21.',
+    visual: <ThisThatViz/>,
+    measured: 'Far word: 9 uses, 9 after the letters · near word: 21 uses, 0 after the letters (p = 7 × 10⁻⁸)',
+    caveat: 'The split between "the Book" and "the Recitation" was noticed in the list and then counted: a description, not a blind test. With a wider list of nouns (reminder, discourse, signs in general) the far word is used 57 times and only those 9 follow the letters (p = 0.02).',
+  },
+  {
+    id: 'N4', verdict: 'NEW', auto: true, surahRef: 'Whole text · three wordings',
+    title: 'Three wordings kept for the place after the letters',
+    statement: 'Five wordings about the Book were checked across the whole text. Three occur only, or almost only, in the statement that follows the letters. "The signs of the Book" or "of the Recitation": 8 of 8. "The wise Book" or "the wise Recitation": 3 of 3. "The sending-down of the Book": 4 of 5, and the fifth opens Surah 39, the surah just before the حم block. The other two are not kept for that place: "the clear Book" or "a clear recitation" stands there in 7 of its 14 uses, and "an Arabic recitation" in none of its 6.',
+    arabicSummary: 'ثلاث عبارات تكاد لا ترد إلا بعد الحروف.',
+    arabicBody: 'فُحصت خمس عبارات عن الكتاب في المصحف كله. ثلاث منها لا ترد إلا في الجملة التي تلي الحروف أو تكاد: «آيات الكتاب» و«آيات القرآن»: 8 من 8. «الكتاب الحكيم» و«القرآن الحكيم»: 3 من 3. «تنزيل الكتاب»: 4 من 5، والخامسة مطلع سورة الزمر التي تسبق الحواميم مباشرة. أما العبارتان الأخريان فليستا خاصتين بهذا الموضع: «الكتاب المبين» و«قرآن مبين» 7 من 14، و«قرآناً عربياً» 0 من 6.',
+    visual: <PhraseRows/>,
+    measured: 'آيات الكتاب / القرآن: 8 of 8 · الكتاب / القرآن الحكيم: 3 of 3 · تنزيل الكتاب: 4 of 5 · الكتاب المبين / قرآن مبين: 7 of 14 · قرآنا عربيا: 0 of 6',
+    caveat: 'Found by reading the openings, then counted across the whole text on the phrase as written. A separate test on every word pair used four times or more found three that live mostly after the letters, where chance gives about one (p = 0.04).',
+  },
+  {
+    id: 'N5', verdict: 'NEW', surahRef: 'The 61 long surahs · the word آية',
+    title: 'The word آية runs denser in the letter-surahs',
+    statement: 'The word آية (sign, verse) occurs 6.69 times per 1,000 words in the letter-surahs and 3.55 in the other long surahs. Eight of the ten densest long surahs carry letters, and when one letter-surah is set against one other long surah, the letter-surah is the denser of the two in 79% of pairings. Part of the gap is the Meccan period: among Meccan long surahs alone it is 7.31 against 5.23, and the letter-surah is the denser in 70% of pairings.',
+    arabicSummary: 'كلمة «آية» أكثر تردداً في السور ذات الحروف.',
+    arabicBody: 'ترد كلمة «آية» 6.69 مرة لكل ألف كلمة في السور ذات الحروف مقابل 3.55 في السور الطوال الأخرى، وثمانٍ من أكثر عشر سور طوال تردداً لها ذات حروف. وجزء من الفرق يعود إلى العهد المكي: بين السور المكية الطوال وحدها 7.31 مقابل 5.23، والفرق هنا أضعف دلالة.',
+    visual: <DotStrip title="The word آية per 1,000 words, the 61 long surahs" unit="per 1,000 words"
+                      note="Dashed lines: the pooled rate of each group."
+                      rows={SIGNS.map(r => ({ s: r.s, v: r.d, hi: r.muq }))}
+                      lines={[{ v: SIGNS_MEAN.others, label: `others ${SIGNS_MEAN.others}`, left: true },
+                        { v: SIGNS_MEAN.letters, label: `with letters ${SIGNS_MEAN.letters}` }]}
+                      legend={[{ color: T.gold, label: 'opens with letters' }, { color: REST, label: 'the other long surahs' }]}/>,
+    measured: '6.69 vs 3.55 per 1,000 words · denser in 79% of pairings (rank test p < 0.0001; pooled rates p = 0.002) · Meccan only 7.31 vs 5.23, 70% of pairings (rank test p = 0.014; pooled rates p = 0.06)',
+    caveat: 'Not blind: the test was written after a list had already shown 8 of the 10 densest to be letter-surahs. Among Meccan surahs alone the result is borderline: one test gives 0.014, the other 0.06.',
+  },
+  {
+    id: 'N6', verdict: 'NEW', surahRef: 'The 28 letters · all 40,116,600 half-alphabets',
+    title: 'The fourteen: one letter from each written shape',
+    statement: 'Set the dots aside and the 28 letters fall into 17 written shapes (ب ت ث share one, ج ح خ another). The 14 letters take exactly one letter from each of 14 shapes and none from three. In 13 of the 14 they take the commonest letter of the shape; ق is the exception. Only three of the 14 carry dots (ق ن ي). Counting every possible half-alphabet: 0.7% have no two letters of one shape, 0.09% have three dotted letters or fewer, and 0.6% cover as much of the text.',
+    arabicSummary: 'الأربعة عشر: حرف واحد من كل رسم.',
+    arabicBody: 'إذا أُهمل النقط كانت الحروف الثمانية والعشرون 17 رسماً (ب ت ث رسم واحد، ج ح خ رسم آخر). الحروف المقطعة تأخذ حرفاً واحداً فقط من كل رسم من 14 رسماً، وتترك ثلاثة (ب ت ث، د ذ، و). وفي 13 من 14 تأخذ أكثر حروف الرسم شيوعاً، والاستثناء القاف. وثلاثة فقط منها منقوطة (ق ن ي).',
+    visual: <ShapeGroups/>,
+    measured: 'No shape used twice: 0.7% of half-alphabets · at most 3 dotted: 0.09% · commonest of its shape in 13 of 14: 0.07% · coverage, dots, shape and sound classes together: 8 of 40,116,600',
+    caveat: 'The traits were chosen knowing the 14, and they overlap (common letters tend to be undotted). Given how much of the text the 14 cover, using no shape twice is no longer rare (p = 0.11), and none of the five sound classes is unusual on its own (p from 0.31 to 0.67). The shape result needs ن and ي to count as shapes of their own.',
+  },
+  {
+    id: 'N7', verdict: 'NEW', auto: true, surahRef: 'The 14 openers · 28 letter pairs',
+    title: 'Inside the openers, the letters keep the abjad order',
+    statement: 'Wherever two letters appear together in an opener they keep one order: across the 14 openers there are 28 such pairs, and none is ever reversed. That alone is not surprising (about half of random arrangements allow a single order). What stands out is which order. In 23 of the 28 pairs it is the old abjad order of the alphabet (ا ب ج د ه و ز …), against 19 for the order of frequency in the text and 14 for the modern alphabet order. Seven of the eleven openers with more than one letter are in abjad order from end to end.',
+    arabicSummary: 'داخل الفواتح تحافظ الحروف على ترتيب أبجد.',
+    arabicBody: 'حيثما اجتمع حرفان في فاتحة حافظا على ترتيب واحد: في الفواتح الأربع عشرة 28 زوجاً، ولا ينعكس أي زوج منها، وهذا وحده غير لافت، إذ يسمح نحو نصف الترتيبات العشوائية بترتيب واحد. وفي 23 زوجاً من 28 يوافق الترتيبُ ترتيبَ أبجد القديم (ا ب ج د ه و ز …)، مقابل 19 لترتيب الشيوع في النص و14 للترتيب الهجائي الحديث.',
+    visual: <CountBars rows={[
+      { label: 'Old abjad order: ا ب ج د ه و ز ح ط ي ك ل م ن …', bars: [{ k: 23, n: 28, color: T.gold }] },
+      { label: 'Abjad order, western (Maghribi) variant', bars: [{ k: 22, n: 28, color: T.gold }] },
+      { label: 'Order of frequency in the text', bars: [{ k: 19, n: 28, color: T.teal }] },
+      { label: 'Modern alphabet order: ا ب ت ث ج ح خ …', bars: [{ k: 14, n: 28, color: T.teal }] },
+      { label: 'Abjad order, leaving out the openers that begin with ا ل', bars: [{ k: 14, n: 19, color: T.gold }] },
+    ]} foot="The five pairs out of abjad order: س before م, ط before ه, ع before س, ك before ه, ك before ي. A single order fits only if حم and عسق are taken as two openers, as the verse division has them."/>,
+    measured: 'Abjad order in 23 of 28 pairs (p = 0.006) · western variant 22 (p = 0.015) · frequency order 19 (p = 0.12) · modern order 14 (p = 0.55) · fully in order: 7 of 11 openers (p = 0.016)',
+    caveat: 'Chance here means a single hidden order picked at random, tried 1,000,000 times. Four orders were compared; allowing for that, the abjad figure is about 0.02. Without the openers that begin with ا ل it is 14 of 19 (p = 0.06): much of the signal comes from الم and الر.',
+  },
+  {
+    id: 'N8', verdict: 'NEW', surahRef: 'The 29 letter-surahs · traditional order of revelation',
+    title: 'The one-letter openers come first',
+    statement: 'In the traditional order of revelation, the three one-letter openers (ن، ق، ص) are the first three letter-surahs. The nine surahs whose opener is used only once hold places 1 to 7, 9 and 29 among the 29. And 20 of the 29 letter-surahs fall in one stretch, places 38 to 66 of 114. A clock taken from the text alone agrees in direction: by average verse length, the one-letter surahs are the 2nd, 5th and 6th shortest of the 29.',
+    arabicSummary: 'السور المفتتحة بحرف واحد هي أول السور ذات الحروف في ترتيب النزول المأثور.',
+    arabicBody: 'في ترتيب النزول المأثور، السور الثلاث المفتتحة بحرف واحد (ن، ق، ص) هي أول ثلاث سور ذات حروف. والسور التسع التي لم تتكرر فواتحها تحتل المواضع 1 إلى 7 و9 و29 بين التسع والعشرين. وتقع 20 سورة من 29 في فترة واحدة، من الموضع 38 إلى 66، ولطول السور نصيب كبير في ذلك لأن السور الأولى قصيرة ولا حروف فيها. ومقياس من النص وحده (متوسط طول الآية) يوافق ذلك في الاتجاه.',
+    visual: <TimeViz/>,
+    measured: 'One-letter openers are the first three of 29 (p = 0.0003) · used-once openers (p = 0.0003) · verse-length ranks 2, 5, 6 (p = 0.008)',
+    caveat: 'The order of revelation is tradition, not text, and the list partly follows the order of the Book: 18 of its 113 neighbouring pairs are also neighbours in the Book, where chance gives one. Much of the 38-to-66 cluster is length: the earliest surahs are short and carry no letters. Among the 61 long surahs alone the densest stretch runs from place 2 to place 89 and holds 28 of the 29 (p = 0.013). The verse-length check uses the text only and is weaker.',
+  },
+  {
+    id: 'N9', verdict: 'NEW', auto: true, surahRef: 'Last three verses · the 61 long surahs',
+    title: 'The surah returns to the Book at its close',
+    statement: 'In 13 of the 29 letter-surahs, one of the last three verses names the Book again, by the narrow word list of the opening test (كتاب، قرآن، الذكر، تنزيل، آيات). Among the 32 other long surahs this happens in 2 (Surahs 8 and 57). With a wider list (any word built on ذكر، نزل or وحي as well) it is 20 of 29 against 6 of 32. Among Meccan surahs alone, by the narrow list: 11 of 26 against 0 of 17. The letter-surahs name the Book more often throughout, so part of this is their general habit: three verses in a row taken anywhere else in the same surahs would do it in 8.4 of the 29, against the 13 found at the close.',
+    arabicSummary: 'تعود السورة إلى ذكر الكتاب في خاتمتها.',
+    arabicBody: 'في 13 سورة من 29 تذكر إحدى الآيات الثلاث الأخيرة الكتاب من جديد، بالقائمة الضيقة المستعملة في اختبار المطلع. ويقع ذلك في سورتين فقط من 32 سورة طويلة أخرى (الأنفال والحديد). وبقائمة أوسع (بإضافة كل لفظ من جذور ذكر ونزل ووحي): 20 من 29 مقابل 6 من 32. وهذه السور أكثر ذكراً للكتاب في عمومها، فالمتوقع من عادتها 8.4 سورة والموجود في الخواتيم 13. فهو ميل لا قاعدة.',
+    visual: <CountBars legend={[LETTERS, { color: T.teal, label: 'the 32 other long surahs' }]} rows={[
+      { label: 'Narrow list of the opening test', bars: [{ k: 13, n: 29, color: T.gold }, { k: 2, n: 32, color: T.teal }] },
+      { label: 'Wider list: adds any word built on ذكر، نزل، وحي', bars: [{ k: 20, n: 29, color: T.gold }, { k: 6, n: 32, color: T.teal }] },
+    ]} foot="Letter-surahs that do it by the narrow list: 3, 7, 13, 20, 27, 28, 30, 31, 41, 42, 45, 50, 68."/>,
+    measured: '13 of 29 vs 2 of 32 (p = 0.0005) · wider list 20 of 29 vs 6 of 32 (p = 0.00008) · Meccan only 11 of 26 vs 0 of 17 (p = 0.001) · against the surahs\' own base rate: 13 found, 8.4 expected (p = 0.04)',
+    caveat: 'Fewer than half the letter-surahs do it by the narrow list: a tendency, not a rule. Measured against the surahs\' own habit of naming the Book it is modest. The Meccan split and the base-rate check were added after the first count.',
+  },
+  {
+    id: 'N10', verdict: 'NEW', auto: true, surahRef: 'The 29 letter-surahs · verse division',
+    title: 'Counted as a verse, the letters rhyme',
+    statement: 'In the Kufan verse count used by Hafs, the letters stand as a verse of their own in 19 of the 29 surahs and sit inside a longer first verse in 10. Read aloud, the letters end on the name of the last one (الم ends on ميم). Where the letters are a verse of their own, that ending falls in the same rhyme class as the ending of the next verse in 16 of 19 (m and n count as one class, as they do in the rhyme of the text). Where they sit inside a longer verse, that verse\'s own ending matches in 2 of 10. Of the eight transmissions checked, only the two with the Kufan count (Hafs and Shu\'ba) number the letters as verses; in the other six none of the 29 is.',
+    arabicSummary: 'حيث عُدّت الحروف آية جاءت على الفاصلة.',
+    arabicBody: 'في العدّ الكوفي المعمول به في رواية حفص تُعدّ الحروف آية مستقلة في 19 سورة من 29، وتدخل ضمن آية أطول في 10. حيث عُدّت آية وافق آخرها فاصلة الآية التالية في 16 من 19، وحيث لم تُعدّ وافق آخرُها فاصلةَ الآية التي تضمّها في 2 من 10. ومن الروايات الثماني التي فُحصت، روايتا العدّ الكوفي وحدهما (حفص وشعبة) تعدّان الحروف آيات.',
+    visual: <CountBars rows={[
+      { label: 'Letters as a verse of their own: rhyme with the next verse ending', bars: [{ k: 16, n: 19, color: T.gold }] },
+      { label: 'Letters inside a longer verse: rhyme with that verse\'s ending', bars: [{ k: 2, n: 10, color: T.teal }] },
+      { label: 'Letters numbered as a verse, Kufan count (Hafs, Shu\'ba)', bars: [{ k: 19, n: 29, color: T.gold }] },
+      { label: 'The same in Warsh, Qalun, al-Duri, al-Susi, al-Bazzi, Qunbul', bars: [{ k: 0, n: 29, color: T.teal }] },
+    ]}/>,
+    measured: 'Own verse: rhyme in 16 of 19 · inside a verse: 2 of 10 (p = 0.001)',
+    caveat: 'This shows that the verse division follows sound. It does not say what the letters mean.',
+  },
+  {
+    id: 'N11', verdict: 'OPEN', surahRef: 'The 14 openers · Uthmani spelling',
+    title: 'The 19 question stays open',
+    statement: 'For each of the 14 openers, add up how often its letters occur in the surahs it opens, in the Uthmani spelling with the basmala counted. Five of the 14 totals are multiples of 19: ق 57, يس 285, عسق 209, كهيعص 798 and حم 2,147. Chance alone gives five or more about 5 times in 10,000, and about 17 times in 1,000 once the 96 ways of spelling and counting that were tried are allowed for. Nine openers do not fit. Without the basmala only two fit. Across eight transmissions حم, ق and عسق keep their totals in all eight, while كهيعص and يس lose theirs in Warsh and Qalun (799 and 283) and keep them in the other six.',
+    arabicSummary: 'مسألة العدد 19 ما زالت مفتوحة.',
+    arabicBody: 'لكل فاتحة من الفواتح الأربع عشرة جُمع عدد مرات ورود حروفها في السور التي تفتتحها، بالرسم العثماني مع عدّ البسملة. خمسة مجاميع من 14 تقبل القسمة على 19: ق 57، يس 285، عسق 209، كهيعص 798، حم 2,147. وتسع فواتح لا تقبل. وبغير البسملة لا يبقى إلا اثنتان. فالمسألة لم تثبت ولم تسقط.',
+    visual: <NineteenTiles/>,
+    measured: '5 of 14 totals are multiples of 19 (binomial p = 0.0005; 0.017 after allowing for 96 ways of counting) · 9 of 14 are not',
+    caveat: 'Unproven. It depends on the spelling, on counting the basmala, and on the transmission. In the plain spelling 3 of the 14 totals fit (p = 0.06), and counted on undotted letter shapes none do. The Uthmani spelling was taken up after the plain spelling had been counted.',
+  },
+  {
+    id: 'N12', verdict: 'MISS', auto: true, surahRef: 'Tests that came out at chance level',
+    title: 'Tried and found nothing: a selection',
+    statement: 'A search that reports only its hits misleads. The December search stored about 250 chance figures across seven rounds of tests, and follow-up scripts printed more. About 100 of the stored figures are below 0.05 before any correction; the rest are at chance level. The nine lines below are a selection of the ideas that found nothing, listed so that the hits can be weighed against the number of things tried. The Method page says which findings survive a correction for that number.',
+    arabicSummary: 'ما جُرّب ولم يُظهر شيئاً.',
+    arabicBody: 'البحث الذي لا يذكر إلا ما وجده يضلّل القارئ. حُفظ في سجلات بحث ديسمبر نحو 250 رقماً للمقارنة بالمصادفة، نحو 100 منها دون 0.05 قبل أي تصحيح، والباقي في حدود المصادفة. وهذه مختارات مما جُرّب ولم يُظهر شيئاً: قيم حساب الجُمّل للفواتح، وورود حروف كل فاتحة في أوائل كلمات سورتها، وكلمة مميِّزة لكل حرف، وسلسلة تربط السورة بما بعدها، وتخمين فاتحة السورة من مفرداتها.',
+    visual: <PlainList items={[
+      { t: 'Number values of the openers (abjad numerals)', d: 'multiples of 19: 0 of 14 · multiples of 7: 4 (p = 0.11) · primes: 3 (p = 0.32) · Fibonacci: 0 · one figure in this test did come out: larger values sit earlier in the Book (r = −0.57, p = 0.002), though not earlier in time (p = 0.81)' },
+      { t: 'Do the opener\'s letters run richer in its own surah?', d: 'share of all letters p = 0.04 before correction, carried by ق in Surah 50 · at the start of words p = 0.51 · at the start of roots p = 0.19' },
+      { t: 'A signature word for each letter', d: 'best case ص with ذكر: p = 0.017 alone, 0.40 after correction' },
+      { t: 'A chain of letters: where the opener changes, does the new one keep a letter of the old?', d: 'order of the Book 4 of 10 changes (p = 0.11) · order of revelation 8 of 13 (p = 0.09)' },
+      { t: 'Is a letter-surah\'s closest match in vocabulary a surah with the same opener?', d: '4 of 29, with 4.3 expected by chance (p = 0.62)' },
+      { t: 'Does sharing an opener add likeness beyond being neighbours in the Book?', d: 'same-opener neighbours against other neighbouring long surahs: verse endings p = 0.0003, vocabulary p = 0.06 · but against neighbouring letter-surahs with a different opener (a contrast added after the first run): verse endings p = 0.66, vocabulary p = 0.49' },
+      { t: 'Word and verse totals of the 14 openers as multiples of 19', d: '1 of 14 each way (words with the basmala, words without it, verses) · no divisor from 2 to 60 stands out: p = 0.63, 0.56 and 0.07' },
+      { t: 'The opener\'s letters clumped or front-loaded in the surah', d: 'clumping p = 0.91 · front-loading p = 0.13' },
+      { t: 'Do the letters inside an opener run from throat to lips?', d: 'Sibawayh\'s order 21 of 28 pairs (p = 0.06) · al-Khalil\'s 11 of 28 (p = 0.49)' },
+    ]}/>,
+    measured: 'Nine of the ideas that came out at chance level, with their figures · about 250 chance figures stored in all',
+  },
+  {
+    id: 'N13', verdict: 'READING', auto: true, surahRef: 'A reading of the counts, not a count',
+    title: 'Where this leaves the question',
+    statement: 'What the counts support: the letters and the sentence after them work as one opening. The letters come first, and what follows names the revelation: "that is the Book", "those are the signs of the Book", "a Book sent down". It says "that" and never "this". In the traditional order the one-letter openers come first. Reading "that" as pointing back at the letters is a matter of grammar, not something a count can show. What the counts do not answer: what each letter stands for, why these fourteen and no others, and why these 29 surahs. No count here states what God intends by the letters.',
+    arabicSummary: 'أين تقف المسألة الآن.',
+    arabicBody: 'ما يؤيده العدّ: الحروف والجملة التي تليها مطلع واحد. تأتي الحروف أولاً، ثم يأتي ما يسمّي الوحي، وإذا أشار إليه فبلفظ البعيد: «ذلك الكتاب»، «تلك آيات الكتاب»، ولا يأتي بلفظ «هذا». أما أن الإشارة عائدة إلى الحروف فرأي نحوي لا يثبته العدّ. وما لا يجيب عنه العدّ: معنى كل حرف، ولماذا هذه الأربعة عشر دون غيرها، ولماذا هذه السور التسع والعشرون. ولا يقول أي عدٍّ هنا ما مراد الله بهذه الحروف.',
+    visual: <TwoColumns
+      left={{ title: 'The counts support', glyph: '✓', color: T.green, items: [
+        'The letters are followed at once by a statement about the revelation (22 of 29 by the narrow list, 26 by the wide one).',
+        'That statement says "that", never "this" (9 of 9).',
+        'Its wording is kept for this place (آيات الكتاب: 8 of 8).',
+        'The 14 letters are one from each written shape, mostly the commonest.',
+        'In the traditional order of revelation the one-letter openers come first.',
+      ] }}
+      right={{ title: 'The counts do not answer', glyph: '?', color: T.amber, items: [
+        'Whether "that" points back at the letters: a reading of the grammar.',
+        'What any single letter stands for.',
+        'Why these fourteen letters and not others.',
+        'Why these 29 surahs and not other long surahs of the same period.',
+        'Whether 19 governs the opener totals.',
+        'What God intends by the letters.',
+      ] }}/>,
+    measured: 'Function: described by counts. Meaning: not decoded.',
+  },
+];
+
+const pick = v => PANELS.filter(p => p.verdict === v);
+
+const n = v => pick(v).length;
+const fresh = FINDINGS.filter(p => p.verdict === 'NEW').length;
+const byId = ids => ids.map(id => FINDINGS.find(p => p.id === id));
+
+// The address of a card in the page link: #n1 for a new finding, #f22 for a first-edition one.
+export const anchorOf = id => (typeof id === 'number' ? `f${id}` : id.toLowerCase());
+
 export const TABS = [
-  { label:'Master Topology',         icon:'●', type:'master'                },
-  { label:'Geometry & Constants',    icon:'⬢', indices:[0,1,2]             },
-  { label:'Anomalies & Clusters',    icon:'✖', indices:[3,4,5]            },
-  { label:'Orthogonal Spikes',       icon:'⬈', indices:[6,7,8]            },
-  { label:'Prime Networks',          icon:'⯄', indices:[9,10,11]          },
-  { label:'Systemic Stability',      icon:'■', indices:[12,13,14]         },
-  { label:'Dimensional Topology',    icon:'◆', indices:[15,16,17]         },
-  { label:'Phonetic Architecture',   icon:'▲', indices:[18,19,20]         },
-  { label:'Intertextual Bridge',     icon:'▬', indices:[21,22,23]         },
-  { label:'Phase 2 Findings',        icon:'★', indices:[24]               },
-  { label:'Al-Hawamim Heritage',     icon:'۩', indices:[25,26,27]         },
-  { label:'Frequencies & Effect',    icon:'▰', indices:[28,29,30]         },
-  { label:'Computational Analysis',  icon:'◧', indices:[31,32,33,34]     },
+  { label: 'Overview', slug: 'overview', icon: '●', type: 'master' },
+  {
+    label: 'New Findings', slug: 'new', icon: '＋', cards: FINDINGS,
+    groups: [
+      { title: 'What follows the letters', ar: 'ما يلي الحروف', cards: byId(['N1', 'N2', 'N3', 'N4', 'N5']) },
+      { title: 'The fourteen letters', ar: 'الحروف الأربعة عشر', cards: byId(['N6', 'N7']) },
+      { title: 'Time, close and rhyme', ar: 'الزمن والخاتمة والفاصلة', cards: byId(['N8', 'N9', 'N10']) },
+      { title: 'What stays open', ar: 'ما بقي مفتوحاً', cards: byId(['N11', 'N12', 'N13']) },
+    ],
+    intro: `What new counting found in December 2026: ${fresh} findings, each with its count, its chance figure and its limits. The last three cards are an open question, a selection of the tests that found nothing, and a reading of where the question stands.`,
+    introAr: 'ما أظهره العدّ الجديد في ديسمبر 2026: مع كل نتيجة عددها ومقارنتها بالمصادفة وحدودها، ثم مسألة مفتوحة، ومختارات مما جُرّب ولم يثبت، ورأي فيما انتهى إليه البحث.',
+  },
+  {
+    label: 'Holds & Corrected', slug: 'holds', icon: '✓', cards: [...pick('HOLDS'), ...pick('CORRECTED'), ...pick('READING')],
+    groups: [
+      { title: 'Holds', ar: 'ثبت', cards: pick('HOLDS') },
+      { title: 'Corrected', ar: 'صُحّح', cards: pick('CORRECTED') },
+      { title: 'A reading', ar: 'رأي', cards: pick('READING') },
+    ],
+    intro: `${n('HOLDS') + n('CORRECTED') + n('READING')} of the first edition's ${PANELS.length} findings. ${n('HOLDS')} ${n('HOLDS') === 1 ? 'stands' : 'stand'} after re-checking. ${n('CORRECTED')} keep something real, at a different size or with a different meaning. ${n('READING')} ${n('READING') === 1 ? 'is a reading' : 'are readings'} that counting can neither confirm nor refute. Each card shows what was printed and what the text gives.`,
+    introAr: 'ما ثبت من الطبعة الأولى بعد المراجعة، وما فيه أصل صحيح لكن بحجم أو معنى مختلف، ورأي لا يحسمه العدّ. في كل بطاقة ما نُشر أولاً وما يعطيه النص.',
+  },
+  {
+    label: 'Arithmetic Only', slug: 'arithmetic', icon: '=', cards: pick('ARITHMETIC'),
+    intro: `${n('ARITHMETIC')} findings whose sums are right but measure nothing in the text. The same sum comes out for any letters, any surahs, or any constant one cares to pick.`,
+    introAr: 'حسابات صحيحة لكنها لا تقيس شيئاً في النص: يخرج الناتج نفسه مع أي حروف أو أي سور أو أي ثابت يُختار.',
+  },
+  {
+    label: 'Withdrawn', slug: 'withdrawn', icon: '✕', cards: pick('WITHDRAWN'),
+    intro: `${n('WITHDRAWN')} findings whose figures do not come out of the text. They stay on the site, struck through, with the re-count beside them.`,
+    introAr: 'نتائج لا يعطي النصُّ أرقامها. بقيت في الموقع مشطوبة ومعها العدّ الصحيح.',
+  },
+  { label: 'Method', slug: 'method', icon: '§', type: 'method' },
+];
+
+// Overview tiles: what became of the first edition's findings, and what was added.
+export const TILES = [
+  { verdict: 'HOLDS', n: n('HOLDS'), label: n('HOLDS') === 1 ? 'holds' : 'hold', sub: 'after re-checking', tab: 2 },
+  { verdict: 'CORRECTED', n: n('CORRECTED'), label: 'corrected', sub: 'real, at another size or meaning', tab: 2 },
+  { verdict: 'ARITHMETIC', n: n('ARITHMETIC'), label: 'arithmetic only', sub: 'right sums that measure nothing', tab: 3 },
+  { verdict: 'WITHDRAWN', n: n('WITHDRAWN'), label: 'withdrawn', sub: 'figures not in the text', tab: 4 },
+  { verdict: 'READING', n: n('READING'), label: n('READING') === 1 ? 'a reading' : 'readings', sub: 'counting cannot settle it', tab: 2 },
+  { verdict: 'NEW', n: fresh, label: 'new findings', sub: 'counted in December 2026', tab: 1 },
 ];

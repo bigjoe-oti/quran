@@ -1,422 +1,313 @@
-import React, { useState } from 'react';
-import { TransformWrapper, TransformComponent } from 'react-zoom-pan-pinch';
+import React from 'react';
 import { useTooltip } from '../context/TooltipContext';
 import Defs from './Defs';
-import { T, MUQSURAHS, HAMIN, MUQLETT, RING_GUIDE } from '../constants/data';
-import { polar, toRad } from '../utils/math';
+import { T, HAMIN, RING_GUIDE, VERDICTS } from '../constants/data';
+import { polar, iso } from '../utils/math';
+import { LETTERS28, OPENINGS, LONG_OTHERS, CORPUS } from '../constants/facts';
 
-export const MasterCanvas = () => {
+const cx = 500, cy = 500;
+const TABS_METHOD = 5;   // the Method tab
+const ONE = new Set([38, 50, 68]);
+const BODY = '"Advent Pro", "Amiri", sans-serif';
+const KUFI = '"Reem Kufi", sans-serif';
+const QURAN = '"Amiri", serif';   // the Quran's own letters, set in naskh
+const LABEL = '#8FA9C4';
+const num = n => n.toLocaleString('en-US');
+const at = (i, n) => -90 + (i * 360) / n;   // first mark at the top, then clockwise
+const FIRST_WORD = { pointing: 'a pointing word (that, those, thus)', noun: 'a bare noun', oath: 'an oath', other: 'a sentence that stands alone' };
+const HIT = { background: 'rgba(224,184,74,0.2)', color: T.goldLt, borderRadius: 4, padding: '0 5px' };
+const HIT_WIDE = { color: T.goldLt, borderRadius: 4, padding: '0 5px', boxShadow: `inset 0 0 0 1.5px ${T.gold}` };
+const BTN = 'text-[13px] px-3 py-1.5 rounded-lg border transition-colors hover:bg-white/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300';
+
+// One surah read off the map: its opener, the words after it, and what the counts say about it.
+const Readout = ({ o, onPrev, onNext }) => {
+  const state = o.narrow ? { text: 'Opens on the revelation · narrow list', color: T.gold }
+    : o.wide ? { text: 'Opens on the revelation · wide list only', color: T.goldLt }
+    : { text: 'Does not open on the revelation', color: T.red };
+  const facts = [
+    ['First word', FIRST_WORD[o.cls]],
+    ['Revelation word', o.wide ? `word ${o.pos} after the letters` : `not until word ${o.pos}`],
+    ['Order of revelation', `${o.order} of 114, by tradition`],
+    ['The letters', o.ownVerse ? `a verse of their own${o.rhyme ? ', rhyming with the next' : ''}` : 'inside a longer first verse'],
+    ['At the close', o.close ? 'the last three verses name the Book again' : 'the last three verses do not name the Book'],
+  ];
+  return (
+    <div className="rounded-xl border p-4" style={{ background: T.card, borderColor: `${T.gold}66` }} aria-live="polite">
+      <div className="flex items-center gap-3">
+        <span className="text-[44px] leading-none" lang="ar" style={{ color: T.gold, fontFamily: QURAN, fontWeight: 700 }}>{o.opener}</span>
+        <div className="min-w-0">
+          <div className="text-lg leading-tight" style={{ color: T.text, fontFamily: '"Righteous", display' }}>Surah {o.s}</div>
+          <div className="text-[13px] flex items-center gap-1.5" style={{ color: T.dim, fontFamily: BODY, fontWeight: 600 }}>
+            <i className="inline-block w-2 h-2 rounded-full shrink-0" style={{ background: o.narrow || !o.wide ? state.color : 'transparent', border: `2px solid ${state.color}` }}/>
+            {state.text}
+          </div>
+        </div>
+        <div className="ml-auto flex gap-1.5 shrink-0">
+          <button type="button" onClick={onPrev} aria-label="Previous letter-surah" className={`${BTN} min-w-[44px] min-h-[44px] !text-xl`} style={{ color: T.text, borderColor: T.borderBr, fontFamily: BODY, fontWeight: 700 }}>‹</button>
+          <button type="button" onClick={onNext} aria-label="Next letter-surah" className={`${BTN} min-w-[44px] min-h-[44px] !text-xl`} style={{ color: T.text, borderColor: T.borderBr, fontFamily: BODY, fontWeight: 700 }}>›</button>
+        </div>
+      </div>
+      <p className="text-[27px] leading-relaxed mt-3 pb-3 border-b" dir="rtl" lang="ar" style={{ color: T.text, fontFamily: QURAN, borderColor: T.border }}>
+        <span style={{ color: T.goldLt }}>{o.opener}</span>{' '}
+        {o.words.split(' ').map((w, i) => (
+          <React.Fragment key={i}><span style={o.wide && i === o.pos - 1 ? (o.narrow ? HIT : HIT_WIDE) : undefined}>{w}</span>{' '}</React.Fragment>
+        ))}
+        <span style={{ color: LABEL }}>…</span>
+      </p>
+      <dl className="grid grid-cols-[124px_1fr] gap-x-3 gap-y-1.5 mt-3 text-[13.5px] leading-snug" style={{ fontFamily: BODY }}>
+        {facts.map(([k, v]) => (
+          <React.Fragment key={k}>
+            <dt style={{ color: LABEL }}>{k}</dt>
+            <dd style={{ color: T.text }}>{v}</dd>
+          </React.Fragment>
+        ))}
+      </dl>
+    </div>
+  );
+};
+
+// Overview: the correction notice, the tally of verdicts, and one map of the letters and the 29 surahs drawn from counts.
+export const MasterCanvas = ({ tiles = [], onOpen = () => {} }) => {
   const { showTooltip, hideTooltip, moveTooltip } = useTooltip();
-  const [hovered, setHovered] = React.useState(null);
-  const cx=500, cy=500;
-
-  // Pre-computed constants
-  const MUQ_SURAHS_ARR = [2,3,7,10,11,12,13,14,15,19,20,26,27,28,29,30,31,32,36,38,40,41,42,43,44,45,46,50,68];
-  const HAMIN_SET_M    = new Set([40,41,42,43,44,45,46]);
-  const NO_REF_SET     = new Set([19,29,30,68]);
-  const MUQLETT_ARR    = ['ا','ل','م','ص','ر','ك','ه','ي','ع','ط','س','ح','ق','ن'];
+  const [sel, setSel] = React.useState(2);            // the surah shown in the readout
+  const [guide, setGuide] = React.useState(2);        // the open entry of the reading guide
+  const [large, setLarge] = React.useState(false);   // phones: the map at 2.4 times, panned by scrolling
+  const mapBox = React.useRef(null);
+  React.useEffect(() => {
+    const b = mapBox.current;
+    if (b && large) { b.scrollLeft = (b.scrollWidth - b.clientWidth) / 2; b.scrollTop = (b.scrollHeight - b.clientHeight) / 2; }
+  }, [large]);
+  const tip = text => ({ onMouseEnter: e => showTooltip(text, e), onMouseMove: moveTooltip, onMouseLeave: hideTooltip });
+  const maxN = Math.max(...LETTERS28.map(l => l.n));
+  const top3 = new Set([...LETTERS28].sort((a, b) => b.n - a.n).slice(0, 3).map(l => l.l));
+  const opens = OPENINGS.filter(o => o.wide).length, strict = OPENINGS.filter(o => o.narrow).length;
+  const wideOnly = OPENINGS.filter(o => o.wide && !o.narrow).map(o => o.s);
+  const others = { narrow: LONG_OTHERS.filter(o => o.narrow).length, wide: LONG_OTHERS.filter(o => o.wide).length };
+  const held = (tiles.find(t => t.verdict === 'HOLDS') || {}).n;
+  const order = OPENINGS.map(o => o.s);
+  const step = d => setSel(s => order[(order.indexOf(s) + d + order.length) % order.length]);
+  const chosen = OPENINGS.find(o => o.s === sel);
+  const hm0 = polar(cx, cy, 318, at(order.indexOf(40), 29) - 5), hm1 = polar(cx, cy, 318, at(order.indexOf(46), 29) + 5);
 
   return (
     <div className="w-full flex flex-col items-center gap-6 px-2 py-6">
 
-      {/* ── Title ─────────────────────────────────────────────────── */}
-      <div className="text-center">
-        <p className="text-[15px] font-mono tracking-[0.4em] uppercase mb-2 font-bold"
-           style={{color:T.teal, filter: 'drop-shadow(0 0 8px rgba(34,211,238,0.5))'}}>Phase I · System Topology Overview</p>
-        <h1 className="text-3xl md:text-[54px] leading-tight font-black tracking-wide text-transparent bg-clip-text
-                       bg-gradient-to-r from-yellow-100 via-yellow-400 to-yellow-100 uppercase drop-shadow-[0_0_20px_rgba(224,184,74,0.6)]"
-            style={{fontFamily:'"Righteous", display', paddingBottom: '8px'}}>
-          Mathematical Signatures<br/>of Intentional Design
+      {/* ── Correction notice ─────────────────────────────────────── */}
+      <div className="text-center max-w-4xl">
+        <p className="text-[13px] font-mono mb-3" style={{ color: T.teal }}>Second edition · December 2026</p>
+        <p className="text-[15px] md:text-lg mb-2" style={{ color: LABEL, fontFamily: '"Righteous", display' }}>
+          <span className="line-through" style={{ textDecorationColor: 'rgba(244,63,110,0.85)', textDecorationThickness: '2px' }}>
+            Mathematical Signatures of Intentional Design
+          </span>
+        </p>
+        <h1 className="text-3xl md:text-[46px] leading-tight text-transparent bg-clip-text bg-gradient-to-r from-yellow-100 via-yellow-400 to-yellow-100
+                       drop-shadow-[0_0_20px_rgba(224,184,74,0.45)]"
+            style={{ fontFamily: '"Righteous", display', paddingBottom: '8px' }}>
+          The Opening Letters,<br/>Re-counted from the Text
         </h1>
-        <p className="text-lg tracking-widest mt-5 opacity-100" style={{color:T.goldLt, fontFamily: '"Reem Kufi", sans-serif', filter: 'drop-shadow(0 0 5px rgba(224,184,74,0.4))'}}>
-          القرآن الكريم · الحروف المقطعة · ٢٩ سورة · ١٤ حرفاً
+        <p className="text-lg mt-3" dir="rtl" lang="ar" style={{ color: T.goldLt, fontFamily: KUFI, textWrap: 'balance' }}>
+          الحروف المقطعة · إعادة العدّ من النص · 29 سورة · 14 حرفاً
+        </p>
+        <p className="text-[16.5px] md:text-[17.5px] leading-relaxed mt-5 mx-auto max-w-[68ch]" style={{ color: 'rgba(232,238,246,0.92)', fontFamily: BODY }}>
+          The first edition of this site (March 2026) printed 35 findings about the 14 letters that open 29 surahs.
+          In May 2026 every one of them was checked again, the counts against the text itself. {held} {held === 1 ? 'stands' : 'stand'};
+          the other {35 - held} were corrected, set aside as arithmetic only, withdrawn, or kept as a reading that counting cannot settle.
+          This edition shows, card by card, what was printed and what the text gives, and adds what new counting found.
+        </p>
+      </div>
+
+      {/* ── Tally of verdicts ─────────────────────────────────────── */}
+      <div className="flex flex-col items-center gap-2.5">
+        <div className="flex flex-wrap justify-center items-end gap-x-8 gap-y-4">
+          {[
+            { title: 'What became of the 35 findings', list: tiles.filter(t => t.verdict !== 'NEW') },
+            { title: 'Added in this edition', list: tiles.filter(t => t.verdict === 'NEW') },
+          ].map(group => (
+            <div key={group.title} className="flex flex-col items-center gap-2">
+              <p className="text-[12.5px]" style={{ color: LABEL, fontFamily: BODY }}>{group.title}</p>
+              <div className={group.list.length > 1 ? 'grid grid-cols-2 sm:flex sm:flex-wrap sm:justify-center gap-3' : 'flex justify-center'}>
+                {group.list.map(t => {
+                  const V = VERDICTS[t.verdict];
+                  return (
+                    <button key={t.verdict} type="button" onClick={() => onOpen(t.tab)}
+                            className="flex items-center gap-3 rounded-xl px-4 py-2.5 border text-left transition-colors hover:bg-white/5
+                                       focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
+                            style={{ background: T.panel, borderColor: `${V.color}77`, borderTop: `3px solid ${V.color}` }}>
+                      <span className="text-3xl tabular-nums" style={{ color: T.text, fontFamily: '"Righteous", display' }}>{t.n}</span>
+                      <span className="flex flex-col">
+                        <span className="text-[13.5px]" style={{ color: T.text, fontFamily: BODY, fontWeight: 600 }}>
+                          <b style={{ color: V.color }}>{V.glyph}</b> {t.label}
+                        </span>
+                        <span className="text-[11px]" style={{ color: LABEL, fontFamily: BODY }}>{t.sub}</span>
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
+        </div>
+        <p className="text-[12.5px] text-center" style={{ color: LABEL, fontFamily: BODY }}>
+          Also in this edition: one open question (the number 19), a selection of the tests that found nothing, and a note on where the question stands.
         </p>
       </div>
 
       {/* ── Two-column layout ─────────────────────────────────────── */}
-      <div className="w-full flex flex-col xl:flex-row gap-8 items-start justify-center mt-6">
+      <div className="w-full flex flex-col xl:flex-row gap-8 items-start justify-center mt-4">
 
-        {/* ── SVG Diagram ───────────────────────────────────────── */}
         <div className="w-full xl:w-[720px] shrink-0">
-          <svg viewBox="0 0 1000 1000" className="w-full"
-               style={{filter:'drop-shadow(0 0 50px rgba(34,211,238,0.12))'}}
-               role="img" aria-label="Master topology map: concentric rings showing the mathematical architecture of the Quran Muqattaat system.">
+          <div ref={mapBox} className={large ? 'overflow-auto rounded-2xl' : ''} style={large ? { aspectRatio: '1 / 1' } : undefined}>
+          <svg viewBox="0 0 1000 1000" className="block" style={{ width: large ? '240%' : '100%', maxWidth: 'none', filter: 'drop-shadow(0 0 50px rgba(34,211,238,0.12))' }}
+               role="img" aria-label={`Map of the opening letters. Outer ring: the 28 letters, the 14 opening letters in gold, each with a bar for how often it is written. Inner ring: the 29 surahs that open with letters, each with its opener; ${strict} of them open on the revelation by the narrow list and ${opens} by the wide one.`}>
             <Defs/>
-
-            {/* CSS animations for center geometry */}
-            <style>{`
-              @keyframes spin14 { from{transform-origin:500px 500px;transform:rotate(0deg)} to{transform-origin:500px 500px;transform:rotate(360deg)} }
-              @keyframes pulseCore { 0%,100%{opacity:.75} 50%{opacity:1} }
-              @keyframes traceArc  { 0%{stroke-dashoffset:600} 100%{stroke-dashoffset:0} }
-              @keyframes blinkNode { 0%,100%{opacity:0.5;} 50%{opacity:0.95;} }
-              .spin14 { animation: spin14 160s linear infinite; }
-              .pulse-core { animation: pulseCore 4s ease-in-out infinite; }
-              .blink-node-1 { animation: blinkNode 6s ease-in-out infinite; }
-              .blink-node-2 { animation: blinkNode 8s ease-in-out infinite 2s; }
-              .blink-node-3 { animation: blinkNode 10s ease-in-out infinite 1s; }
-            `}</style>
-
-            {/* ── Ambient background ──────────────────────────────── */}
             <circle cx={cx} cy={cy} r="490" fill="url(#gBgR)" opacity=".95"/>
             <circle cx={cx} cy={cy} r="480" fill="url(#gTealR)" opacity=".75"/>
-            {/* Subtle radial lines from center — sacred geometry feel */}
-            {Array.from({length:28},(_,i)=>{
-              const p=polar(cx,cy,485,i*360/28);
-              return <line key={i} x1={cx} y1={cy} x2={p.x} y2={p.y}
-                           stroke={T.grid} strokeWidth=".5" opacity=".35"/>;
+
+            {/* Ring A: the 28 letters · Ring B: how often each is written */}
+            <circle cx={cx} cy={cy} r="440" fill="none" stroke="#0A1525" strokeWidth="58" opacity=".9"/>
+            <circle cx={cx} cy={cy} r="336" fill="none" stroke={T.grid} strokeWidth="1"/>
+            {LETTERS28.map((l, i) => {
+              const a = at(i, 28), p = polar(cx, cy, 440, a);
+              const b0 = polar(cx, cy, 337, a), b1 = polar(cx, cy, 337 + Math.max(1.5, 72 * l.n / maxN), a);
+              const t1 = polar(cx, cy, 414, a), lab = polar(cx, cy, 392, a + 5.2);
+              return (
+                <g key={l.l} {...tip(`${l.l}: written ${num(l.n)} times${l.in ? ' · one of the 14' : ''}`)}>
+                  <line x1={b0.x} y1={b0.y} x2={t1.x} y2={t1.y} stroke={T.grid} strokeWidth="1"/>
+                  <line x1={b0.x} y1={b0.y} x2={b1.x} y2={b1.y} stroke={l.in ? T.gold : '#4D6F93'} strokeWidth="11"/>
+                  {top3.has(l.l) && <text x={lab.x} y={lab.y + 4} textAnchor="middle" fontSize="13" fill={T.dim}
+                                          style={{ fontFamily: 'ui-monospace, Menlo, monospace' }}>{num(l.n)}</text>}
+                  <circle cx={p.x} cy={p.y} r="23" fill={l.in ? T.gold : '#13233D'} stroke={l.in ? T.goldLt : T.borderBr} strokeWidth="1.5"/>
+                  <text x={p.x} y={p.y + 9} textAnchor="middle" fontSize="31" fontWeight="700" fill={l.in ? T.bg : LABEL}
+                        style={{ fontFamily: QURAN }}>{l.l}</text>
+                </g>
+              );
             })}
 
-            {/* ══════════════════════════════════════════════════════
-                RING A — 28-letter Arabic Alphabet (r=440)
-            ════════════════════════════════════════════════════════ */}
-            <circle cx={cx} cy={cy} r="440" fill="none"
-                    stroke={T.border} strokeWidth="60" opacity=".5"/>
-            {/* Ring A label arc */}
-            <text style={{fontSize:14,fill:T.muted,fontWeight:'600',letterSpacing:'2px'}} >
-              <textPath href="#ringA-path" startOffset="3%">
-                RING A · 28-LETTER ARABIC ALPHABET · الأبجد العربي الكامل
-              </textPath>
+            {/* Ring C: the 29 surahs · Ring D: each surah's opener */}
+            <circle cx={cx} cy={cy} r="265" fill="none" stroke="#0A1525" strokeWidth="60" opacity=".9"/>
+            <path d={`M ${hm0.x} ${hm0.y} A 318 318 0 0 1 ${hm1.x} ${hm1.y}`} fill="none" stroke={T.blue} strokeWidth="3" strokeLinecap="round"/>
+            {OPENINGS.map((o, i) => {
+              const a = at(i, 29), p = polar(cx, cy, 265, a), d = polar(cx, cy, 301, a), t = polar(cx, cy, 212, a);
+              const len = o.opener.replace(' ', '').length;
+              const hm = HAMIN.has(o.s), one = ONE.has(o.s);
+              return (
+                <g key={o.s} style={{ cursor: 'pointer' }} onClick={() => setSel(o.s)} onMouseEnter={() => setSel(o.s)}>
+                  {o.s === sel && <>
+                    <line x1={polar(cx, cy, 152, a).x} y1={polar(cx, cy, 152, a).y} x2={polar(cx, cy, 190, a).x} y2={polar(cx, cy, 190, a).y} stroke={T.goldLt} strokeWidth="1.5" opacity=".8"/>
+                    <circle cx={p.x} cy={p.y} r="26" fill="none" stroke="#FFFFFF" strokeWidth="2.5"/>
+                  </>}
+                  <circle cx={p.x} cy={p.y} r="30" fill="transparent"/>
+                  <circle cx={p.x} cy={p.y} r="19" fill={hm ? T.blue : '#13233D'} stroke={one ? T.gold : hm ? T.blue : T.teal} strokeWidth={one ? 3.5 : 1.5}/>
+                  <text x={p.x} y={p.y + 5.5} textAnchor="middle" fontSize="16" fontWeight="700" fill={hm ? T.bg : T.text}>{o.s}</text>
+                  {o.wide
+                    ? <circle cx={d.x} cy={d.y} r={o.narrow ? 5.5 : 4.8} fill={o.narrow ? T.gold : 'none'} stroke={T.gold} strokeWidth={o.narrow ? 0 : 2.2}/>
+                    : <text x={d.x} y={d.y + 6.5} textAnchor="middle" fontSize="19" fontWeight="900" fill={T.red}>✕</text>}
+                  <text x={t.x} y={t.y + 7} textAnchor="middle" fontSize={len <= 2 ? 25 : len === 3 ? 21 : len === 4 ? 19 : 16}
+                        fontWeight="700" fill={T.goldLt} style={{ fontFamily: QURAN }}>{o.opener}</text>
+                </g>
+              );
+            })}
+
+            {/* Core */}
+            <circle cx={cx} cy={cy} r="150" fill={T.bg} stroke={T.gold} strokeWidth="1.5" opacity=".96"/>
+            <circle cx={cx} cy={cy} r="138" fill="none" stroke={T.gold} strokeWidth="1" strokeDasharray="2,9" opacity=".6"/>
+            <text x={cx} y={cy - 8} textAnchor="middle" fontSize={[0, 104, 104, 104, 84, 68, 60][chosen.opener.replace(' ', '').length] || 60} fontWeight="700" fill={T.gold}
+                  style={{ fontFamily: QURAN, filter: 'drop-shadow(0 0 14px rgba(224,184,74,0.45))' }}>{chosen.opener}</text>
+            <text x={cx} y={cy + 62} textAnchor="middle" fontSize="23" fill={T.text} style={{ fontFamily: '"Righteous", display' }}>Surah {chosen.s}</text>
+            <text x={cx} y={cy + 90} textAnchor="middle" fontSize="15.5" fill={T.dim} style={{ fontFamily: BODY, fontWeight: 500 }}>
+              {chosen.narrow ? 'opens on the revelation' : chosen.wide ? 'opens on it, wide list only' : 'does not open on it'}
             </text>
-            <defs>
-              <path id="ringA-path" d={`M ${polar(cx,cy,410,5).x},${polar(cx,cy,410,5).y} A 410 410 0 1 1 ${polar(cx,cy,410,4).x},${polar(cx,cy,410,4).y}`}/>
-            </defs>
-
-            {/* 28 letter nodes */}
-            {Array.from({length:28},(_,i)=>{
-              const angle = i*360/28;
-              const p     = polar(cx,cy,440,angle);
-              const isMuq = i<14;
-              return (
-                <g key={`ab${i}`}>
-                  <circle cx={p.x} cy={p.y} r={isMuq?16:8}
-                          fill={isMuq?T.gold:T.muted}
-                          opacity={isMuq?1:0.35}
-                          className={isMuq ? `blink-node-${(i%3)+1}` : ""}
-                          style={isMuq?{filter:`drop-shadow(0 0 8px ${T.gold})`}:{}}/>
-                  {isMuq && (
-                    <text x={p.x} y={p.y+6} fill={T.bg} fontSize="14"
-                          textAnchor="middle" fontWeight="900"
-                          style={{fontFamily:'serif'}}>{MUQLETT_ARR[i]}</text>
-                  )}
-                </g>
-              );
-            })}
-
-            {/* ══════════════════════════════════════════════════════
-                ENHANCEMENT 1 — ALM identity lines
-                Connects ا ل م in Ring A → Ring D (14-gon vertices)
-            ════════════════════════════════════════════════════════ */}
-            {[
-              {idx:0, letter:'ا', a:polar(cx,cy,440,0),     d:polar(cx,cy,185,0)    },
-              {idx:1, letter:'ل', a:polar(cx,cy,440,360/28), d:polar(cx,cy,185,360/14)},
-              {idx:2, letter:'م', a:polar(cx,cy,440,2*360/28),d:polar(cx,cy,185,2*360/14)},
-            ].map(({idx,letter,a,d})=>(
-              <g key={`alm${idx}`}>
-                <line x1={a.x} y1={a.y} x2={d.x} y2={d.y}
-                      stroke={T.gold} strokeWidth="1.5"
-                      strokeDasharray="6,10" opacity=".5"/>
-              </g>
-            ))}
-            {/* Identity annotation */}
-            <text x="730" y="210" fill={T.gold} fontSize="13" opacity=".85"
-                  fontWeight="900" style={{filter:`drop-shadow(0 0 4px ${T.gold})`}}>A/L = e/φ</text>
-            <text x="730" y="228" fill={T.muted} fontSize="11" opacity=".8">
-              → 14-gon angle
-            </text>
-
-            {/* ══════════════════════════════════════════════════════
-                RING B — Letter frequency spikes (r=268 outward)
-            ════════════════════════════════════════════════════════ */}
-            {MUQLETT_ARR.map((letter,i)=>{
-              const angle = i*360/14;
-              const isQ=i===12, isN=i===13, isA=i===0, isL=i===1;
-              const len = isQ?184 : isN?168 : isA?122 : isL?90 : 38+Math.sin(i*1.4)*18;
-              const p1  = polar(cx,cy,330,angle);
-              const p2  = polar(cx,cy,330+len,angle);
-              const col = isQ?T.red : isN?T.blue : isA?T.teal : isL?T.teal : T.muted;
-              const sw  = isQ||isN?16 : isA||isL?12 : 8;
-              return (
-                <g key={`sp${i}`}>
-                  <line x1={p1.x} y1={p1.y} x2={p2.x} y2={p2.y}
-                        stroke={col} strokeWidth={sw} strokeLinecap="round"
-                        opacity=".9"
-                        style={{filter:isQ?`drop-shadow(0 0 10px ${T.red})`:isN?`drop-shadow(0 0 10px ${T.blue})`:isA?`drop-shadow(0 0 6px ${T.teal})`:'none'}}/>
-                  {/* Letter label at tip for anomalies */}
-                  {(isQ||isN||isA) && (
-                    <text x={p2.x + (isQ?-12:isN?-8:0)}
-                          y={p2.y + (isQ?10:isN?-10:isA?-10:0)}
-                          fill={col} fontSize="18" textAnchor="middle"
-                          style={{fontFamily:'serif', filter:`drop-shadow(0 0 6px ${col})`}}
-                          fontWeight="900">{letter}</text>
-                  )}
-                </g>
-              );
-            })}
-
-            {/* ══════════════════════════════════════════════════════
-                ENHANCEMENT 2 — Spike tip → Surah arc connectors
-            ════════════════════════════════════════════════════════ */}
-            {/* Qaf connector */}
-            <path d="M 85,160 Q 155,125 385,245"
-                  fill="none" stroke={T.red} strokeWidth="2"
-                  strokeDasharray="8,6" opacity=".75"
-                  style={{filter:`drop-shadow(0 0 5px ${T.red})`}}/>
-            <circle cx="85" cy="160" r="5" fill={T.red} opacity=".9"/>
-            {/* Nun connector */}
-            <path d="M 280,45 Q 380,30 440,230"
-                  fill="none" stroke={T.blue} strokeWidth="2"
-                  strokeDasharray="8,6" opacity=".75"
-                  style={{filter:`drop-shadow(0 0 5px ${T.blue})`}}/>
-            <circle cx="280" cy="45" r="5" fill={T.blue} opacity=".9"/>
-            {/* Connector labels */}
-            <text x="125" y="115" fill={T.red} fontSize="11" fontWeight="800" opacity=".9">ق → S.50</text>
-            <text x="325" y="25"  fill={T.blue} fontSize="11" fontWeight="800" opacity=".9">ن → S.68</text>
-
-            {/* ══════════════════════════════════════════════════════
-                RING C — 29 Muqattaat surahs (r=265)
-                Gold outer ring = surahs with book-ref in v2
-            ════════════════════════════════════════════════════════ */}
-            <circle cx={cx} cy={cy} r="265" fill="none"
-                    stroke="#0A1525" strokeWidth="64"/>
-
-            {/* Intertextual gold outer ring marks */}
-            {MUQ_SURAHS_ARR.map((sn,i)=>{
-              if(NO_REF_SET.has(sn)) return null;
-              const angle = i*360/29;
-              const p     = polar(cx,cy,300,angle);
-              return (
-                <circle key={`ir${i}`} cx={p.x} cy={p.y} r="5"
-                        fill={T.gold} opacity=".65"
-                        style={{filter:`drop-shadow(0 0 4px ${T.gold})`}}/>
-              );
-            })}
-
-            {/* Surah nodes */}
-            {MUQ_SURAHS_ARR.map((sn,i)=>{
-              const angle  = i*360/29;
-              const p      = polar(cx,cy,265,angle);
-              const isHM   = HAMIN_SET_M.has(sn);
-              const isS19  = sn===19;
-              const isS50  = sn===50;
-              const isS68  = sn===68;
-              const noRef  = NO_REF_SET.has(sn);
-              const r2     = isHM?22 : (isS19||isS50||isS68)?19 : 9;
-              const col    = isHM?T.blue : isS19?T.red : isS50?T.red : isS68?T.blue : T.teal;
-              return (
-                <g key={`su${i}`}>
-                  <circle cx={p.x} cy={p.y} r={r2+6} fill={col} opacity=".15"/>
-                  <circle cx={p.x} cy={p.y} r={r2}
-                          fill={col}
-                          opacity={isHM||isS19||isS50||isS68?1:0.7}
-                          className={`blink-node-${(i%3)+1}`}
-                          style={{filter:isHM?`drop-shadow(0 0 10px ${T.blue})`:
-                                         isS50||isS19?`drop-shadow(0 0 10px ${T.red})`:
-                                         isS68?`drop-shadow(0 0 10px ${T.blue})`:'none'}}/>
-                  {(isHM||isS19||isS50||isS68) && (
-                    <text x={p.x} y={p.y+5} fill="#fff"
-                          fontSize={isHM?14:13.5} textAnchor="middle"
-                          fontWeight="900">{sn}</text>
-                  )}
-                  {/* Small X mark for no-ref exceptions */}
-                  {noRef && !isS19 && (
-                    <text x={p.x} y={p.y-r2-5} fill={T.muted}
-                          fontSize="10" textAnchor="middle" opacity=".7">✕</text>
-                  )}
-                </g>
-              );
-            })}
-
-            {/* ══════════════════════════════════════════════════════
-                ENHANCEMENT 3 — Ha-Mim bracket arc
-            ════════════════════════════════════════════════════════ */}
-            {/* Outer bracket arc */}
-            <path d="M 215,615 A 300 300 0 0 1 315,255"
-                  fill="none" stroke={T.blue} strokeWidth="4.5"
-                  opacity=".9"
-                  style={{filter:`drop-shadow(0 0 7px ${T.blue})`}}/>
-            {/* Bracket end caps */}
-            <circle cx="215" cy="615" r="5" fill={T.blue} opacity=".95"/>
-            <circle cx="315" cy="255" r="5" fill={T.blue} opacity=".95"/>
-            {/* Ha-Mim label */}
-            <rect x="100" y="390" width="105" height="42" rx="6"
-                  fill={T.card} stroke={T.blue} strokeWidth="1.5" opacity=".95"/>
-            <text x="152.5" y="408" fill={T.blue} fontSize="20" textAnchor="middle"
-                  fontWeight="900" style={{fontFamily:'serif',
-                  filter:`drop-shadow(0 0 5px ${T.blue})`}}>حم</text>
-            <text x="152.5" y="424" fill={T.blue} fontSize="10" textAnchor="middle"
-                  fontWeight="800">7 consecutive</text>
-
-            {/* ══════════════════════════════════════════════════════
-                RING D — 14-gon inner structure (r=185)
-            ════════════════════════════════════════════════════════ */}
-            <g className="spin14-reverse">
-              <polygon
-                points={Array.from({length:14},(_,i)=>{
-                  const p = polar(cx,cy,185,i*360/14);
-                  return `${p.x.toFixed(1)},${p.y.toFixed(1)}`;
-                }).join(' ')}
-                fill="rgba(192,132,252,0.06)" stroke={T.purple}
-                strokeWidth="2.5" opacity=".85"/>
-              {/* 14-gon vertices */}
-              {Array.from({length:14},(_,i)=>{
-                const p=polar(cx,cy,185,i*360/14);
-                return <circle key={i} cx={p.x} cy={p.y} r="6"
-                               fill={T.gold} opacity=".7"
-                               className={`blink-node-${(i%3)+1}`}
-                               style={{filter:`drop-shadow(0 0 4px ${T.gold})`}}/>;
-              })}
-            </g>
-
-            {/* ══════════════════════════════════════════════════════
-                CORE HUB — animated sacred geometry center
-            ════════════════════════════════════════════════════════ */}
-            {/* Outer ring */}
-            <circle cx={cx} cy={cy} r="156" fill={T.bg}
-                    stroke="url(#gGold)" strokeWidth="8"
-                    style={{filter:`drop-shadow(0 0 35px ${T.gold}AA)`}}/>
-            {/* Slowly rotating inner 14-gon */}
-            <g className="spin14">
-              <polygon
-                points={Array.from({length:14},(_,i)=>{
-                  const p = polar(cx,cy,140,i*360/14);
-                  return `${p.x.toFixed(1)},${p.y.toFixed(1)}`;
-                }).join(' ')}
-                fill="none" stroke={T.gold} strokeWidth="4"
-                strokeDasharray="8,8" opacity="1"
-                style={{filter:`drop-shadow(0 0 10px ${T.gold})`}}/>
-            </g>
-            {/* Dashed inner circle */}
-            <circle cx={cx} cy={cy} r="146" fill="none"
-                    stroke={T.gold} strokeWidth="2"
-                    strokeDasharray="4,12" opacity=".6"/>
-            {/* الم — pulsing */}
-            <text x={cx} y={cy-16} fill={T.gold} fontSize="108" fontWeight="bold"
-                  textAnchor="middle" className="pulse-core"
-                  style={{fontFamily:'serif',
-                  filter:`drop-shadow(0 0 40px ${T.gold}DD)`}}>الم</text>
-            {/* Stats */}
-            <text x={cx} y={cy+55} fill={T.text} fontSize="17"
-                  textAnchor="middle" letterSpacing="4px"
-                  style={{fontFamily:'monospace'}}>29 SURAHS · 14 LETTERS</text>
-            <text x={cx} y={cy+82} fill={T.red} fontSize="16"
-                  fontWeight="900" textAnchor="middle"
-                  style={{filter:`drop-shadow(0 0 10px ${T.red})`}}>
-              Joint P &lt; 10⁻⁶⁰
-            </text>
-            {/* e/φ annotation on inner ring edge */}
-            <text x={cx+108} y={cy-100} fill={T.gold} fontSize="12"
-                  opacity=".8" fontWeight="800">e/φ</text>
-
-            {/* ══════════════════════════════════════════════════════
-                RING LABELS — right side, aligned to ring edges
-            ════════════════════════════════════════════════════════ */}
-            {[
-              {r:440, col:T.gold,   label:'A · 28-letter Abjad'},
-              {r:330, col:T.teal,   label:'B · Frequency spikes'},
-              {r:265, col:T.blue,   label:'C · 29 Muqattaat surahs'},
-              {r:185, col:T.purple, label:'D · 14-gon (e/φ identity)'},
-              {r:108, col:T.gold,   label:'Core · Initiatory letters'},
-            ].map(({r,col,label},i)=>{
-              const edgePt = polar(cx,cy,r,55);
-              return (
-                <g key={i}>
-                  <line x1={edgePt.x} y1={edgePt.y}
-                        x2={edgePt.x+24} y2={edgePt.y}
-                        stroke={col} strokeWidth="1.5" opacity=".7"/>
-                  <circle cx={edgePt.x} cy={edgePt.y} r="4"
-                          fill={col} opacity=".85"/>
-                  <text x={edgePt.x+30} y={edgePt.y+5}
-                        fill={col} fontSize="14" fontWeight="800"
-                        style={{filter:`drop-shadow(0 0 4px rgba(12,22,40,0.8))`}}>{label}</text>
-                </g>
-              );
-            })}
-
-            {/* ══════════════════════════════════════════════════════
-                INTERTEXTUAL LEGEND — bottom
-            ════════════════════════════════════════════════════════ */}
-            <g transform="translate(35,950)">
-              <circle cx="10" cy="8" r="5" fill={T.gold} opacity=".8"/>
-              <text x="22" y="13" fill={T.dim} fontSize="14">Book-ref in v2 (25/29)</text>
-              <circle cx="210" cy="8" r="5" fill={T.blue}/>
-              <text x="222" y="13" fill={T.dim} fontSize="14">Ha-Mim block (40–46)</text>
-              <circle cx="415" cy="8" r="5" fill={T.red}/>
-              <text x="427" y="13" fill={T.dim} fontSize="14">Outliers: S.19 · S.50 · S.68</text>
-            </g>
-
           </svg>
-        </div>
+          </div>
+          <div className={`flex justify-center mt-3 ${large ? '' : 'sm:hidden'}`}>
+            <button type="button" onClick={() => setLarge(v => !v)} aria-pressed={large}
+                    className="text-[13px] px-3 py-1.5 rounded-lg border transition-colors hover:bg-white/5
+                               focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
+                    style={{ color: T.text, borderColor: `${T.teal}88`, fontFamily: BODY, fontWeight: 600 }}>
+              {large ? 'Fit the map to the screen' : 'Enlarge the map'}
+            </button>
+          </div>
+          <div className="xl:hidden mt-3">
+            <p className="text-[13px] mb-2 text-center" style={{ color: LABEL, fontFamily: BODY }}>Tap a surah on the map, or step through the 29 with the arrows.</p>
+            <Readout o={chosen} onPrev={() => step(-1)} onNext={() => step(1)}/>
+          </div>
 
-        {/* ── Ring Guide Cards ──────────────────────────────────── */}
-        <div className="flex-1 flex flex-col gap-3 min-w-0">
-          <p className="text-xs font-mono tracking-[0.25em] uppercase mb-1"
-             style={{color:T.muted}}>Ring-by-Ring Explanation</p>
-          {RING_GUIDE.map((ring, i) => (
-            <div key={i}
-                 className="rounded-xl border p-4 transition-all duration-300 cursor-default"
-                 style={{
-                   background: hovered===i ? T.card : T.panel,
-                   borderColor: hovered===i ? ring.color : T.border,
-                   boxShadow: hovered===i ? `0 0 18px ${ring.color}22` : 'none',
-                 }}
-                 onMouseEnter={()=>setHovered(i)}
-                 onMouseLeave={()=>setHovered(null)}>
-              <div className="flex items-center gap-2 mb-1.5">
-                <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded"
-                      style={{background:`${ring.color}22`, color:ring.color,
-                              border:`1px solid ${ring.color}55`}}>
-                  {ring.ring}
-                </span>
-                <span className="text-sm" style={{color:ring.color, fontFamily:'"Righteous", display'}}>
-                  {ring.title}
-                </span>
+          <div className="flex flex-wrap justify-center gap-x-5 gap-y-1.5 mt-3 text-[12.5px]" style={{ color: T.dim, fontFamily: BODY }}>
+            <span className="flex items-center gap-1.5"><i className="inline-block w-2.5 h-2.5 rounded-full" style={{ background: T.gold }}/>opens on the revelation, narrow list ({strict} of 29)</span>
+            <span className="flex items-center gap-1.5"><i className="inline-block w-2.5 h-2.5 rounded-full" style={{ border: `2px solid ${T.gold}` }}/>wide list only: Surahs {wideOnly.join(', ')}</span>
+            <span className="flex items-center gap-1.5"><b style={{ color: T.red }}>✕</b>does not: Surahs 3, 29, 30</span>
+            <span className="flex items-center gap-1.5"><i className="inline-block w-2.5 h-2.5 rounded-full" style={{ background: T.blue }}/>the seven <bdi style={{ fontFamily: QURAN }}>حم</bdi> (40 to 46)</span>
+            <span className="flex items-center gap-1.5"><i className="inline-block w-3.5 h-3.5 rounded-full" style={{ border: `2.5px solid ${T.gold}`, background: '#13233D' }}/>one-letter openers: <bdi style={{ fontFamily: QURAN }}>ص ق ن</bdi></span>
+          </div>
+          {/* ── Four counts ───────────────────────────────────────────── */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6">
+            {[
+              { label: 'Surahs that open with letters', val: '29', sub: 'of 114' },
+              { label: 'Letters used', val: '14', sub: 'half of the 28' },
+              { label: 'Share of all letters in the text', val: `${CORPUS.fourteenShare}%`, sub: `${num(CORPUS.fourteenAll)} of ${num(CORPUS.letters)}` },
+              { label: 'Open on the revelation', val: `${strict} of 29`, sub: `${opens} by the wider list` },
+            ].map(({ label, val, sub }) => (
+              <div key={label} className="flex flex-col items-center text-center rounded-xl px-3 sm:px-5 py-3 border" style={{ background: T.panel, borderColor: T.border }}>
+                <span className="text-[11.5px]" style={{ color: LABEL, fontFamily: BODY }}>{label}</span>
+                <span className="text-xl mt-0.5" style={{ color: T.text, fontFamily: '"Righteous", display' }}>{val}</span>
+                <span className="text-[11px] font-mono mt-0.5" style={{ color: LABEL }}>{sub}</span>
               </div>
-              <p className="text-sm leading-relaxed mb-2" style={{color:T.dim, fontFamily:'"Advent Pro", sans-serif', fontWeight:400, fontStretch:'120%'}}>
-                {ring.desc}
-              </p>
-              <p className="text-[13.5px] leading-relaxed text-right opacity-90 border-t border-white/5 pt-2"
-                 style={{color:T.text, fontFamily:'"Reem Kufi", sans-serif', direction:'rtl'}}>
-                {ring.arabicDesc}
-              </p>
-            </div>
-          ))}
-          {/* Intertextual summary card */}
-          <div className="rounded-xl border p-4 mt-1"
-               style={{background:T.card, borderColor:`${T.gold}44`}}>
-            <div className="flex items-center gap-2 mb-1.5">
-              <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded"
-                    style={{background:`${T.gold}22`, color:T.gold,
-                            border:`1px solid ${T.gold}55`}}>Finding C</span>
-              <span className="text-sm font-bold" style={{color:T.gold}}>
-                Intertextual Bridge — 86.2%
-              </span>
-            </div>
-            <p className="text-xs leading-relaxed" style={{color:T.dim}}>
-              Gold dots on Ring C mark the 25 of 29 surahs whose very next verse 
-              declares كتاب · قرآن · تنزيل. Fisher Exact p = 6×10⁻¹⁰. Odds ratio 23.26.
-              The letters say: these are Arabic letters. The next verse says: this is the Book.
+            ))}
+          </div>
+        </div>
+
+        {/* ── Readout, the headline count, and the guide to the map ── */}
+        <div className="flex-1 flex flex-col gap-4 min-w-0 w-full">
+          <div className="hidden xl:block">
+            <p className="text-[13px] mb-2" style={{ color: LABEL, fontFamily: BODY }}>Point at a surah on the map, or step through the 29 with the arrows.</p>
+            <Readout o={chosen} onPrev={() => step(-1)} onNext={() => step(1)}/>
+          </div>
+
+          <div className="rounded-xl border p-4" style={{ background: T.panel, borderColor: `${T.teal}66` }}>
+            <div className="text-[17px] mb-1.5" style={{ color: T.gold, fontFamily: '"Righteous", display' }}>After the letters: {strict} of 29, or {opens}</div>
+            <p className="text-[14.5px] leading-relaxed" style={{ color: T.dim, fontFamily: BODY }}>
+              In {strict} of the 29 surahs, the first or second word after the letters is a word for the revelation from a list fixed before
+              counting: the Book, the Recitation, the Reminder, the sending-down, the signs. Among the 32 other long surahs this happens
+              in {others.narrow}. A wider list, drawn up afterwards, gives {opens} of 29 against {others.wide} of 32. The count is made by a written rule and can be repeated.
             </p>
+            <div className="flex flex-wrap gap-2 mt-3">
+              <a href="#n1" className={BTN} style={{ color: T.bg, background: T.gold, borderColor: T.gold, fontFamily: BODY, fontWeight: 700 }}>Read this finding</a>
+              <button type="button" onClick={() => onOpen(1)} className={BTN} style={{ color: T.text, borderColor: `${T.teal}88`, fontFamily: BODY, fontWeight: 600 }}>
+                All new findings
+              </button>
+              <button type="button" onClick={() => onOpen(TABS_METHOD)} className={BTN} style={{ color: T.text, borderColor: T.borderBr, fontFamily: BODY, fontWeight: 600 }}>
+                How the counting is done
+              </button>
+            </div>
+          </div>
+
+          <div className="rounded-xl border overflow-hidden" style={{ background: T.panel, borderColor: T.border }}>
+            <p className="text-[13px] px-4 pt-3 pb-2" style={{ color: LABEL, fontFamily: BODY }}>How to read the map</p>
+            {RING_GUIDE.map((ring, i) => {
+              const on = guide === i;
+              return (
+                <div key={ring.ring} className="border-t" style={{ borderColor: T.border, background: on ? T.card : 'transparent' }}>
+                  <button type="button" onClick={() => setGuide(on ? -1 : i)} aria-expanded={on}
+                          className="w-full flex items-center gap-2.5 px-4 py-2.5 text-left hover:bg-white/5
+                                     focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-cyan-300">
+                    <span className="text-[11px] font-mono font-bold px-2 py-0.5 rounded shrink-0"
+                          style={{ background: `${ring.color}22`, color: T.text, border: `1px solid ${ring.color}77` }}>{ring.ring}</span>
+                    <span className="text-[15px]" style={{ color: on ? T.gold : T.text, fontFamily: '"Righteous", "Amiri", display' }}>{ring.title}</span>
+                    <span className="ml-auto text-[15px]" style={{ color: LABEL }} aria-hidden="true">{on ? '−' : '+'}</span>
+                  </button>
+                  {on && (
+                    <div className="px-4 pb-3.5">
+                      <p className="text-[14.5px] leading-relaxed" style={{ color: T.dim, fontFamily: BODY }}>{iso(ring.desc)}</p>
+                      <p className="ar-note text-[14.5px] mt-2 pt-2 border-t border-white/5" lang="ar" style={{ color: 'rgba(232,238,246,0.9)' }}>{ring.arabicDesc}</p>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>
 
-      {/* ── Stats row ─────────────────────────────────────────────── */}
-      <div className="flex flex-wrap justify-center gap-3 mt-2">
-        {[
-          {label:'Muqattaat Surahs', val:'29',     sub:'of 114  ·  114 = 6 × 19',       col:T.teal  },
-          {label:'Unique Letters',   val:'14',     sub:'= ½ × 28 Arabic alphabet',       col:T.gold  },
-          {label:'Total Occurrences',val:'40,071', sub:'= 3 × 19² × 37 = 111 × 19²',    col:T.purple},
-          {label:'Joint Probability',val:'< 10⁻⁶⁰',sub:'far beyond chance',             col:T.red   },
-        ].map(({label,val,sub,col})=>(
-          <div key={label} className="flex flex-col items-center rounded-xl px-5 py-3 border"
-               style={{background:T.panel, borderColor:T.border}}>
-            <span className="text-[10px] font-mono tracking-widest uppercase"
-                  style={{color:T.muted}}>{label}</span>
-            <span className="text-xl font-black mt-0.5" style={{color:col}}>{val}</span>
-            <span className="text-[10px] font-mono mt-0.5" style={{color:T.muted}}>{sub}</span>
-          </div>
-        ))}
-      </div>
     </div>
   );
-}
+};

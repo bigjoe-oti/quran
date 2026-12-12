@@ -9,6 +9,10 @@ export const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 
 export const fmt = (n, d = 7) => (+n).toFixed(d);
 
+// Wrap each Arabic run in bidi isolates, so a number or bracket written after it keeps its left-to-right place.
+const ARABIC_RUN = /[\u0600-\u06FF]+(?:[ ،]+[\u0600-\u06FF]+)*(?: …)?/g;
+export const iso = s => (typeof s === 'string' ? s.replace(ARABIC_RUN, m => `\u2068${m}\u2069`) : s);
+
 export const stats = arr => {
   const n    = arr.length;
   const mean = arr.reduce((a, b) => a + b, 0) / n;
@@ -29,8 +33,3 @@ export const C = {
   ia19:    (17 * 180) / 19,                 // 161.05263157894737°
 };
 C.ia19div = 360 / C.ia19;
-
-export const Q = {
-  totalSurahs:114, muqSurahs:29, uniqueLetters:14, arabicAlpha:28,
-  totalLetters:325384, muqTotal:40071, alifTotal:17009, nunS68:391, qafS50:221,
-};

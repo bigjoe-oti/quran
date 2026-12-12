@@ -1,13 +1,9 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
-import { useTooltip } from '../context/TooltipContext';
 import { clamp } from '../utils/math';
-import { T, MUQLETT } from '../constants/data';
-import { isoProj, IsoCube } from './MiscCharts';
+import { T } from '../constants/data';
 import Defs from './Defs';
 
 export const RotatingCuboctahedron = () => {
-  const { showTooltip, hideTooltip, moveTooltip } = useTooltip();
-
   const [t, setT] = useState(0);
   const raf = useRef();
   const VERTS = useMemo(() => [
@@ -24,6 +20,7 @@ export const RotatingCuboctahedron = () => {
     return e;
   },[VERTS]);
   useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
     const anim = ts => { setT(ts*.001); raf.current=requestAnimationFrame(anim); };
     raf.current = requestAnimationFrame(anim);
     return () => cancelAnimationFrame(raf.current);
@@ -39,7 +36,7 @@ export const RotatingCuboctahedron = () => {
   const sorted=[...EDGES].sort((a,b)=>(PV[a[0]].z+PV[a[1]].z)/2-(PV[b[0]].z+PV[b[1]].z)/2);
   return (
     <svg viewBox="0 0 292 220" className="w-full h-full"
-         role="img" aria-label="Rotating 3D cuboctahedron — 12 vertices, 24 edges, 14 faces mapping to 14 Muqattaat letters.">
+         role="img" aria-label="A rotating cuboctahedron: 12 vertices, 24 edges and 14 faces (8 triangles and 6 squares).">
       <Defs/>
       <circle cx="146" cy="108" r="86" fill="url(#gTealR)"/>
       {sorted.map(([a,b],i) => {
@@ -54,16 +51,16 @@ export const RotatingCuboctahedron = () => {
       {PV.map((p,i) => {
         const nz=clamp((p.z+1.5)/3,0,1);
         return (
-          <circle key={i} onMouseEnter={(e) => showTooltip(`Vertex: ${MUQLETT[i] || ""}`, e)} onMouseMove={moveTooltip} onMouseLeave={hideTooltip} cx={p.x} cy={p.y} r={2.5+nz*3.5}
+          <circle key={i} cx={p.x} cy={p.y} r={2.5+nz*3.5}
                   fill={T.gold} opacity={0.2+nz*0.8}
                   filter={nz>0.7?'url(#fGold)':''}/>
         );
       })}
       <text x="146" y="198" fill={T.dim} fontSize="9.5" textAnchor="middle">
-        12 Vertices · 24 Edges · <tspan fill={T.gold} fontWeight="700">14 Faces</tspan>
+        12 vertices · 24 edges · <tspan fill={T.text} fontWeight="700">14 faces</tspan>
       </text>
-      <text x="146" y="212" fill={T.gold} fontSize="9" textAnchor="middle" opacity=".7">
-        8 △ Triangular + 6 □ Square  =  14 Unique Letters
+      <text x="146" y="212" fill={T.dim} fontSize="9" textAnchor="middle">
+        8 triangles + 6 squares · two other Archimedean solids also have 14 faces
       </text>
     </svg>
   );

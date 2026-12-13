@@ -80,7 +80,7 @@ src/
 └── utils/math.js
 ```
 
-`src/constants/facts.js` is generated: a script reads the text and writes the counts the charts plot. The counting scripts and the audit records are kept outside this repository.
+`src/constants/facts.js` is generated: a script reads the text and writes the counts the charts plot. The counting scripts of the second edition are in `decode/`, with `forensic/quran_forensic.py`, the loader they share; [`decode/README.md`](decode/README.md) says how to run them. The texts they read are downloaded from their sources, and the records of the May 2026 audit are kept outside this repository.
 
 The first-edition files `ARCHITECTURE.md`, `IDE_DEPLOYMENT_PROMPT.md` and `QuranMuqattaatAnalysis.jsx` were removed from this repository on 13 December 2026, because their figures are superseded by this edition. They remain in its history, up to commit `cabb5f2`.
 

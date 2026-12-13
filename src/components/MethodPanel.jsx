@@ -116,6 +116,11 @@ export const MethodPanel = () => (
           still draw stored values: the spread of articulation scores and the Fourier peaks, both of which were run again, and the
           brainwave bands, which are the usual EEG bands and not a count from the text.
         </p>
+        <p>
+          The counting scripts of the second edition are public, with a note that says where to download the texts and how to run
+          every count: <A href="https://github.com/bigjoe-oti/quran/tree/main/decode">the scripts and how to run them</A>. On
+          13 December 2026 a run from a fresh copy gave the same results as the ones the cards were written from.
+        </p>
       </Sheet>
 
       <Sheet title="What this site does not claim">
@@ -171,7 +176,8 @@ export const MethodPanel = () => (
             13 December 2026: the outside sources cited on cards 26, 27, 29 and 31 were checked. The three sayings on card 26
             are in the text of Abu Ubaid's book. The study on card 27 is published as cited; its text was not read. The 2022
             review on cards 29 and 31 says what the cards say, and the 12.67% is now described as its source describes it. The
-            p = 0.001 of the first edition was not found. The Arabic of N14 and N11 was corrected after a second read.
+            p = 0.001 of the first edition was not found. The Arabic of N14 and N11 was corrected after a second read. The counting
+            scripts of this edition were made public, with a note on how to run them.
           </li>
         </ul>
       </Sheet>

@@ -6,7 +6,7 @@ The texts the scripts read are not in this repository. Download them from their 
 
 ## What you need
 
-- Python 3.11 or later, with `numpy`, `scipy` and `scikit-learn` (`pip install numpy scipy scikit-learn`). The stored results were produced with numpy 2.4, scipy 1.16 and scikit-learn 1.7.
+- Python 3.11 or later, with `numpy`, `scipy` and `scikit-learn` (`pip install numpy scipy scikit-learn`). The numbers on the site were produced with numpy 2.4, scipy 1.16 and scikit-learn 1.7.
 - The files below. Paths are from the top folder of the repository.
 
 | Save as | What it is | Where to get it |
@@ -51,7 +51,7 @@ A different checksum on a Tanzil file usually means a different download option.
 
 ## How to run
 
-Run everything from the top folder of the repository.
+Run everything from the top folder of the repository. The whole set takes about four minutes on a recent laptop.
 
 1. Turn the downloads into the small input files the other scripts read. These three use the standard library only and are run with `-I`, because they read downloaded files.
 
@@ -77,6 +77,8 @@ python3 decode/site_facts.py 0
 python3 decode/site_data.py
 ```
 
+`decode/site_checks_1.py`, `2` and `3` take no arguments and print a few further figures the cards quote.
+
 4. The full sweep of card N14. Each stage runs on scrambled labels by default, which is how it was written and tested; `ENGINE_REAL=1` runs it on the real labels. Results go to `decode/engine/results/`.
 
 ```bash
@@ -91,7 +93,7 @@ ENGINE_REAL=1 python3 decode/engine/s8_arrangement.py
 ## What is where
 
 - `forensic/quran_forensic.py`: loads the text and reduces it to the 28 bare letters. Every count goes through it.
-- `decode/wave1.py` to `decode/wave7b.py`: the tests of 9 to 11 December 2026. A file ending in `b` or `c` holds the attempts to knock down the wave before it.
+- `decode/wave1.py` to `decode/wave7b.py`: the tests of 9 to 11 December 2026. A file ending in `b` or `c` holds the attempts to knock down the wave before it, or follow-ups to it.
 - `decode/site_facts.py`, `decode/site_data.py`, `decode/site_checks_1.py` to `3`: the figures and chart data the cards quote.
 - `decode/engine/`: the full sweep. `core.py` holds the text loaders and the random stand-ins every result is compared with, `features.py` the measures per surah, and `s1a` to `s8` one stage each.
 - `decode/riwayat_diff.py`: a helper that lists the words by which two transmissions differ in a surah.

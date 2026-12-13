@@ -82,7 +82,7 @@ src/
 
 `src/constants/facts.js` is generated: a script reads the text and writes the counts the charts plot. The counting scripts and the audit records are kept outside this repository.
 
-`ARCHITECTURE.md`, `IDE_DEPLOYMENT_PROMPT.md` and `QuranMuqattaatAnalysis.jsx` are first-edition files kept for the record. Their figures are superseded by this edition.
+The first-edition files `ARCHITECTURE.md`, `IDE_DEPLOYMENT_PROMPT.md` and `QuranMuqattaatAnalysis.jsx` were removed from this repository on 13 December 2026, because their figures are superseded by this edition. They remain in its history, up to commit `cabb5f2`.
 
 ### Run it locally
 

@@ -2,7 +2,7 @@
 
 These are the scripts behind the second edition's numbers. Each one reads the text of the Quran, runs the tests named in its opening comment, and prints its counts, so anyone can run them and compare with the cards on the site.
 
-The texts the scripts read are not in this repository. Download them from their sources (table below) and save them at the paths shown. The records and scripts of the May 2026 audit are not here either.
+The texts the scripts read are not in this repository. Download them from their sources (table below) and save them at the paths shown. The records and scripts of the May 2026 audit are not here either, with one exception: three tables of distances between the 114 surahs, which `wave1.py` and `wave2.py` read (see the end of this note).
 
 ## What you need
 
@@ -97,3 +97,13 @@ ENGINE_REAL=1 python3 decode/engine/s8_arrangement.py
 - `decode/riwayat_diff.py`: a helper that lists the words by which two transmissions differ in a surah.
 
 All random draws use seed 42, so a run on the same files gives the same numbers.
+
+## The three stored tables
+
+`wave1.py` and `wave2.py` ask whether surahs with the same opener are closer to one another than other surahs. For that they read three tables computed in the May 2026 audit, each giving a distance between every pair of the 114 surahs:
+
+- `forensic/phase3/burrows_delta_words.npz`: by the frequencies of the 100 most common words
+- `forensic/phase7/phase7b_ncd_zlib.npz`: by how well two surahs compress together
+- `forensic/phase8/phase8a_semantic_distance.npz`: by meaning, from a multilingual sentence-embedding model run on the verses
+
+They are stored here as they were computed. The scripts that built them are not in this repository, so these three tables can be used but not rebuilt from here. The scripts read only the numeric array named `distance`.

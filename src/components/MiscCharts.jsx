@@ -249,7 +249,7 @@ export const TeslaFrameworkViz = () => {
     ] },
     { level:'~ Plausible, not shown for these letters', col:'#E0B84A', y:108, h:70, items:[
       'Slow recitation with long out-breaths may calm the body',
-      'Nasal sounds (م ن) resonate in the nasal cavity, near 250 Hz',
+      'Nasal sounds (م ن) resonate in the nasal cavity, at about 250 to 300 Hz',
       'ق is made at the back of the mouth; ع and ح in the throat',
       'All of this is true of the 28 letters, not of the 14 in particular',
     ] },

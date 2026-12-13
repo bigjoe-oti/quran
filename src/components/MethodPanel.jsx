@@ -177,7 +177,11 @@ export const MethodPanel = () => (
             are in the text of Abu Ubaid's book. The study on card 27 is published as cited; its text was not read. The 2022
             review on cards 29 and 31 says what the cards say, and the 12.67% is now described as its source describes it. The
             p = 0.001 of the first edition was not found. The Arabic of N14 and N11 was corrected after a second read. The counting
-            scripts of this edition were made public, with a note on how to run them.
+            scripts of this edition were made public, with a note on how to run them. Later the same day: the watchword report
+            mentioned on card 26 was read in the text of al-Tirmidhi's book, and the grade the first edition printed with it is
+            al-Albani's, not al-Tirmidhi's. The 63% on card 13 became 62% when the random sets were raised from 100,000 to
+            2,000,000. Card 30 now names published sources for the resonance of nasal sounds: about 250 to 300 Hz, where it
+            had said near 250.
           </li>
         </ul>
       </Sheet>

@@ -270,10 +270,15 @@ def cv(v):
     return float(v.std() / v.mean() * 100)
 
 
-def tight(vals, group, n=100_000):
+def tight(vals, group, n=2_000_000):
+    # share of random sets of long surahs at least as tight as the group; 2,000,000 sets leave
+    # a sampling error near 0.03 of a point (100,000 left 0.15, enough to move a rounded percent)
     obs = cv([vals[s] for s in group])
     pool = np.array([vals[s] for s in P61])
-    hits = sum(cv(rng.choice(pool, len(group), replace=False)) <= obs for _ in range(n))
+    hits = 0
+    for _ in range(20):  # 20 batches; each row is one set drawn without replacement
+        x = pool[np.argsort(rng.random((n // 20, len(pool))), axis=1)[:, :len(group)]]
+        hits += int(np.sum(x.std(1) / x.mean(1) * 100 <= obs))
     return round(obs, 2), round(hits / n, 3)
 
 

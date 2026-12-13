@@ -194,16 +194,16 @@ export const PANELS = [
     id: 13, verdict: 'WITHDRAWN', surahRef: 'S.2 · S.3 · S.7 · S.13 · S.29–32 · the 61 long surahs',
     was: 'Alif/Lam Ratio — CV = 0.42% (Extreme Stability)',
     title: 'The Alif/Lam ratio is not locked',
-    statement: 'The first edition said the ratio varies by 0.42% across the eight surahs, 50 to 100 times tighter than ordinary text. Counted, it varies by 11.7%. That is not unusual: pick any eight of the 61 long surahs at random and 63% of the picks are at least as tight. The "natural language" range quoted in the first edition had no source, and its line about the eight surahs "spanning ~1,000 years" was an error.',
+    statement: 'The first edition said the ratio varies by 0.42% across the eight surahs, 50 to 100 times tighter than ordinary text. Counted, it varies by 11.7%. That is not unusual: pick any eight of the 61 long surahs at random and 62% of the picks are at least as tight. The "natural language" range quoted in the first edition had no source, and its line about the eight surahs "spanning ~1,000 years" was an error.',
     arabicSummary: 'نسبة الألف إلى اللام ليست ثابتة ثباتاً استثنائياً.',
-    arabicBody: 'قالت الطبعة الأولى إن معامل الاختلاف 0.42%. وبالعدّ الفعلي يبلغ 11.7%. وهذا ليس نادراً: لو اختيرت ثماني سور عشوائياً من السور الطوال الإحدى والستين لكانت 63% من الاختيارات بمثل هذا التقارب أو أشد.',
+    arabicBody: 'قالت الطبعة الأولى إن معامل الاختلاف 0.42%. وبالعدّ الفعلي يبلغ 11.7%. وهذا ليس نادراً: لو اختيرت ثماني سور عشوائياً من السور الطوال الإحدى والستين لكانت 62% من الاختيارات بمثل هذا التقارب أو أشد.',
     visual: <DotStrip title="Alif ÷ Lam in each of the 61 long surahs" unit="Alif ÷ Lam" digits={3}
                       note="The eight sit inside the ordinary spread, none of them on the e/φ line."
                       rows={AL_LONG.rows.map(r => ({ s: r.s, v: r.v, hi: r.hi }))}
                       lines={[{ v: C.ePhi, label: 'e/φ = 1.680' }]}
                       legend={[{ color: T.gold, label: 'the eight surahs' }, { color: REST, label: 'the other long surahs' }]}/>,
     claimed: 'CV = 0.421% · 50 to 100 times tighter than natural text · p < 0.001',
-    measured: 'CV = 11.7% · 63% of random sets of eight long surahs are at least as tight',
+    measured: 'CV = 11.7% · 62% of random sets of eight long surahs are at least as tight',
   },
   {
     id: 14, verdict: 'ARITHMETIC', surahRef: 'Counts of surahs · no count of letters', auto: true,
@@ -361,7 +361,7 @@ export const PANELS = [
     visual: <HawamimHeritageViz/>,
     claimed: 'All seven "open with tanzil"',
     measured: '40, 45, 46: تنزيل الكتاب من الله · 41: تنزيل من الرحمن الرحيم · 43, 44: والكتاب المبين · 42: كذلك يوحي إليك',
-    caveat: 'A report of tradition, not a count. The check confirms that the sayings are in the book; it says nothing about how sound their chains are. The battle-password report of the first edition ("Ha Mim, they will not be helped") is in the same chapter of Abu Ubaid, as words to say if attacked by night. In al-Tirmidhi it is number 1682, seen on a hadith site and not in the book itself; the grading the first edition gave it was not checked.',
+    caveat: 'A report of tradition, not a count. The check confirms that the sayings are in the book; it says nothing about how sound their chains are. The battle-password report of the first edition ("Ha Mim, they will not be helped") is in the same chapter of Abu Ubaid, as words to say if attacked by night. In al-Tirmidhi it is number 1682, in the chapter on the watchword of the book on jihad. It was read on 13 and 14 December 2026 in two editions, in the copies of the Shamela online library (Shakir, volume 4, page 197; Bashar, volume 3, page 307). In both, al-Tirmidhi\'s comment after it gives no grade, and notes that it was also passed on from al-Muhallab straight from the Prophet, without the one who heard it. The first edition printed "Sahih" beside it: that grade is not al-Tirmidhi\'s; the Shakir copy prints it as the ruling of al-Albani.',
   },
   {
     id: 27, narrow: true, verdict: 'READING', surahRef: 'S.40–46 · themes',
@@ -402,17 +402,17 @@ export const PANELS = [
     id: 30, verdict: 'WITHDRAWN', surahRef: 'Acoustics · outside the text', auto: true,
     was: 'Physical Resonance Zones of the 14 Muqattaat Letters',
     title: 'The resonance figures could not be sourced',
-    statement: 'The card gave first-resonance values of 305 Hz for Mim and 369 Hz for Nun as "our computed formants" and tied letters to zones of the body. Those values could not be traced to the sources cited; the textbook value for the nasal murmur is near 250 Hz. Where each sound is made in the mouth and throat is ordinary phonetics and is true of all 28 letters, not of these 14 in particular.',
+    statement: 'The card gave first-resonance values of 305 Hz for Mim and 369 Hz for Nun as "our computed formants" and tied letters to zones of the body. Those values could not be traced to the sources cited. Published papers put the low resonance of nasal sounds (the nasal murmur) at about 250 to 300 Hz: "around 250 Hz" (Rødvik and others, Frontiers in Psychology, 2019), "250-300 Hz" (Han and others, Journal of Audiology and Otology, 2017) and "about 300 Hz" (Fujimura, 1962, as cited by Pruthi and Espy-Wilson, Speech Communication, 2004). So 305 Hz is at the top of that range and 369 Hz is above it. Where each sound is made in the mouth and throat is ordinary phonetics and is true of all 28 letters, not of these 14 in particular.',
     arabicSummary: 'أرقام الرنين لم يُعثر لها على مصدر.',
-    arabicBody: 'ذكرت البطاقة ترددات 305 هرتز للميم و369 هرتز للنون على أنها محسوبة، وربطت الحروف بمناطق في الجسم. لم يُعثر على هذه القيم في المصادر المذكورة، والقيمة المعروفة للرنين الأنفي نحو 250 هرتز. أما مخارج الحروف فمن المعروف في علم الأصوات، وهي تصدق على الحروف الثمانية والعشرين كلها.',
+    arabicBody: 'ذكرت البطاقة ترددات 305 هرتز للميم و369 هرتز للنون على أنها محسوبة، وربطت الحروف بمناطق في الجسم. لم يُعثر على هذه القيم في المصادر المذكورة. وتذكر بحوث منشورة أن الرنين المنخفض للأصوات الأنفية يقع في حدود 250 إلى 300 هرتز، فالقيمة 305 عند الحدّ الأعلى لهذا المدى، و369 فوقه. أما مخارج الحروف فمعروفة في علم الأصوات، وتصدق على الحروف الثمانية والعشرين كلها، لا على هذه الأربعة عشر وحدها.',
     visual: <Recount rows={[
       { k: 'Mim, first resonance', was: '305 Hz', now: 'not in the cited sources' },
       { k: 'Nun, first resonance', was: '369 Hz', now: 'not in the cited sources' },
-      { k: 'Textbook nasal murmur', was: 'quoted as support', now: 'near 250 Hz' },
+      { k: 'Nasal murmur in published papers', was: 'quoted as support', now: 'about 250 to 300 Hz' },
       { k: 'Specific to the 14 letters', was: 'implied', now: 'no: true of all 28' },
     ]}/>,
     claimed: 'Mim F1 = 305 Hz · Nun F1 = 369 Hz · body resonance zones of the 14 letters',
-    measured: 'Not found in the cited sources · textbook nasal murmur ≈ 250 Hz',
+    measured: 'Not found in the cited sources · nasal murmur in published papers: about 250 to 300 Hz',
   },
   {
     id: 31, narrow: true, verdict: 'CORRECTED', surahRef: 'Sound and the body · outside the text',

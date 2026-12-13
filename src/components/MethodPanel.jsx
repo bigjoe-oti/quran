@@ -167,6 +167,12 @@ export const MethodPanel = () => (
             (0.025). The three strongest results of the sweep were counted again independently before the card was written; none
             is a new finding.
           </li>
+          <li>
+            13 December 2026: the outside sources cited on cards 26, 27, 29 and 31 were checked. The three sayings on card 26
+            are in the text of Abu Ubaid's book. The study on card 27 is published as cited; its text was not read. The 2022
+            review on cards 29 and 31 says what the cards say, and the 12.67% is now described as its source describes it. The
+            p = 0.001 of the first edition was not found. The Arabic of N14 and N11 was corrected after a second read.
+          </li>
         </ul>
       </Sheet>
 

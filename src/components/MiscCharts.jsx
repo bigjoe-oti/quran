@@ -91,7 +91,7 @@ export const HawamimHeritageViz = () => {
       {[
         { who:'Ibn Mas\'ud', ar:'دِيباجُ القُرْآن', en1:'Dibaj al-Quran', en2:'The Silk Adornment', col:'#E0B84A' },
         { who:'Ibn Abbas',   ar:'لُبَابُ القُرْآن', en1:'Lubab al-Quran', en2:'The Core Essence',   col:'#60A5FA' },
-        { who:"Mis'ar Ibn Kidam", ar:'عَرَائِس', en1:"Ara'is",          en2:'The Brides of the Quran', col:'#C084FC' },
+        { who:"Mis'ar Ibn Kidam", ar:'عَرَائِس', en1:"Ara'is",          en2:'The Brides, as he had heard', col:'#C084FC' },
       ].map((d,i) => {
         const y = 252 + i*40;
         return (
@@ -109,7 +109,7 @@ export const HawamimHeritageViz = () => {
 
       {/* Source note */}
       <text x={W/2} y="386" fill="#8FA9C4" fontSize="9.5" textAnchor="middle">
-        Attributed to Abu Ubaid's Fada'il al-Quran · checked in May against secondary sources only
+        Abu Ubaid's Fada'il al-Quran, chapter on Al Ha Mim · text read on 13 December 2026
       </text>
     </svg>
   );
@@ -232,7 +232,7 @@ export const BrainwaveViz = () => {
       })}
       <rect x="10" y="266" width={W-20} height="28" rx="6" fill="rgba(52,211,153,0.08)" stroke="#34D399" strokeWidth="1"/>
       <text x="20" y="284" fill="#F4F8FC" fontSize="10.5">
-        Alpha: +12.67% for recitation against +9.96% for classical music, in one 2012 study.
+        Left-right alpha correlation: +12.67% recitation, +9.96% classical music (2012 study)
       </text>
     </svg>
   );
@@ -242,7 +242,7 @@ export const TeslaFrameworkViz = () => {
   const W=320;
   const layers = [
     { level:'✓ Measured in small studies', col:'#34D399', y:32, h:70, items:[
-      'Alpha activity rises during recitation: +12.67% in one 2012 study',
+      'Alpha band: left-right correlation +12.67% in one 2012 study',
       'Theta activity is reported to rise as well',
       '13 articles in the 2022 review (7 full papers, 6 conference papers)',
       'The review: reliability and reproducibility need further validation',

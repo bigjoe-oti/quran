@@ -1,7 +1,7 @@
 import React from 'react';
 import { T, MUQSURAHS, HAMIN } from '../constants/data';
 import { useTooltip } from '../context/TooltipContext';
-import { iso } from '../utils/math';
+import { iso, stats } from '../utils/math';
 import {
   QAF, NUN, SCREE, MAHAL, RUNS, PER_VERSE, OPENINGS, OTHERS_OPEN_ON_BOOK, THIS_THAT, PHRASES, SHAPES, NINETEEN,
   LETTERS28, SURAHS114, PCA114, LENGTH_CHECK, CORPUS,
@@ -660,6 +660,59 @@ export const CountBars = ({ rows, legend, foot }) => (
   </div>
 );
 
+// ── one row to a surah: a dot on a shared scale, the counted mean and the first edition's figure as lines ────────────
+const TRACK = { background: '#101C33', border: `1px solid ${T.border}` };
+const DASH = (color, on = 4, off = 3) => `repeating-linear-gradient(to bottom, ${color} 0 ${on}px, transparent ${on}px ${on + off}px)`;
+const SIDE_L = 44, SIDE_R = 54;
+
+export const ValueRows = ({ rows, min, max, ticks, digits = 2, dot, meanOf, claim, foot }) => {
+  const at = v => `${(100 * (v - min)) / (max - min)}%`;
+  const mean = stats(rows.map(r => r.v)).mean;
+  const lines = [
+    { v: mean, color: AXIS, label: `${meanOf}: ${mean.toFixed(digits)}` },
+    { v: claim.v, color: T.red, label: claim.label },
+  ];
+  return (
+    <div className="w-full text-left" style={{ fontFamily: SANS }}>
+      <div className="flex flex-wrap gap-x-4 gap-y-1 text-[12.5px] mb-3.5" style={{ color: SOFT }}>
+        <span className="flex items-center gap-1.5">
+          <i style={{ width: 10, height: 10, borderRadius: '50%', background: T.gold, display: 'inline-block' }}/>{dot}
+        </span>
+        {lines.map(l => (
+          <span key={l.label} className="flex items-center gap-1.5">
+            <i style={{ width: 2, height: 13, background: DASH(l.color, 3, 2), display: 'inline-block' }}/>{l.label}
+          </span>
+        ))}
+      </div>
+      <div className="relative">
+        {rows.map(r => (
+          <div key={r.label} className="flex items-center h-[26px]">
+            <span className="shrink-0 text-[13px]" style={{ width: SIDE_L, color: SOFT, fontFamily: MONO }}>{r.label}</span>
+            <div className="relative flex-1 h-[9px] rounded-sm" style={TRACK} aria-hidden="true">
+              <i className="absolute rounded-full" style={{ left: at(r.v), top: '50%', width: 11, height: 11, zIndex: 2,
+                transform: 'translate(-50%,-50%)', background: T.gold, boxShadow: `0 0 0 2px ${T.card}` }}/>
+            </div>
+            <span className="shrink-0 text-[13px] tabular-nums text-right" style={{ width: SIDE_R, color: INK, fontFamily: MONO }}>
+              {r.v.toFixed(digits)}
+            </span>
+          </div>
+        ))}
+        <div className="absolute pointer-events-none" style={{ top: 0, bottom: 0, left: SIDE_L, right: SIDE_R, zIndex: 1 }} aria-hidden="true">
+          {lines.map(l => (
+            <i key={l.label} className="absolute" style={{ left: at(l.v), top: -3, bottom: -3, width: 2, marginLeft: -1, background: DASH(l.color) }}/>
+          ))}
+        </div>
+      </div>
+      <div className="relative h-[18px] mt-1.5" style={{ marginLeft: SIDE_L, marginRight: SIDE_R }} aria-hidden="true">
+        {ticks.map(v => (
+          <span key={v} className="absolute text-[11.5px] tabular-nums" style={{ left: at(v), transform: 'translateX(-50%)', color: AXIS, fontFamily: MONO }}>{v}</span>
+        ))}
+      </div>
+      {foot && <div className="text-[13px] leading-snug mt-2" style={{ color: SOFT }}>{iso(foot)}</div>}
+    </div>
+  );
+};
+
 const CLS = {
   pointing: { label: 'pointing word', glyph: '☞', color: T.gold },
   noun: { label: 'bare noun', glyph: '◆', color: T.teal },
@@ -743,20 +796,108 @@ export const PhraseRows = () => (
   </div>
 );
 
-export const PlainList = ({ items, glyph = '✕', color = AXIS, foot }) => (
-  <div className="w-full flex flex-col text-left" style={{ fontFamily: SANS }}>
-    {items.map(it => (
-      <div key={it.t} className="flex gap-2.5 py-1.5 border-b" style={{ borderColor: `${T.border}99` }}>
-        <span className="shrink-0 text-[13.5px] mt-0.5" style={{ color }}>{glyph}</span>
-        <div>
-          <div className="text-[14px] leading-snug" style={{ color: INK }}>{iso(it.t)}</div>
-          <div className="text-[12.5px] leading-snug mt-0.5" style={{ color: SOFT, fontFamily: MONO }}>{iso(it.d)}</div>
-        </div>
-      </div>
+// A chance figure on a log scale: 1 at the left (chance does as well every time), 1 in 100,000 at the right.
+const P_END = 1e-5;
+const pAt = p => (100 * Math.log10(p)) / Math.log10(P_END);
+const pText = p => String(p);
+const pOf = m => (m.n ? Math.max(m.n[0], 1) / m.n[1] : m.v);   // "0 of 20,000" is drawn at 1 in 20,000, with a mark for "or rarer"
+const MARK = '#DCE7F3';
+
+const PStrip = ({ marks, strict, tip }) => (
+  <div className="relative h-[14px] rounded-sm my-1.5" style={TRACK} aria-hidden="true">
+    <i className="absolute inset-y-0 left-0 rounded-l-sm" style={{ width: `${pAt(0.05)}%`, background: 'rgba(143,169,196,0.17)' }}/>
+    {[0.1, 0.01, 0.001, 0.0001].map(v => (
+      <i key={v} className="absolute inset-y-0" style={{ left: `${pAt(v)}%`, width: 1, background: `${T.border}` }}/>
     ))}
-    {foot && <div className="text-[13px] leading-snug mt-2.5" style={{ color: SOFT }}>{iso(foot)}</div>}
+    <i className="absolute" style={{ left: `${pAt(0.05)}%`, top: -3, bottom: -3, width: 1.5, marginLeft: -0.75, background: AXIS }}/>
+    {strict && <i className="absolute" style={{ left: `${pAt(strict)}%`, top: -3, bottom: -3, width: 2, marginLeft: -1, background: DASH(T.gold, 3, 2) }}/>}
+    {marks.map((m, i) => {
+      const x = pAt(pOf(m)), x0 = m.was ? pAt(m.was) : null;
+      const said = m.n ? `${m.k}: ${m.n[0].toLocaleString('en-US')} of ${m.n[1].toLocaleString('en-US')}`
+        : m.was ? `${m.k}: p = ${pText(m.was)} alone, ${pText(m.v)} after correction` : `${m.k}: p = ${pText(m.v)}`;
+      return (
+        <span key={i} data-p={m.n ? m.n.join('/') : m.v} data-was={m.was} {...tip(said)}>
+          {m.was && <i className="absolute" style={{ left: `${Math.min(x, x0)}%`, width: `${Math.abs(x - x0)}%`, top: '50%', height: 1.5,
+            marginTop: -0.75, background: MARK, opacity: 0.55 }}/>}
+          {m.was && <i className="absolute rounded-full" style={{ left: `${x0}%`, top: '50%', width: 9, height: 9, transform: 'translate(-50%,-50%)',
+            background: '#101C33', border: `1.5px solid ${MARK}` }}/>}
+          <i className="absolute rounded-full" style={{ left: `${x}%`, top: '50%', width: 9, height: 9, transform: 'translate(-50%,-50%)',
+            background: MARK, boxShadow: '0 0 0 1.5px #101C33' }}/>
+          {m.n && m.n[0] === 0 && <i className="absolute not-italic text-[12px] leading-none" style={{ left: `calc(${x}% + 8px)`, top: '50%',
+            transform: 'translateY(-54%)', color: MARK }}>›</i>}
+        </span>
+      );
+    })}
   </div>
 );
+
+// A list of things tried. Where a line carries chance figures (p), they are also drawn on one shared scale.
+export const PlainList = ({ items, glyph = '✕', color = AXIS, foot, strict, tallyNote }) => {
+  const tip = useTip();
+  const marks = items.flatMap(it => it.p || []);
+  const drawn = marks.length > 0;
+  const atChance = marks.filter(m => pOf(m) >= 0.05).length;
+  const past = strict ? marks.filter(m => pOf(m) < strict).length : 0;
+  const ticks = [1, 0.05, 0.01, 0.001, strict || 0.0001];
+  return (
+    <div className="w-full flex flex-col text-left" style={{ fontFamily: SANS }}>
+      {drawn && (
+        <div className="flex gap-2.5 pb-2">
+          <span className="shrink-0 text-[13.5px] invisible" aria-hidden="true">{glyph}</span>
+          <div className="flex-1 min-w-0">
+            <div className="text-[14px] leading-snug mb-2.5" style={{ color: INK }}>
+              {marks.length} results drawn: {atChance} at chance level, {marks.length - atChance} below 0.05
+              {strict ? `, ${past || 'none'} past the strictest bar` : ''}.{tallyNote ? ` ${tallyNote}` : ''}
+            </div>
+            <div className="flex flex-wrap gap-x-4 gap-y-1 text-[12.5px] mb-2.5" style={{ color: SOFT }}>
+              <span className="flex items-center gap-1.5">
+                <span className="flex items-center" aria-hidden="true">
+                  <i style={{ width: 13, height: 10, borderRadius: '2px 0 0 2px', background: 'rgba(143,169,196,0.3)', display: 'inline-block' }}/>
+                  <i style={{ width: 1.5, height: 14, background: AXIS, display: 'inline-block' }}/>
+                </span>
+                p above 0.05: chance level
+              </span>
+              <span className="flex items-center gap-1.5">
+                <i style={{ width: 9, height: 9, borderRadius: '50%', background: MARK, display: 'inline-block' }}/>one chance figure
+              </span>
+              <span className="flex items-center gap-1">
+                <i style={{ width: 9, height: 9, borderRadius: '50%', border: `1.5px solid ${MARK}`, display: 'inline-block' }}/>
+                <i style={{ width: 12, height: 1.5, background: MARK, opacity: 0.55, display: 'inline-block' }}/>
+                <i style={{ width: 9, height: 9, borderRadius: '50%', background: MARK, display: 'inline-block', marginRight: 2 }}/>
+                one result alone, then after correction
+              </span>
+              {strict && (
+                <span className="flex items-center gap-1.5">
+                  <i style={{ width: 2, height: 13, background: DASH(T.gold, 3, 2), display: 'inline-block' }}/>{pText(strict)}: the strictest bar
+                </span>
+              )}
+            </div>
+            <div className="flex justify-between text-[12px]" style={{ color: AXIS }} aria-hidden="true">
+              <span>p, log scale, 1 to 0.00001</span><span>rarer by chance →</span>
+            </div>
+            <div className="relative h-[16px] mt-0.5" aria-hidden="true">
+              {ticks.map(v => (
+                <span key={v} className={`absolute text-[11.5px] tabular-nums ${strict && v === 0.001 ? 'hidden min-[480px]:inline' : ''}`}
+                      style={{ left: `${pAt(v)}%`, color: AXIS, fontFamily: MONO, transform: v === 1 ? 'none' : 'translateX(-50%)' }}>{pText(v)}</span>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+      {items.map(it => (
+        <div key={it.t} className="flex gap-2.5 py-1.5 border-b" style={{ borderColor: `${T.border}99` }}>
+          <span className="shrink-0 text-[13.5px] mt-0.5" style={{ color }}>{glyph}</span>
+          <div className="flex-1 min-w-0">
+            <div className="text-[14px] leading-snug" style={{ color: INK }}>{iso(it.t)}</div>
+            {it.p && <PStrip marks={it.p} strict={strict} tip={tip}/>}
+            <div className="text-[12.5px] leading-snug mt-0.5" style={{ color: SOFT, fontFamily: MONO }}>{iso(it.d)}</div>
+          </div>
+        </div>
+      ))}
+      {foot && <div className="text-[13px] leading-snug mt-2.5" style={{ color: SOFT }}>{iso(foot)}</div>}
+    </div>
+  );
+};
 
 export const TwoColumns = ({ left, right }) => (
   <div className="w-full grid grid-cols-1 sm:grid-cols-2 gap-5 text-left" style={{ fontFamily: SANS }}>

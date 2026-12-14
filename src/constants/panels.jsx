@@ -2,7 +2,6 @@ import React from 'react';
 import { T } from './data';
 import { C } from '../utils/math';
 import { AL_RATIOS, MH_RATIOS, AL_LONG, SIGNS, SIGNS_MEAN } from './facts';
-import { ControlChart } from '../components/ControlChart';
 import { ExactPolygon } from '../components/ExactPolygon';
 import { RotatingCuboctahedron } from '../components/RotatingCuboctahedron';
 import {
@@ -13,7 +12,7 @@ import { FFTSignalViz } from '../components/AnalyticsCharts';
 import {
   DotStrip, QafStrip, NunStrip, QafNunScatter, ScreeChart, IsolationScatter, RunsStrip, PatternStrip, PerVerseBars,
   ThisThatViz, ShapeGroups, TimeViz, NineteenTiles, Recount, CountBars, OpeningsTable, ExceptionsList, PhraseRows,
-  PlainList, TwoColumns, LetterCensus, EntropyLength, PcaLength,
+  PlainList, TwoColumns, LetterCensus, EntropyLength, PcaLength, ValueRows,
 } from '../components/EditionCharts';
 
 // Second edition (December 2026). Each first-edition finding keeps its number and carries a verdict:
@@ -30,14 +29,17 @@ const REST = '#4D6F93';
 
 export const PANELS = [
   {
-    id: 1, narrow: true, verdict: 'WITHDRAWN', surahRef: 'S.2 · S.3 · S.7 · S.13 · S.29–32',
+    id: 1, auto: true, verdict: 'WITHDRAWN', surahRef: 'S.2 · S.3 · S.7 · S.13 · S.29–32',
     was: 'Alif : Lam Ratio Converges to e / phi',
     title: 'Alif to Lam: no match with e/φ',
     statement: 'The first edition gave a mean Alif-to-Lam ratio of 1.68000 in these eight surahs and matched it to e/φ. Counted from the text, the eight ratios run from 1.30 to 1.81 and their mean is 1.489, about 11% below e/φ. The chart in the first edition was drawn from typed-in values, not from counts.',
     arabicSummary: 'نسبة الألف إلى اللام في هذه السور الثماني لا تساوي e/φ.',
     arabicBody: 'ذكرت الطبعة الأولى أن متوسط النسبة 1.68000. بالعدّ من النص تتراوح النسب الثماني بين 1.30 و1.81 ومتوسطها 1.489، أي أقل من e/φ بنحو 11%. والرسم القديم بُني على قيم مُدخلة يدوياً لا على عدّ فعلي.',
-    visual: <ControlChart data={AL_RATIOS} target={C.ePhi} targetLabel="e/φ = 1.680" min={1.2} max={1.9} yLabel="Alif / Lam ratio"
-                          xLabels={['S.2', 'S.3', 'S.7', 'S.13', 'S.29', 'S.30', 'S.31', 'S.32']}/>,
+    visual: <ValueRows rows={[2, 3, 7, 13, 29, 30, 31, 32].map((s, i) => ({ label: `S.${s}`, v: AL_RATIOS[i] }))}
+                       min={1.2} max={1.9} ticks={[1.2, 1.4, 1.6, 1.8]} digits={3}
+                       dot="Alif ÷ Lam in one surah" meanOf="mean of the eight"
+                       claim={{ v: C.ePhi, label: 'first edition: 1.680, which is e/φ' }}
+                       foot="Each dot is a count from the text. The surahs are in the order of the Book."/>,
     claimed: 'Mean 1.68000 · off e/φ by 0.00056% · CV 0.60%',
     measured: 'Mean 1.489 · off e/φ by 11.4% · CV 11.7%',
   },
@@ -222,15 +224,18 @@ export const PANELS = [
     measured: 'The sum is right. Nothing in the text is measured by it.',
   },
   {
-    id: 15, narrow: true, verdict: 'WITHDRAWN', surahRef: 'S.40–46 · Mim and Ha',
+    id: 15, auto: true, verdict: 'WITHDRAWN', surahRef: 'S.40–46 · Mim and Ha',
     was: 'Mim/Ha Ratio — CV = 0.62% (Sequence Integrity)',
     title: 'The Mim/Ha ratio in the حم surahs is not locked',
     statement: 'The first edition gave a mean of 3.407 Mim per Ha in Surahs 40 to 46, varying by 0.62%. Counted, the seven ratios run from 5.66 to 9.38, their mean is 6.68 and they vary by 18.3%. Random sets of seven long surahs are at least as tight 54% of the time.',
     arabicSummary: 'نسبة الميم إلى الحاء في الحواميم ليست ثابتة.',
     arabicBody: 'ذكرت الطبعة الأولى متوسطاً قدره 3.407 بمعامل اختلاف 0.62%. بالعدّ من النص تتراوح النسب السبع بين 5.66 و9.38، ومتوسطها 6.68، ومعامل اختلافها 18.3%. و54% من المجموعات العشوائية المؤلفة من سبع سور طوال بمثل هذا التقارب أو أشد.',
-    visual: <ControlChart data={MH_RATIOS} target={3.407} targetLabel="first edition: 3.407" min={3} max={10} yLabel="Mim / Ha ratio"
-                          xLabels={['S.40', 'S.41', 'S.42', 'S.43', 'S.44', 'S.45', 'S.46']}/>,
-    claimed: 'Mean 3.407 (the gold line) · CV = 0.622%',
+    visual: <ValueRows rows={[40, 41, 42, 43, 44, 45, 46].map((s, i) => ({ label: `S.${s}`, v: MH_RATIOS[i] }))}
+                       min={3} max={10} ticks={[4, 6, 8, 10]} digits={2}
+                       dot="Mim ÷ Ha in one surah" meanOf="mean of the seven"
+                       claim={{ v: 3.407, label: 'first edition: 3.407' }}
+                       foot="Each dot is a count from the text. All seven lie far above the first edition's figure."/>,
+    claimed: 'Mean 3.407 (the red line) · CV = 0.622%',
     measured: 'Mean 6.68 · CV = 18.3% · 54% of random sets of seven long surahs are at least as tight',
   },
   {
@@ -618,16 +623,25 @@ export const FINDINGS = [
     arabicSummary: 'ما جُرّب ولم يُظهر شيئاً.',
     arabicBody: 'البحث الذي لا يذكر إلا ما وجده يضلّل القارئ. حُفظ في سجلات بحث ديسمبر نحو 250 رقماً للمقارنة بالمصادفة، نحو 100 منها دون 0.05 قبل أي تصحيح، والباقي في حدود المصادفة. وهذه الأرقام من نحو 60 اختباراً، وكثير منها سؤال واحد أُعيد بصيغة أخرى. وهذه مختارات مما جُرّب ولم يُظهر شيئاً: قيم حساب الجُمّل للفواتح، وورود حروف كل فاتحة في أوائل كلمات سورتها، وكلمة مميِّزة لكل حرف، وسلسلة تربط السورة بما بعدها، وتخمين فاتحة السورة من مفرداتها.',
     visual: <PlainList items={[
-      { t: 'Number values of the openers (abjad numerals)', d: 'multiples of 19: 0 of 14 · multiples of 7: 4 (p = 0.11) · primes: 3 (p = 0.32) · Fibonacci: 0 · one figure in this test did come out: larger values sit earlier in the Book (r = −0.57, p = 0.002), though not earlier in time (p = 0.81)' },
-      { t: 'Do the opener\'s letters run richer in its own surah?', d: 'share of all letters p = 0.04 before correction, carried by ق in Surah 50 · at the start of words p = 0.51 · at the start of roots p = 0.19' },
-      { t: 'A signature word for each letter', d: 'best case ص with ذكر: p = 0.017 alone, 0.40 after correction' },
-      { t: 'A chain of letters: where the opener changes, does the new one keep a letter of the old?', d: 'order of the Book 4 of 10 changes (p = 0.11) · order of revelation 8 of 13 (p = 0.09)' },
-      { t: 'Is a letter-surah\'s closest match in vocabulary a surah with the same opener?', d: '4 of 29, with 4.3 expected by chance (p = 0.62)' },
-      { t: 'Does sharing an opener add likeness beyond being neighbours in the Book?', d: 'same-opener neighbours against other neighbouring long surahs: verse endings p = 0.0003, vocabulary p = 0.06 · but against neighbouring letter-surahs with a different opener (a contrast added after the first run): verse endings p = 0.66, vocabulary p = 0.49' },
-      { t: 'Word and verse totals of the 14 openers as multiples of 19', d: '1 of 14 each way (words with the basmala, words without it, verses) · no divisor from 2 to 60 stands out: p = 0.63, 0.56 and 0.07' },
-      { t: 'The opener\'s letters clumped or front-loaded in the surah', d: 'clumping p = 0.91 · front-loading p = 0.13' },
-      { t: 'Do the letters inside an opener run from throat to lips?', d: 'Sibawayh\'s order 21 of 28 pairs (p = 0.06) · al-Khalil\'s 11 of 28 (p = 0.49)' },
-    ]}/>,
+      { t: 'Number values of the openers (abjad numerals)', d: 'multiples of 19: 0 of 14 · multiples of 7: 4 (p = 0.11) · primes: 3 (p = 0.32) · Fibonacci: 0 · one figure in this test did come out: larger values sit earlier in the Book (r = −0.57, p = 0.002), though not earlier in time (p = 0.81)',
+        p: [{ k: 'multiples of 7', v: 0.11 }, { k: 'primes', v: 0.32 }, { k: 'larger values earlier in the Book', v: 0.002 }, { k: 'earlier in time', v: 0.81 }] },
+      { t: 'Do the opener\'s letters run richer in its own surah?', d: 'share of all letters p = 0.04 before correction, carried by ق in Surah 50 · at the start of words p = 0.51 · at the start of roots p = 0.19',
+        p: [{ k: 'share of all letters, before correction', v: 0.04 }, { k: 'at the start of words', v: 0.51 }, { k: 'at the start of roots', v: 0.19 }] },
+      { t: 'A signature word for each letter', d: 'best case ص with ذكر: p = 0.017 alone, 0.40 after correction',
+        p: [{ k: 'best case', was: 0.017, v: 0.40 }] },
+      { t: 'A chain of letters: where the opener changes, does the new one keep a letter of the old?', d: 'order of the Book 4 of 10 changes (p = 0.11) · order of revelation 8 of 13 (p = 0.09)',
+        p: [{ k: 'order of the Book', v: 0.11 }, { k: 'order of revelation', v: 0.09 }] },
+      { t: 'Is a letter-surah\'s closest match in vocabulary a surah with the same opener?', d: '4 of 29, with 4.3 expected by chance (p = 0.62)',
+        p: [{ k: '4 of 29', v: 0.62 }] },
+      { t: 'Does sharing an opener add likeness beyond being neighbours in the Book?', d: 'same-opener neighbours against other neighbouring long surahs: verse endings p = 0.0003, vocabulary p = 0.06 · but against neighbouring letter-surahs with a different opener (a contrast added after the first run): verse endings p = 0.66, vocabulary p = 0.49',
+        p: [{ k: 'verse endings, against other long surahs', v: 0.0003 }, { k: 'vocabulary, against other long surahs', v: 0.06 }, { k: 'verse endings, against letter-surahs with a different opener', v: 0.66 }, { k: 'vocabulary, against letter-surahs with a different opener', v: 0.49 }] },
+      { t: 'Word and verse totals of the 14 openers as multiples of 19', d: '1 of 14 each way (words with the basmala, words without it, verses) · no divisor from 2 to 60 stands out: p = 0.63, 0.56 and 0.07',
+        p: [{ k: 'no divisor stands out', v: 0.63 }, { k: 'no divisor stands out', v: 0.56 }, { k: 'no divisor stands out', v: 0.07 }] },
+      { t: 'The opener\'s letters clumped or front-loaded in the surah', d: 'clumping p = 0.91 · front-loading p = 0.13',
+        p: [{ k: 'clumping', v: 0.91 }, { k: 'front-loading', v: 0.13 }] },
+      { t: 'Do the letters inside an opener run from throat to lips?', d: 'Sibawayh\'s order 21 of 28 pairs (p = 0.06) · al-Khalil\'s 11 of 28 (p = 0.49)',
+        p: [{ k: 'Sibawayh\'s order', v: 0.06 }, { k: 'al-Khalil\'s order', v: 0.49 }] },
+    ]} strict={0.0002}/>,
     measured: 'Nine of the ideas that came out at chance level, with their figures · about 250 chance figures stored in all, from roughly 60 tests',
   },
   {
@@ -637,15 +651,23 @@ export const FINDINGS = [
     arabicSummary: 'بحث شامل في النص: لا نتيجة جديدة.',
     arabicBody: 'الاختبارات السابقة اختيرت واحداً واحداً. أما هذا البحث، وقد أُضيف لاحقاً في 12 ديسمبر، فبُني على هيئة جدول يقابل ما يُراد تفسيره (أيّ فاتحة تفتتح أيّ سورة، وأيّ السور تُفتتح بالحروف، وكيف بُنيت الفواتح ورُتّبت) بكل مستوى من مستويات النص: الحروف وصيغ الكلمات والجذور وأقسام الكلام والإيقاع وترتيب المضمون والموضع في المصحف. وقد جرى في أحد عشر مسحاً تضمّ نحو 920 مقياساً، ويُحكم على كل مسح مرة واحدة بأفضل مقياس فيه مقارنةً بأفضل مقياس في آلاف التوزيعات العشوائية: تُوزَّع فيها الفواتح من جديد على السور نفسها، أو تُختار سور أخرى مماثلة. وهذا كله في الحساب وحده، والسور على حالها. النتيجة: عدا الصلة المعروفة بين طول الفاتحة وطول الآيات، لا شيء في حروف السورة ولا في ترتيب مضمونها ولا في خصائصها يدل على فاتحتها. وأقوى ثلاث نتائج فيه أُعيد عدّها، فإذا هي: النمط الأول نفسه، أي الجملة التي تلي الحروف، من طريق آخر؛ ووصفٌ لخمسة مواضع تتجاور فيها الفواتح المتشابهة البداية، تراها العين دون عدّ؛ ومسألة العدد 19 نفسها. ولم يُضف البحث نتيجة جديدة.',
     visual: <PlainList items={[
-      { t: 'Do the opener\'s letters mark its own surah? (as a set, in pairs, in order, as an acrostic, in roots)', d: 'best of 183 measures taken opener by opener: p = 0.37 after correction · best of 40 taken letter by letter: p = 0.17' },
-      { t: 'Do surahs under one opener share an order of content?', d: 'beyond what neighbouring letter-surahs share anyway, 8 measures: p = 0.37 after correction' },
-      { t: 'Does any one feature, or pair of features, place a surah in its family? (351 rules)', d: 'the best rule puts 13 of 23 surahs right, with 5.4 expected: p = 0.001 alone, 0.10 after correction' },
-      { t: 'Is there a fingerprint of the 29 once length, period and traditional order are held equal?', d: 'letter profile p = 0.74 · function words 0.17 · word classes 0.81 · rhyme letters 0.56 · what does show is the Book vocabulary at the opening (p = 0.0004 alone, 0.035 after correction), which is N1 again' },
-      { t: 'Do the letter-surahs share an order of content with one another?', d: 'yes against other long surahs (0 of 20,000 comparable sets do as well) · but it lives at the opening: with the first and last tenth of every surah cut off, p = 0.017, which does not clear the correction · the statement after the letters (N1) seen by another route · not a blind test: the gap was seen before it was counted' },
-      { t: 'Do openers that begin alike sit on letter-surahs next to one another?', d: 'yes: المص comes after الم, then المر among الر, then طس between the two طسم, and حم عسق among حم · 101 of 2,000,000 random deals do as well · it rests on five placements (Surahs 7, 13, 20, 27 and 42) that the eye sees without a count: a description, not a finding' },
-      { t: 'Do the opener groups cut across the Book\'s order from long surahs to short?', d: 'the surah after a group tends to be longer than the group\'s last: p = 0.009 alone, 0.04 after correction over 7 measures · five groups only: a lead' },
-      { t: 'Does a longer opener sit on longer verses?', d: 'yes: rank correlation +0.87 over the 14 openers (p = 0.004 after correction over 27 measures) · the lead of N8 again, read from verse length instead of the traditional order' },
-    ]}/>,
+      { t: 'Do the opener\'s letters mark its own surah? (as a set, in pairs, in order, as an acrostic, in roots)', d: 'best of 183 measures taken opener by opener: p = 0.37 after correction · best of 40 taken letter by letter: p = 0.17',
+        p: [{ k: 'best of 183 measures, after correction', v: 0.37 }, { k: 'best of 40, letter by letter', v: 0.17 }] },
+      { t: 'Do surahs under one opener share an order of content?', d: 'beyond what neighbouring letter-surahs share anyway, 8 measures: p = 0.37 after correction',
+        p: [{ k: '8 measures, after correction', v: 0.37 }] },
+      { t: 'Does any one feature, or pair of features, place a surah in its family? (351 rules)', d: 'the best rule puts 13 of 23 surahs right, with 5.4 expected: p = 0.001 alone, 0.10 after correction',
+        p: [{ k: 'the best rule', was: 0.001, v: 0.10 }] },
+      { t: 'Is there a fingerprint of the 29 once length, period and traditional order are held equal?', d: 'letter profile p = 0.74 · function words 0.17 · word classes 0.81 · rhyme letters 0.56 · what does show is the Book vocabulary at the opening (p = 0.0004 alone, 0.035 after correction), which is N1 again',
+        p: [{ k: 'letter profile', v: 0.74 }, { k: 'function words', v: 0.17 }, { k: 'word classes', v: 0.81 }, { k: 'rhyme letters', v: 0.56 }, { k: 'Book vocabulary at the opening, N1 again', was: 0.0004, v: 0.035 }] },
+      { t: 'Do the letter-surahs share an order of content with one another?', d: 'yes against other long surahs (0 of 20,000 comparable sets do as well) · but it lives at the opening: with the first and last tenth of every surah cut off, p = 0.017, which does not clear the correction · the statement after the letters (N1) seen by another route · not a blind test: the gap was seen before it was counted',
+        p: [{ k: 'comparable sets of other long surahs that do as well', n: [0, 20000] }, { k: 'with the first and last tenth of every surah cut off', v: 0.017 }] },
+      { t: 'Do openers that begin alike sit on letter-surahs next to one another?', d: 'yes: المص comes after الم, then المر among الر, then طس between the two طسم, and حم عسق among حم · 101 of 2,000,000 random deals do as well · it rests on five placements (Surahs 7, 13, 20, 27 and 42) that the eye sees without a count: a description, not a finding',
+        p: [{ k: 'random deals that do as well', n: [101, 2000000] }] },
+      { t: 'Do the opener groups cut across the Book\'s order from long surahs to short?', d: 'the surah after a group tends to be longer than the group\'s last: p = 0.009 alone, 0.04 after correction over 7 measures · five groups only: a lead',
+        p: [{ k: 'the surah after a group is longer', was: 0.009, v: 0.04 }] },
+      { t: 'Does a longer opener sit on longer verses?', d: 'yes: rank correlation +0.87 over the 14 openers (p = 0.004 after correction over 27 measures) · the lead of N8 again, read from verse length instead of the traditional order',
+        p: [{ k: 'opener length against verse length, after correction over 27 measures', v: 0.004 }] },
+    ]} tallyNote="Each figure below 0.05 is accounted for in its own line; none is a new finding."/>,
     measured: '11 sweeps, about 920 measures, each sweep judged once by its best measure · no new finding · the three strongest results counted again independently',
     caveat: 'A sweep catches strong, regular patterns only. For the opener\'s letters it would have caught a rise of about half a standard deviation shared across the openers, not a faint or one-off link. The random re-deals keep the surahs as they are and move only the labels. Order of content was measured by shared roots, verse against verse. Roots and word classes come from the Quranic Arabic Corpus; the rhythm count uses the names of the letters as recited. Two sweeps could not be built on scrambled labels (how the openers are built, and the Book\'s order by length). The independent count was made by a second model given the scripts, not by a person.',
   },

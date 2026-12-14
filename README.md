@@ -70,7 +70,7 @@ src/
 │   ├── EditionCharts.jsx         # charts drawn for the second edition
 │   ├── MiscCharts.jsx            # charts kept from the first edition
 │   ├── AnalyticsCharts.jsx       # the Fourier chart
-│   ├── ControlChart.jsx, ExactPolygon.jsx, RotatingCuboctahedron.jsx
+│   ├── ExactPolygon.jsx, RotatingCuboctahedron.jsx
 │   ├── Header.jsx, Footer.jsx, Defs.jsx
 ├── constants/
 │   ├── panels.jsx                # the cards: 35 first-edition findings and the new ones

@@ -205,11 +205,11 @@ export const BrainwaveViz = () => {
   return (
     <svg viewBox={`0 0 ${W} 300`} className="w-full h-full"
          role="img"
-         aria-label="The five brainwave bands by frequency. Studies of listening to recitation report more alpha and theta activity; the 2022 review covered 13 articles.">
+         aria-label="The five brainwave bands by frequency. Studies of listening to recitation report more alpha and theta activity; the 2025 review covers 22 studies and rates 20 of them at high risk of bias.">
       <Defs/>
       <text x="10" y="18" fill="#E0B84A" fontSize="13" fontWeight="900">Brainwave bands and what the studies report</text>
       <text x="10" y="34" fill="#94ADC8" fontSize="10">
-        2022 review: 13 articles (7 full papers, 6 conference papers) · early evidence
+        2025 review: 22 studies, 20 of them at high risk of bias · early evidence
       </text>
       {[0.5,1,2,4,8,13,30,80].map(hz => (
         <g key={hz}>
@@ -244,8 +244,8 @@ export const TeslaFrameworkViz = () => {
     { level:'✓ Measured in small studies', col:'#34D399', y:32, h:70, items:[
       'Alpha band: left-right correlation +12.67% in one 2012 study',
       'Theta activity is reported to rise as well',
-      '13 articles in the 2022 review (7 full papers, 6 conference papers)',
-      'The review: reliability and reproducibility need further validation',
+      '22 studies in the 2025 review; 20 at high risk of bias',
+      'The review: validity and reliability are yet to be established',
     ] },
     { level:'~ Plausible, not shown for these letters', col:'#E0B84A', y:108, h:70, items:[
       'Slow recitation with long out-breaths may calm the body',

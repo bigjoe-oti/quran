@@ -183,6 +183,13 @@ export const MethodPanel = () => (
             2,000,000. Card 30 now names published sources for the resonance of nasal sounds: about 250 to 300 Hz, where it
             had said near 250.
           </li>
+          <li>
+            14 December 2026: cards 29 and 31 were corrected again, after the first edition's own sources were read. Its
+            review is a 2025 one that kept 22 studies of 236, not the 2022 one with 13 articles that this edition had named,
+            and it rates 20 of the 22 at high risk of bias. The p = 0.001 was found: it is from a 2023 study, a different one
+            from the 2012 paper behind the 12.67%, and the first edition's text names both. The lines here that said "13
+            articles, not 22" and "not found" were this edition's mistakes.
+          </li>
         </ul>
       </Sheet>
 

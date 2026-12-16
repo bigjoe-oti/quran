@@ -12,7 +12,7 @@ import { FFTSignalViz } from '../components/AnalyticsCharts';
 import {
   DotStrip, QafStrip, NunStrip, QafNunScatter, ScreeChart, IsolationScatter, RunsStrip, PatternStrip, PerVerseBars,
   ThisThatViz, ShapeGroups, TimeViz, NineteenTiles, Recount, CountBars, OpeningsTable, ExceptionsList, PhraseRows,
-  PlainList, TwoColumns, LetterCensus, EntropyLength, PcaLength, ValueRows,
+  PlainList, TwoColumns, LetterCensus, EntropyLength, PcaLength, ValueRows, BandRows,
 } from '../components/EditionCharts';
 
 // Second edition (December 2026). Each first-edition finding keeps its number and carries a verdict:
@@ -672,6 +672,73 @@ export const FINDINGS = [
     caveat: 'A sweep catches strong, regular patterns only. For the opener\'s letters it would have caught a rise of about half a standard deviation shared across the openers, not a faint or one-off link. The random re-deals keep the surahs as they are and move only the labels. Order of content was measured by shared roots, verse against verse. Roots and word classes come from the Quranic Arabic Corpus; the rhythm count uses the names of the letters as recited. Two sweeps could not be built on scrambled labels (how the openers are built, and the Book\'s order by length). The independent count was made by a second model given the scripts, not by a person.',
   },
   {
+    id: 'N15', verdict: 'MISS', auto: true, surahRef: 'Letter values and counts · 34 constants · 9 searches',
+    title: 'The search by number: other letters do as well',
+    statement: 'Number claims about the opening letters are made in one way: take the letters\' values and counts, add, divide and multiply them, take digit sums, count primes, write one number after another, and stop when a result lands close to π, e, the golden ratio or another known constant. On 16 December that search was run by machine and in full: about 1,300 numbers of the letters (their values, their counts in each surah, the words and verses that carry them), combined two and three at a time, against 34 constants. That makes about 3.2 million combinations, and about one in twenty of them lands within a tenth of a percent of a constant. The values of the 14 letters add up to 693, and ln 2 × 1,000 is 693.15. Then the same search was run on thousands of stand-in systems: 14 other letters in the same places, the same letters shuffled among their places, the same openers on other surahs. The stand-ins land on constants as often and as closely as the real letters do. Among the 14 letters the openers leave out, ض is written 786 times in the 29 surahs, and 1,000 ÷ √φ is 786.15. Nine searches are reported, each judged by its best result against the best result of every stand-in. Four set numbers against constants. Five looked for other things: divisors and the numbers the text itself names, a rule that leads from a surah\'s own numbers to its opener, the opener spelled at equal skips, the opener\'s value inside its own surah, and equal counts of a letter in two surahs. In none of the nine do the real letters stand apart. A tenth search, for a proportion that holds steady across an opener\'s surahs, was withdrawn: it marks common letters whatever they are, and ا, ل and م are among the four commonest letters in the Book, so it has no fair comparison to offer.',
+    arabicSummary: 'البحث بالأرقام: حروف أخرى تعطي مثل ما تعطيه حروف الفواتح.',
+    arabicBody: 'الدعاوى العددية حول الحروف المقطعة تُبنى كلها بطريقة واحدة: تُؤخذ قيم الحروف وعدد مرات ورودها، فتُجمع وتُقسم وتُضرب، ويُحسب مجموع أرقامها، وتُعدّ الأعداد الأولية، ويُكتب عدد بجانب عدد، ثم يُتوقَّف عند ناتج يقترب من π أو e أو النسبة الذهبية أو ثابت معروف آخر. في 16 ديسمبر أُجري هذا البحث كاملاً بالحاسوب: نحو 1300 عدد مأخوذ من الحروف (قيمها، وعدد ورودها في كل سورة، والكلمات والآيات التي ترد فيها)، يؤخذ منها اثنان اثنان وثلاثة ثلاثة، ويُقارَن الناتج بأربعة وثلاثين ثابتاً. فنتج عن ذلك نحو 3.2 مليون تركيبة، واحدة من كل عشرين منها لا تبعد عن أحد الثوابت بأكثر من 0.1%. ومجموع قيم حروف الفواتح الأربعة عشر 693، والعدد \u2066ln\u00A02\u00A0×\u00A01000\u2069 يساوي 693.15. ثم أُعيد البحث نفسه على آلاف البدائل: أربعة عشر حرفاً أخرى في المواضع نفسها، والحروف نفسها بعد خلط مواضعها، والفواتح نفسها على سور أخرى. فوقعت البدائل على الثوابت بقدر ما وقعت عليها حروف الفواتح، عدداً وقرباً. فحرف الضاد، وهو من الحروف الأربعة عشر التي لم ترد في الفواتح، يرد 786 مرة في السور التسع والعشرين، والعدد \u20661000\u00A0÷\u00A0√φ\u2069 يساوي 786.15. وتُعرض هنا نتائج تسع عمليات بحث، يُحكم على كل منها بأفضل نتيجة فيها مقارنةً بأفضل نتيجة بلغها كل بديل. أربع منها قارنت الأعداد بالثوابت، وخمس بحثت عن أمور أخرى: القواسم والأعداد التي يذكرها النص نفسه، وقاعدة تنتقل من أعداد السورة إلى فاتحتها، وظهور الفاتحة مهجّاةً بحروف تفصل بينها مسافات متساوية، وقيمة الفاتحة داخل سورتها، وتساوي عدد ورود الحرف في سورتين. ولم تختلف حروف الفواتح عن بدائلها في أيٍّ من التسع. واستُبعدت عملية عاشرة كانت تبحث عن نسبة بين حروف الفاتحة تثبت في كل السور التي تبدأ بها، لأنها تُبرز كل حرف كثير الورود أيّاً كان، والألف واللام والميم من الحروف الأربعة الأكثر وروداً في المصحف، فلا تتيح مقارنة منصفة. وبحثٌ كهذا لا يكشف إلا زيادةً منتظمة على ما تأتي به المصادفة. أما التطابق الواحد، مهما بدا لافتاً، فلا يختلف عن أكثر من مئة ألف تطابق جاءت بها المصادفة هنا، ولا يثبت به شيء.',
+    visual: <div className="flex flex-col gap-7">
+      <BandRows min={0.7} max={1.3} ticks={[0.8, 0.9, 1, 1.1, 1.2]}
+        dot="the 14 opening letters" band="nine in ten of 3,000 stand-in letter sets" line="the average stand-in"
+        groups={[
+          { title: 'All 29 surahs together: 751,221 combinations', rows: [
+            { label: 'to 0.1%', v: 0.987, lo: 0.959, hi: 1.046, text: '4.99%', rest: '4.84% to 5.28%' },
+            { label: 'to 0.01%', v: 0.978, lo: 0.937, hi: 1.081, text: '0.579%', rest: '0.555% to 0.640%' },
+            { label: 'to 0.001%', v: 1.088, lo: 0.803, hi: 1.218, text: '0.0353%', rest: '0.0260% to 0.0395%' },
+          ] },
+          { title: 'Surah by surah: 1,094,649 combinations', rows: [
+            { label: 'to 0.1%', v: 1.012, lo: 0.971, hi: 1.029, text: '4.08%', rest: '3.92% to 4.15%' },
+            { label: 'to 0.01%', v: 0.981, lo: 0.950, hi: 1.053, text: '0.490%', rest: '0.475% to 0.527%' },
+            { label: 'to 0.001%', v: 1.072, lo: 0.782, hi: 1.255, text: '0.0175%', rest: '0.0128% to 0.0205%' },
+          ] },
+        ]}
+        foot="How many combinations land close to one of the 34 constants: to within 0.1%, 0.01% and 0.001%. Each row is drawn as a multiple of the stand-in average; the figure at the right is the share for the opening letters. A dot inside its band is a set of letters that scores as random letters do."/>
+      <div>
+      <TwoColumns
+        left={{ title: 'The 14 opening letters', glyph: '●', color: T.gold, items: [
+          'The four letters of المص are written 5,446 times in Surah 7 ≈ 10⁷ ÷ the proton-to-electron mass ratio (0.003% off)',
+          'ط stands in 467 verses of the 29 surahs, the openers aside ≈ Feigenbaum\'s δ × 100 (0.017%)',
+          'The 14 letter values add up to 693 ≈ ln 2 × 1,000 (0.021%)',
+          'ه begins 567 words of the 29 surahs ÷ 25,357 words of the Book made only of the 14 letters ≈ √5 ÷ 100 (0.00004%)',
+          'س is written 2,861 times in the 29 surahs ÷ the 77,770 words of the Book, openers and opening Basmalas aside ≈ 1 ÷ 10e (0.00006%)',
+          'The four letters of المر are written 1,508 times in Surah 13 ÷ 378 words of the 29 surahs that end in ق ≈ 10 ÷ √(2π) (0.0001%)',
+        ] }}
+        right={{ title: 'The 14 letters left out', glyph: '○', color: T.dim, items: [
+          'ث is written 1,414 times in the Book ≈ √2 × 1,000 (0.015% off)',
+          'ض is written 786 times in the 29 surahs ≈ 1,000 ÷ √φ (0.019%)',
+          'The digits of the 14 letter values add up to 73 ≈ 10,000 ÷ 137.036 (0.036%)',
+          'With these letters in the openers\' places, the opener values add up to 16,001 ÷ 127, the count of one opener\'s letters in its two surahs ≈ ∛2 × 100 (0.00002%)',
+          'Every opener\'s letters counted in its own surahs, 8,638 ÷ 194 words of the 29 surahs that end in ذ ≈ 1,000 ÷ π^e (0.001%)',
+          '32 digits to write the 14 letter values ÷ 11,772, the count of و in the 29 surahs ≈ e ÷ 1,000 (0.001%)',
+        ] }}/>
+      <div className="text-[13px] leading-snug mt-2.5 text-left" style={{ color: T.dim }}>For each set of letters: the three single numbers and the three ratios that come closest to a constant. The 14 letters left out stand in the places of the openers in the order of the alphabet.</div>
+      </div>
+      <PlainList items={[
+        { t: 'Values and counts against 34 constants: one number, two at a time, then with digit sums and primes (1,290 numbers)', d: 'six tables, the two layouts drawn above against three kinds of stand-in: the best one 0.064, which is 0.38 after correction for six',
+          p: [{ k: 'best of six tables', was: 0.064, v: 0.38 }] },
+        { t: 'Three numbers at a time, and constants built from two (π × e, e ÷ φ and 54 more)', d: '869,715 three-number combinations: 5.70% land within 0.1% of a constant, against 5.71% for the stand-ins · four tables: best 0.082, 0.33 after correction',
+          p: [{ k: 'best of four tables', was: 0.082, v: 0.33 }] },
+        { t: 'Seven ways of giving the letters numbers', d: 'eastern and western abjad values, place in the abjad order, place in the alphabet, single digits, rank and count in the Book · 14 tables: best 0.185, 1.00 after correction',
+          p: [{ k: 'best of 14 tables', was: 0.185, v: 1 }] },
+        { t: 'Numbers written side by side and read as one (29 and 14 as 2914)', d: '57,796 joined numbers against the constants and the primes below 100 · six tables: best 0.013, 0.08 after correction, the lowest of the nine · this search repeats the first: a joined number keeps the leading digits of its first part, and with all 29 surahs together, of the 62 joined numbers that land within 0.001% of a constant, 49 begin with 5446, the first match listed above, and land on that same constant',
+          p: [{ k: 'best of six tables', was: 0.013, v: 0.081 }] },
+        { t: 'Whole numbers: divisors from 2 to 200, the numbers the text names, equal numbers', d: 'the strongest divisor is 7: it divides 27 of 147 numbers, with 17 expected (p = 0.003 alone, 0.38 over 398 cells) · surah by surah, 273 combinations give exactly 14, against 210 when the same letters are shuffled among their places (p = 0.001 alone, 0.034 over its table) · nine tables: best 0.034, 0.31 after correction',
+          p: [{ k: 'best of nine tables', was: 0.034, v: 0.31 }] },
+        { t: 'Can the opener be worked out from the surah\'s own numbers?', d: '775 rules by rank, division and remainder, from the surah\'s number, verses, words and letters to five numbers of the opener: its value, its count of letters, its letters\' places in the abjad order, its first and its last letter · longer openers sit on longer surahs (rank agreement 0.48 with the surah\'s words: p = 0.007 alone, 0.28 over the 155 rules on length), so the values are tested with the length held fixed · three tables: best 0.28, 0.84 after correction',
+          p: [{ k: 'best of three tables', was: 0.281, v: 0.843 }] },
+        { t: 'Is the opener spelled at equal skips inside its own surah?', d: 'skips 1 to 20, forward and backward, in 26 surahs · side by side the letters come 332 times, 2.3 times what their frequencies alone give (p = 0.02 alone); at skips 2 to 20, 0.98 times · two tables: best 0.47, 0.94 after correction',
+          p: [{ k: 'best of two tables', was: 0.47, v: 0.94 }] },
+        { t: 'The opener\'s value against its own surah', d: 'words with that value, verses it divides, the word, letter and verse at that place: 12 measures, each as an excess over the rate the text itself gives · two tables: best 0.85, 1.00 after correction',
+          p: [{ k: 'best of two tables', was: 0.854, v: 1 }] },
+        { t: 'Exact relations between a letter\'s counts in different surahs', d: 'three equal pairs: ق 57 times in Surah 42 and 57 in Surah 50, ر 257 in Surah 10 and in Surah 12, س 94 in Surah 26 and in Surah 27 · stand-in letters in the same places give 3.4 equal pairs on average · two tables: best 0.115, 0.23 after correction',
+          p: [{ k: 'best of two tables', was: 0.115, v: 0.23 }] },
+        { t: 'Withdrawn: does a proportion between an opener\'s letters hold steady across its surahs?', d: 'not judged · a second review put other common letters in the places of the seven letters this search tests (ا\u00A0ل\u00A0م\u00A0ر\u00A0ح\u00A0ط\u00A0س): it marked 19 of 150 such systems, where 7 or 8 is the fair number · those seven letters make up 45% of the Book\'s letters; no seven other letters reach 39%' },
+      ]} tallyNote="Each figure is a search's best table, alone and then after correction for the number of its tables."/>
+    </div>,
+    measured: 'Nine searches on 16 December 2026 · about 3.2 million combinations set against constants, about 1,300 other measures · each search judged against 3,000 to 300,000 stand-in systems · the nine figures run from 0.08 to 1.00; nine searches with nothing to find show a lowest figure of 0.08 or less about half the time (0.53) · a tenth search withdrawn',
+    caveat: 'A search like this sees an excess: matches that are more frequent, or closer, than chance gives. It cannot see one match placed on purpose: that match would sit among more than a hundred thousand that chance gives here, and neither the search nor a reader could tell it from them. For the same reason a single close match, however striking, shows nothing. The letter values are the abjad numerals, a convention from outside the text. The stand-ins change the labels only; the text stays as it is. Each search was written and tested on a scrambled system and then run on the real letters. The first search was run twice: its first run counted matches without regard to how many combinations a set of letters allows, and one of its six tables read 0.02. Rare letters have more zero counts and so fewer combinations; counted as a share, that table reads 0.32. A first pass on 77 numbers, made before the searches were laid out, came to the same answer and is not counted here. The searches were written one after another and each was run on the real letters when it was ready, so the later ones were written with the earlier results known. A second model then audited all ten. Every figure reproduced, and its own recount from the text matched every number it checked, but it found three searches unsound and two too weak to return a small figure whatever the text held. The five were changed and read again. That second reading found two of them still unfair: one was withdrawn, the other was changed once more, measured on 100 stand-in systems and read a third time. The four that remain were then run again on the real letters, and their first results, which also showed nothing, are not used. The search on joined numbers is not independent of the first search. As a test of what the searches can catch, the audit planted matches in a stand-in system: about four ratios placed within 0.002% of constants were enough for the first search to mark it. The readings were made by models, not by a person.',
+  },
+  {
     id: 'N13', verdict: 'READING', auto: true, surahRef: 'A reading of the counts, not a count',
     title: 'Where this leaves the question',
     statement: 'What the counts show: in most of these surahs the letters are followed at once by a sentence that names the revelation: "that is the Book", "those are the signs of the Book", "a Book sent down". Where it points, it says "that" and never "this". These are one pattern seen from several sides. In the traditional order the one-letter openers come first, a lead that rests on that order. Whether the letters and that sentence form one opening, and whether "that" points back at the letters, are readings of the grammar, not something a count can show. What the counts do not answer: what each letter stands for, why these fourteen and no others, and why these 29 surahs. No count here states what God intends by the letters.',
@@ -715,10 +782,10 @@ export const TABS = [
       { title: 'What follows the letters', ar: 'ما يلي الحروف', cards: byId(['N1', 'N2', 'N3', 'N4', 'N5']) },
       { title: 'The fourteen letters', ar: 'الحروف الأربعة عشر', cards: byId(['N6', 'N7']) },
       { title: 'Time, close and rhyme', ar: 'الزمن والخاتمة والفاصلة', cards: byId(['N8', 'N9', 'N10']) },
-      { title: 'What stays open', ar: 'ما بقي مفتوحاً', cards: byId(['N11', 'N12', 'N14', 'N13']) },
+      { title: 'What stays open', ar: 'ما بقي مفتوحاً', cards: byId(['N11', 'N12', 'N14', 'N15', 'N13']) },
     ],
-    intro: `What new counting found in December 2026: ${fresh} cards, each with its count, its chance figure and its limits. They are not ${fresh} separate findings: N1 to N4 describe one pattern, the sentence that follows the letters, from four sides, and N1 re-counts a finding of the first edition (card 22). A review on 12 December 2026 counted every figure again with separate code and corrected two counts and several chance figures; the Method page lists the changes. The last four cards are an open question, a selection of the tests that found nothing, a full sweep of the text added later that day, and a reading of where the question stands.`,
-    introAr: 'ما أظهره العدّ الجديد في ديسمبر 2026: مع كل نتيجة عددها ومقارنتها بالمصادفة وحدودها. والبطاقات الأربع الأولى أوجه لنمط واحد، هو الجملة التي تلي الحروف، وليست أربع نتائج مستقلة. وقد أُعيد عدّ الأرقام كلها في 12 ديسمبر 2026 وصُحّح منها عددان وبعض أرقام المصادفة. ثم مسألة مفتوحة، ومختارات مما جُرّب ولم يثبت، وبحث شامل في النص، ورأي في موقف المسألة الآن.',
+    intro: `What new counting found in December 2026: ${fresh} cards, each with its count, its chance figure and its limits. They are not ${fresh} separate findings: N1 to N4 describe one pattern, the sentence that follows the letters, from four sides, and N1 re-counts a finding of the first edition (card 22). A review on 12 December 2026 counted every figure again with separate code and corrected two counts and several chance figures; the Method page lists the changes. The last five cards are an open question, a selection of the tests that found nothing, a full sweep of the text added later that day, a search by number added on 16 December, and a reading of where the question stands.`,
+    introAr: 'ما أظهره العدّ الجديد في ديسمبر 2026: مع كل نتيجة عددها ومقارنتها بالمصادفة وحدودها. والبطاقات الأربع الأولى أوجه لنمط واحد، هو الجملة التي تلي الحروف، وليست أربع نتائج مستقلة. وقد أُعيد عدّ الأرقام كلها في 12 ديسمبر 2026 وصُحّح منها عددان وبعض أرقام المصادفة. ثم مسألة مفتوحة، ومختارات مما جُرّب ولم يثبت، وبحث شامل في النص، وبحث بالأرقام أُضيف في 16 ديسمبر، ورأي في موقف المسألة الآن.',
   },
   {
     label: 'Holds & Corrected', slug: 'holds', icon: '✓', cards: [...pick('HOLDS'), ...pick('CORRECTED'), ...pick('READING')],

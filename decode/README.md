@@ -90,15 +90,38 @@ ENGINE_REAL=1 python3 decode/engine/s6_followups.py
 ENGINE_REAL=1 python3 decode/engine/s8_arrangement.py
 ```
 
+5. The search by number of card N15. It needs `quran-simple-clean.xml` only. Each module runs on a fixed stand-in system by default, which is how it was written and tested; `WAVE11_REAL=1` runs it on the real letters. A module prints its tables and its one figure, and writes `decode/wave11/results/<name>.json`. The modules use `numpy` only and run on eight processes.
+
+```bash
+for m in m1_wide m2_deep m3_numberings m4_exact m6_rules m7_skips m8_values m9_across m10_joined; do
+  python3 decode/wave11/$m.py
+  WAVE11_REAL=1 python3 decode/wave11/$m.py
+done
+```
+
+`python3 decode/wave11/ledger.py` prints the nine figures side by side. `python3 decode/wave11/calibrate.py m6_rules 40` runs a module on 40 stand-in systems that have nothing designed into them; a sound module gives them figures spread evenly between 0 and 1. Its opening comment says which leans it can show and which it cannot. `m5_invariants.py` is in the folder but was withdrawn: it is not part of the loop and no figure of it is used.
+
+What these searches can and cannot show:
+
+- Each compares the real letters with stand-in systems. A figure near 1 means the real letters score as the stand-ins do. It does not mean that every single match was examined and dismissed: one match placed on purpose would sit unseen among the many that chance gives.
+- A second model audited the ten scripts on 16 December 2026, after their first run on the real letters. Every figure reproduced. It found three searches unsound (modules 5, 6 and 8) and parts of two others (modules 4 and 10) unable to return a small figure whatever the text held. The five were changed and read again. The second reading found module 5 still unfair to common letters and module 6 still leaning under the Book's own arrangement. Module 5 was withdrawn: it was not run on the real letters in that form and no figure of it is used. Module 6 was changed once more and read a third time. Modules 4, 6, 8 and 10 were then run again on the real letters; their first results are not used. Each script's opening comment says what changed.
+- The lean of module 6, measured before and after its last change on the same 100 random letter sets under the Book's arrangement: its deal table was at or below 0.05 for 10 of them before and for 6 after (5 is the fair number). `python3 decode/wave11/calibrate.py m6_rules 100 random 1 book` repeats the second count.
+- Module 8 has a known lean, stated in its opening comment: its "within" table marks too many systems whose most frequent openers carry very small values. Its figure for the real letters is 1.000, so the lean does not bear on the result.
+- Module 10 is not independent of module 1: a joined number keeps the leading digits of its first part. Its figure for the real letters (0.081, the lowest of the nine) comes from one near match of module 1 counted many times: with all 29 surahs together, 49 of the 62 joined numbers within 0.001% of a constant begin with 5446.
+- In the constants tables, two of the three rows ("constants reached" and "tightest") favour systems with common letters, which have more valid combinations. The real letters are common, so this leans towards finding something.
+- The modules were written one after another, each run on the real letters when it was ready, so the later ones were written with the earlier results known.
+- Module 7's count at skip 1, the letters side by side, mostly measures the article ال.
+
 ## What is where
 
 - `forensic/quran_forensic.py`: loads the text and reduces it to the 28 bare letters. Every count goes through it.
 - `decode/wave1.py` to `decode/wave7b.py`: the tests of 9 to 11 December 2026. A file ending in `b` or `c` holds the attempts to knock down the wave before it, or follow-ups to it.
 - `decode/site_facts.py`, `decode/site_data.py`, `decode/site_checks_1.py` to `3`: the figures and chart data the cards quote.
 - `decode/engine/`: the full sweep. `core.py` holds the text loaders and the random stand-ins every result is compared with, `features.py` the measures per surah, and `s1a` to `s8` one stage each.
+- `decode/wave11/`: the search by number of 16 December 2026. `w11.py` holds what the modules share (the text in two views, the stand-in systems, the matching of numbers to constants); `m1` to `m10` are the searches, each with its grid written out in its opening comment (nine are reported; `m5` was withdrawn and says why); `ledger.py` prints their figures together and `calibrate.py` tests a module on stand-in systems.
 - `decode/riwayat_diff.py`: a helper that lists the words by which two transmissions differ in a surah.
 
-All random draws use seed 42, so a run on the same files gives the same numbers.
+All random draws use fixed seeds (42 in the waves and the sweep; the modules of `decode/wave11` name theirs), so a run on the same files gives the same numbers.
 
 ## The three stored tables
 

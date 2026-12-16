@@ -190,6 +190,16 @@ export const MethodPanel = () => (
             from the 2012 paper behind the 12.67%, and the first edition's text names both. The lines here that said "13
             articles, not 22" and "not found" were this edition's mistakes.
           </li>
+          <li>
+            16 December 2026: card N15 was added, a search by number. Nine searches set the letters' values and counts against
+            34 constants and looked for exact relations between them. Each was written and tested on a scrambled system, run
+            on the real letters, and judged against thousands of stand-in systems. The real letters come out at chance level
+            in all nine. Before the card was published a second model audited the scripts and found five of the first ten
+            searches unsound or too weak. Four were changed, read again and run again; the fifth was withdrawn, because it
+            could not be made fair to common letters, and no figure of it is used. The scripts are public with the others, in
+            the folder decode/wave11, and each says what was changed in it. The same day the look of the site was made
+            calmer: quieter colours, no glow and no moving decoration. No wording and no figure changed with it.
+          </li>
         </ul>
       </Sheet>
 

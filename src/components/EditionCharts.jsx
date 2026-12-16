@@ -713,6 +713,57 @@ export const ValueRows = ({ rows, min, max, ticks, digits = 2, dot, meanOf, clai
   );
 };
 
+// ── one row to a measure: the real letters as a dot, the stand-in sets as a band, on one shared scale ────────────────
+const BAND_L = 72, BAND_R = 62;
+export const BandRows = ({ groups, min, max, ticks, dot, band, line, foot }) => {
+  const at = v => `${(100 * (Math.min(max, Math.max(min, v)) - min)) / (max - min)}%`;
+  const tip = useTip();
+  return (
+    <div className="w-full text-left" style={{ fontFamily: SANS }}>
+      <div className="flex flex-wrap gap-x-4 gap-y-1 text-[12.5px] mb-3" style={{ color: SOFT }}>
+        <span className="flex items-center gap-1.5">
+          <i style={{ width: 10, height: 10, borderRadius: '50%', background: T.gold, display: 'inline-block' }}/>{dot}
+        </span>
+        <span className="flex items-center gap-1.5">
+          <i style={{ width: 18, height: 9, borderRadius: 2, background: 'rgba(143,169,196,0.34)', display: 'inline-block' }}/>{band}
+        </span>
+        <span className="flex items-center gap-1.5">
+          <i style={{ width: 2, height: 13, background: DASH(AXIS, 3, 2), display: 'inline-block' }}/>{line}
+        </span>
+      </div>
+      {groups.map(g => (
+        <div key={g.title} className="mb-3">
+          <div className="text-[14px] leading-snug mb-1" style={{ color: INK }}>{g.title}</div>
+          <div className="relative">
+            {g.rows.map(r => (
+              <div key={r.label} className="flex items-center h-[26px]"
+                   {...tip(`${r.label}: the opening letters ${r.text}; stand-in sets ${r.rest}`)}>
+                <span className="shrink-0 text-[12.5px] leading-tight" style={{ width: BAND_L, color: SOFT, fontFamily: MONO }}>{r.label}</span>
+                <div className="relative flex-1 h-[9px] rounded-sm" style={TRACK} aria-hidden="true">
+                  <i className="absolute" style={{ left: at(r.lo), width: `calc(${at(r.hi)} - ${at(r.lo)})`, top: 0, bottom: 0,
+                    background: 'rgba(143,169,196,0.34)', borderRadius: 2 }}/>
+                  <i className="absolute rounded-full" style={{ left: at(r.v), top: '50%', width: 11, height: 11, zIndex: 2,
+                    transform: 'translate(-50%,-50%)', background: T.gold, boxShadow: `0 0 0 2px ${T.card}` }}/>
+                </div>
+                <span className="shrink-0 text-[12.5px] tabular-nums text-right" style={{ width: BAND_R, color: INK, fontFamily: MONO }}>{r.text}</span>
+              </div>
+            ))}
+            <div className="absolute pointer-events-none" style={{ top: 0, bottom: 0, left: BAND_L, right: BAND_R, zIndex: 1 }} aria-hidden="true">
+              <i className="absolute" style={{ left: at(1), top: -3, bottom: -3, width: 2, marginLeft: -1, background: DASH(AXIS) }}/>
+            </div>
+          </div>
+        </div>
+      ))}
+      <div className="relative h-[18px]" style={{ marginLeft: BAND_L, marginRight: BAND_R }} aria-hidden="true">
+        {ticks.map(v => (
+          <span key={v} className={`absolute text-[11.5px] tabular-nums ${Math.abs(v - 1) < 0.15 && v !== 1 ? 'hidden min-[480px]:inline' : ''}`}
+                style={{ left: at(v), transform: 'translateX(-50%)', color: AXIS, fontFamily: MONO }}>{v === 1 ? 'average' : `${v}×`}</span>
+        ))}
+      </div>
+      {foot && <div className="text-[13px] leading-snug mt-2" style={{ color: SOFT }}>{iso(foot)}</div>}
+    </div>
+  );
+};
 const CLS = {
   pointing: { label: 'pointing word', glyph: '☞', color: T.gold },
   noun: { label: 'bare noun', glyph: '◆', color: T.teal },

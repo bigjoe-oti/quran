@@ -39,7 +39,7 @@ const CardIndex = ({ tab }) => {
     <nav aria-label="Cards on this page" className="mb-10 rounded-xl border" style={{ background: 'rgba(21,32,56,0.72)', borderColor: T.border }}>
       <button type="button" onClick={() => setOpen(v => !v)} aria-expanded={open}
               className="w-full flex items-center justify-between gap-3 px-4 py-2.5 text-left rounded-xl
-                         focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300">
+                         focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#80D4E0]">
         <span className="text-[13.5px]" style={{ color: T.text, fontFamily: BODY, fontWeight: 600 }}>
           On this page: {tab.cards.length} cards
         </span>
@@ -58,7 +58,7 @@ const CardIndex = ({ tab }) => {
                   return (
                     <li key={P.id} style={{ breakInside: 'avoid' }}>
                       <a href={`#${anchorOf(P.id)}`}
-                         className="group flex items-baseline gap-2 py-[5px] rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300">
+                         className="group flex items-baseline gap-2 py-[5px] rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#80D4E0]">
                         <span className="w-3 text-center text-[12px] shrink-0" style={{ color: V.color }} aria-hidden="true">{V.glyph}</span>
                         <span className="text-[11px] font-mono shrink-0 tabular-nums" style={{ color: LABEL }}>{cardNo(P.id)}</span>
                         <span className="text-[14px] leading-snug group-hover:underline underline-offset-4 decoration-1"
@@ -83,10 +83,6 @@ export default function App() {
   const [compact, setCompact] = useState(false);
   const [showBackToTop, setShowBackToTop] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
-  const [particles] = useState(() => Array.from({ length: 28 }, (_, i) => ({
-    id: i, x: Math.random() * 100, y: Math.random() * 100, size: Math.random() * 3 + 1,
-    duration: Math.random() * 20 + 20, delay: Math.random() * -20,
-  })));
   const shownTab = useRef(null);
 
   // Scroll: progress line, back-to-top button, and the header's slim state (with a gap between on and off so it cannot flicker).
@@ -150,26 +146,17 @@ export default function App() {
   }, [route.tab, tab.label]);
 
   return (
-    <div className="min-h-screen flex flex-col selection:bg-teal-500/30 selection:text-teal-200">
+    <div className="min-h-screen flex flex-col selection:bg-[#80D4E0]/30 selection:text-[#80D4E0]">
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[10000] focus:px-3 focus:py-2 focus:rounded-lg"
          style={{ background: T.gold, color: T.bg, fontFamily: BODY, fontWeight: 700 }}>
         Skip to the content
       </a>
       <div id="scroll-progress" style={{ width: `${scrollProgress}%` }} />
 
-      {/* Ambient particles */}
-      <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden" aria-hidden="true">
-        {particles.map((p) => (
-          <div key={p.id} className="particle animate-pulse"
-               style={{ left: `${p.x}%`, top: `${p.y}%`, width: `${p.size}px`, height: `${p.size}px`, opacity: 0.15,
-                        animationDuration: `${p.duration}s`, animationDelay: `${p.delay}s` }}/>
-        ))}
-      </div>
-
       <Header tabs={TABS} activeTab={route.tab} onTabChange={openTab} compact={compact} />
 
       <main id="main" tabIndex={-1} className="relative z-10 flex-grow p-4 md:p-8 max-w-[1600px] mx-auto w-full outline-none">
-        <div key={route.tab} id={`tabpanel-${route.tab}`} role="tabpanel" aria-labelledby={`tab-${route.tab}`}>
+        <div key={route.tab} className="tab-panel-fade" id={`tabpanel-${route.tab}`} role="tabpanel" aria-labelledby={`tab-${route.tab}`}>
           {tab.type === 'master' ? (
             <MasterCanvas tiles={TILES} onOpen={openTab} />
           ) : tab.type === 'method' ? (

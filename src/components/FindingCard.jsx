@@ -13,7 +13,7 @@ const Figures = ({ text, color, struck }) => (
     {text.split(' · ').map((part, i) => (
       <li key={i} className="flex gap-2">
         <span className="mt-[0.55em] w-1.5 h-1.5 rounded-[1px] shrink-0" style={{ background: color, opacity: struck ? 0.55 : 1 }} aria-hidden="true"/>
-        <span className={struck ? 'line-through' : ''} style={struck ? { textDecorationColor: 'rgba(244,63,110,0.7)' } : undefined}>{iso(part)}</span>
+        <span className={struck ? 'line-through' : ''} style={struck ? { textDecorationColor: 'rgba(217, 113, 124,0.7)' } : undefined}>{iso(part)}</span>
       </li>
     ))}
   </ul>
@@ -29,7 +29,7 @@ const Permalink = ({ id, tag }) => {
   return (
     <a href={`#${id}`} onClick={copy} aria-label={`Link to ${tag}`}
        className="ml-auto text-[11.5px] px-2 py-0.5 rounded border transition-colors hover:bg-white/5
-                  focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
+                  focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#80D4E0]"
        style={{ color: copied ? T.goldLt : LABEL, borderColor: copied ? `${T.gold}88` : T.border, fontFamily: BODY, fontWeight: 600 }}>
       <span aria-live="polite">{copied ? 'Link copied' : '# Link'}</span>
     </a>
@@ -46,7 +46,7 @@ export const FindingCard = ({ P, level: Title = 'h2' }) => {
   return (
     <article id={anchorOf(P.id)}
              className={`panel-card rounded-2xl overflow-hidden flex flex-col ${P.wide ? 'md:col-span-2 2xl:col-span-3' : ''}`}
-             style={{ '--vc': V.color, boxShadow: '0 8px 40px rgba(0,0,0,0.5)' }}
+             style={{ '--vc': V.color, boxShadow: '0 8px 24px rgba(0,0,0,0.35)' }}
              aria-labelledby={`pt-${P.id}`}>
       <header className="p-5 md:p-6 border-b relative overflow-hidden" style={{ borderColor: T.border }}>
         <div className="panel-header-bg absolute inset-0 pointer-events-none"/>
@@ -63,7 +63,7 @@ export const FindingCard = ({ P, level: Title = 'h2' }) => {
         {P.was && (
           <p className="text-[13px] leading-snug mb-1.5 relative z-10" style={{ color: LABEL, fontFamily: BODY }}>
             First edition:{' '}
-            <span className="line-through" style={{ textDecorationColor: 'rgba(244,63,110,0.75)', textDecorationThickness: '1.5px' }}>{iso(P.was)}</span>
+            <span className="line-through" style={{ textDecorationColor: 'rgba(217, 113, 124,0.75)', textDecorationThickness: '1.5px' }}>{iso(P.was)}</span>
           </p>
         )}
         <Title id={`pt-${P.id}`} className="text-[21px] md:text-[22px] leading-tight mb-3 relative z-10" style={{ color: T.gold, fontFamily: '"Righteous", "Amiri", sans-serif' }}>
@@ -100,7 +100,7 @@ export const FindingCard = ({ P, level: Title = 'h2' }) => {
         <dl className="grid grid-cols-1 sm:grid-cols-[96px_1fr] gap-x-4 gap-y-1 sm:gap-y-3.5 text-[14px] leading-snug" style={{ fontFamily: BODY }}>
           {P.claimed && <>
             <dt className="font-mono text-[11px] pt-[3px]" style={{ color: LABEL }}>First edition</dt>
-            <dd className="mb-2.5 sm:mb-0" style={{ color: '#F7A8BC' }}><Figures text={P.claimed} color={T.red} struck/></dd>
+            <dd className="mb-2.5 sm:mb-0" style={{ color: '#E28E97' }}><Figures text={P.claimed} color={T.red} struck/></dd>
           </>}
           {P.measured && <>
             <dt className="font-mono text-[11px] pt-[3px]" style={{ color: LABEL }}>{P.claimed ? 'Re-count' : old ? 'Status' : 'Count'}</dt>

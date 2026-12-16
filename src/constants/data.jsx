@@ -6,14 +6,14 @@ export const T = {
   card:    '#1C2D48',   // card interiors
   border:  '#2A4060',   // visible borders
   borderBr:'#3A5A80',   // bright borders / active highlights
-  gold:    '#E0B84A',   // warm gold — more visible on sapphire
-  goldLt:  '#F5D06A',   // highlight gold
-  teal:    '#22D3EE',   // bright cyan-teal
-  red:     '#F43F6E',   // rose-red
-  blue:    '#60A5FA',   // sky blue
-  purple:  '#C084FC',   // lavender
-  green:   '#34D399',   // mint
-  amber:   '#FBBF24',   // amber accent
+  gold:    '#D0B46D',   // warm gold — more visible on sapphire
+  goldLt:  '#E7CF91',   // highlight gold
+  teal:    '#80D4E0',   // bright cyan-teal
+  red:     '#D9717C',   // rose-red
+  blue:    '#6092CD',   // sky blue
+  purple:  '#C895D5',   // lavender
+  green:   '#53B9A4',   // mint
+  amber:   '#E69F62',   // amber accent
   text:    '#F4F8FC',   // near-white with blue tint — very readable
   dim:     '#B6CBE0',   // readable medium text
   muted:   '#5A7A96',   // readable muted text
@@ -63,20 +63,20 @@ export const MAKHRAJ_DATA = [
   { id:'M16', name:'Bilabial',              letters:['ب','م','و'], muq:['م'],         status:'PARTIAL' },
 ];
 
-export const MK_STATUS_COL = { FULL:'#34D399', PARTIAL:'#E0B84A', ABSENT:'#F43F6E' };
+export const MK_STATUS_COL = { FULL:'#53B9A4', PARTIAL:'#D0B46D', ABSENT:'#D9717C' };
 
 // === FFT_DATA (hardcoded from spatial_fft.py execution) ===
 export const FFT_DATA = [
   {letter:"ق", count:7034, prob:2.10, anomalies:1139, topPeriod:2.10, topZ:10.65, 
    peaks:[{period:2.10,z:10.65},{period:5.85,z:10.00},{period:3.74,z:9.65},{period:2.75,z:9.64},{period:2.14,z:9.53}],
-   col:"#F43F6E"},
+   col:"#D9717C"},
   {letter:"ن", count:27382, prob:8.16, anomalies:1152, topPeriod:335623, topZ:16.97,
    peaks:[{period:335623,z:16.97},{period:3.89,z:12.80},{period:11573,z:12.45},{period:30511,z:11.84},{period:3.49,z:10.67}],
-   col:"#60A5FA"},
+   col:"#6092CD"},
   {letter:"ص", count:2072, prob:0.62, anomalies:1100, topPeriod:4.53, topZ:11.12,
    peaks:[{period:4.53,z:11.12},{period:4936,z:11.06},{period:2.20,z:10.81},{period:2.53,z:10.19},{period:2.21,z:9.92}],
-   col:"#C084FC"},
+   col:"#C895D5"},
   {letter:"م", count:27071, prob:8.07, anomalies:1134, topPeriod:8605.72, topZ:12.83,
    peaks:[{period:8606,z:12.83},{period:2.67,z:12.68},{period:2.69,z:11.20},{period:4.27,z:10.84},{period:7.19,z:10.70}],
-   col:"#34D399"},
+   col:"#53B9A4"},
 ];

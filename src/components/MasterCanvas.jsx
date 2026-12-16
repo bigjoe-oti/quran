@@ -15,9 +15,9 @@ const LABEL = '#8FA9C4';
 const num = n => n.toLocaleString('en-US');
 const at = (i, n) => -90 + (i * 360) / n;   // first mark at the top, then clockwise
 const FIRST_WORD = { pointing: 'a pointing word (that, those, thus)', noun: 'a bare noun', oath: 'an oath', other: 'a sentence that stands alone' };
-const HIT = { background: 'rgba(224,184,74,0.2)', color: T.goldLt, borderRadius: 4, padding: '0 5px' };
+const HIT = { background: 'rgba(208, 180, 109,0.2)', color: T.goldLt, borderRadius: 4, padding: '0 5px' };
 const HIT_WIDE = { color: T.goldLt, borderRadius: 4, padding: '0 5px', boxShadow: `inset 0 0 0 1.5px ${T.gold}` };
-const BTN = 'text-[13px] px-3 py-1.5 rounded-lg border transition-colors hover:bg-white/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300';
+const BTN = 'text-[13px] px-3 py-1.5 rounded-lg border transition-colors hover:bg-white/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#80D4E0]';
 
 // One surah read off the map: its opener, the words after it, and what the counts say about it.
 const Readout = ({ o, onPrev, onNext }) => {
@@ -94,15 +94,14 @@ export const MasterCanvas = ({ tiles = [], onOpen = () => {} }) => {
 
       {/* ── Correction notice ─────────────────────────────────────── */}
       <div className="text-center max-w-4xl">
-        <p className="text-[13px] font-mono mb-3" style={{ color: T.teal }}>Second edition · December 2026</p>
-        <p className="text-[15px] md:text-lg mb-2" style={{ color: LABEL, fontFamily: '"Righteous", display' }}>
-          <span className="line-through" style={{ textDecorationColor: 'rgba(244,63,110,0.85)', textDecorationThickness: '2px' }}>
+        <p className="text-[13px] font-mono mb-3" style={{ color: T.dim }}>Second edition · December 2026</p>
+        <p className="text-[15px] md:text-lg mb-2" style={{ color: T.muted, fontFamily: '"Righteous", display' }}>
+          <span className="line-through" style={{ textDecorationColor: 'rgba(217, 113, 124,0.85)', textDecorationThickness: '2px' }}>
             Mathematical Signatures of Intentional Design
           </span>
         </p>
-        <h1 className="text-3xl md:text-[46px] leading-tight text-transparent bg-clip-text bg-gradient-to-r from-yellow-100 via-yellow-400 to-yellow-100
-                       drop-shadow-[0_0_20px_rgba(224,184,74,0.45)]"
-            style={{ fontFamily: '"Righteous", display', paddingBottom: '8px' }}>
+        <h1 className="text-3xl md:text-[46px] leading-tight"
+            style={{ color: '#E7CF91', fontFamily: '"Righteous", display', paddingBottom: '8px' }}>
           The Opening Letters,<br/>Re-counted from the Text
         </h1>
         <p className="text-lg mt-3" dir="rtl" lang="ar" style={{ color: T.goldLt, fontFamily: KUFI, textWrap: 'balance' }}>
@@ -131,12 +130,12 @@ export const MasterCanvas = ({ tiles = [], onOpen = () => {} }) => {
                   return (
                     <button key={t.verdict} type="button" onClick={() => onOpen(t.tab)}
                             className="flex items-center gap-3 rounded-xl px-4 py-2.5 border text-left transition-colors hover:bg-white/5
-                                       focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
-                            style={{ background: `linear-gradient(165deg, ${V.color}2B, ${V.color}0D 42%, transparent 78%), ${T.panel}`, borderColor: `${V.color}80` }}>
+                                       focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#80D4E0]"
+                            style={{ background: `linear-gradient(${V.color}0F, ${V.color}0F), ${T.card}`, borderColor: `${V.color}59` }}>
                       <span className="text-3xl tabular-nums" style={{ color: T.text, fontFamily: '"Righteous", display' }}>{t.n}</span>
                       <span className="flex flex-col">
                         <span className="text-[13.5px]" style={{ color: T.text, fontFamily: BODY, fontWeight: 600 }}>
-                          <b style={{ color: V.color }}>{V.glyph}</b> {t.label}
+                          <b style={{ color: V.color === T.red ? '#E28E97' : V.color === T.blue ? '#7AA7DC' : V.color }}>{V.glyph}</b> {t.label}
                         </span>
                         <span className="text-[11px]" style={{ color: LABEL, fontFamily: BODY }}>{t.sub}</span>
                       </span>
@@ -157,7 +156,7 @@ export const MasterCanvas = ({ tiles = [], onOpen = () => {} }) => {
 
         <div className="w-full xl:w-[720px] shrink-0">
           <div ref={mapBox} className={large ? 'overflow-auto rounded-2xl' : ''} style={large ? { aspectRatio: '1 / 1' } : undefined}>
-          <svg viewBox="0 0 1000 1000" className="block" style={{ width: large ? '240%' : '100%', maxWidth: 'none', filter: 'drop-shadow(0 0 50px rgba(34,211,238,0.12))' }}
+          <svg viewBox="0 0 1000 1000" className="block" style={{ width: large ? '240%' : '100%', maxWidth: 'none' }}
                role="img" aria-label={`Map of the opening letters. Outer ring: the 28 letters, the 14 opening letters in gold, each with a bar for how often it is written. Inner ring: the 29 surahs that open with letters, each with its opener; ${strict} of them open on the revelation by the narrow list and ${opens} by the wide one.`}>
             <Defs/>
             <circle cx={cx} cy={cy} r="490" fill="url(#gBgR)" opacity=".95"/>
@@ -194,7 +193,7 @@ export const MasterCanvas = ({ tiles = [], onOpen = () => {} }) => {
                 <g key={o.s} style={{ cursor: 'pointer' }} onClick={() => setSel(o.s)} onMouseEnter={() => setSel(o.s)}>
                   {o.s === sel && <>
                     <line x1={polar(cx, cy, 152, a).x} y1={polar(cx, cy, 152, a).y} x2={polar(cx, cy, 190, a).x} y2={polar(cx, cy, 190, a).y} stroke={T.goldLt} strokeWidth="1.5" opacity=".8"/>
-                    <circle cx={p.x} cy={p.y} r="26" fill="none" stroke="#FFFFFF" strokeWidth="2.5"/>
+                    <circle cx={p.x} cy={p.y} r="26" fill="none" stroke={T.text} strokeWidth="2.5"/>
                   </>}
                   <circle cx={p.x} cy={p.y} r="30" fill="transparent"/>
                   <circle cx={p.x} cy={p.y} r="19" fill={hm ? T.blue : '#13233D'} stroke={one ? T.gold : hm ? T.blue : T.teal} strokeWidth={one ? 3.5 : 1.5}/>
@@ -212,7 +211,7 @@ export const MasterCanvas = ({ tiles = [], onOpen = () => {} }) => {
             <circle cx={cx} cy={cy} r="150" fill={T.bg} stroke={T.gold} strokeWidth="1.5" opacity=".96"/>
             <circle cx={cx} cy={cy} r="138" fill="none" stroke={T.gold} strokeWidth="1" strokeDasharray="2,9" opacity=".6"/>
             <text x={cx} y={cy - 8} textAnchor="middle" fontSize={[0, 104, 104, 104, 84, 68, 60][chosen.opener.replace(' ', '').length] || 60} fontWeight="700" fill={T.gold}
-                  style={{ fontFamily: QURAN, filter: 'drop-shadow(0 0 14px rgba(224,184,74,0.45))' }}>{chosen.opener}</text>
+                  style={{ fontFamily: QURAN }}>{chosen.opener}</text>
             <text x={cx} y={cy + 62} textAnchor="middle" fontSize="23" fill={T.text} style={{ fontFamily: '"Righteous", display' }}>Surah {chosen.s}</text>
             <text x={cx} y={cy + 90} textAnchor="middle" fontSize="15.5" fill={T.dim} style={{ fontFamily: BODY, fontWeight: 500 }}>
               {chosen.narrow ? 'opens on the revelation' : chosen.wide ? 'opens on it, wide list only' : 'does not open on it'}
@@ -222,7 +221,7 @@ export const MasterCanvas = ({ tiles = [], onOpen = () => {} }) => {
           <div className={`flex justify-center mt-3 ${large ? '' : 'sm:hidden'}`}>
             <button type="button" onClick={() => setLarge(v => !v)} aria-pressed={large}
                     className="text-[13px] px-3 py-1.5 rounded-lg border transition-colors hover:bg-white/5
-                               focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
+                               focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#80D4E0]"
                     style={{ color: T.text, borderColor: `${T.teal}88`, fontFamily: BODY, fontWeight: 600 }}>
               {large ? 'Fit the map to the screen' : 'Enlarge the map'}
             </button>
@@ -289,7 +288,7 @@ export const MasterCanvas = ({ tiles = [], onOpen = () => {} }) => {
                 <div key={ring.ring} className="border-t" style={{ borderColor: T.border, background: on ? T.card : 'transparent' }}>
                   <button type="button" onClick={() => setGuide(on ? -1 : i)} aria-expanded={on}
                           className="w-full flex items-center gap-2.5 px-4 py-2.5 text-left hover:bg-white/5
-                                     focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-cyan-300">
+                                     focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#80D4E0]">
                     <span className="text-[11px] font-mono font-bold px-2 py-0.5 rounded shrink-0"
                           style={{ background: `${ring.color}22`, color: T.text, border: `1px solid ${ring.color}77` }}>{ring.ring}</span>
                     <span className="text-[15px]" style={{ color: on ? T.gold : T.text, fontFamily: '"Righteous", "Amiri", display' }}>{ring.title}</span>

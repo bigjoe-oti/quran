@@ -31,7 +31,7 @@ export const FFTSignalViz = () => {
               const y = top + i * rowH, w = (pk.z / maxZ) * barMax, first = i === 0;
               return (
                 <g key={i}>
-                  <rect x={x} y={y} width={w} height="9" rx="2" fill={first ? '#22D3EE' : REST}/>
+                  <rect x={x} y={y} width={w} height="9" rx="2" fill={first ? '#80D4E0' : REST}/>
                   <text x={x + w + 5} y={y + 8} fill={INK} fontSize="9.5" fontWeight={first ? 700 : 400} style={{ fontFamily: MONO }}>
                     {pk.z.toFixed(1)}σ
                   </text>

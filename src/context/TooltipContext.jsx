@@ -34,7 +34,7 @@ export const TooltipProvider = ({ children }) => {
             maxWidth: 280,
             background: 'rgba(21, 32, 56, 0.85)',
             backdropFilter: 'blur(12px)',
-            border: '1px solid rgba(224, 184, 74, 0.3)',
+            border: '1px solid rgba(208, 180, 109, 0.3)',
             borderRadius: '6px',
             padding: '8px 12px',
             color: '#E8EEF6',
@@ -42,7 +42,7 @@ export const TooltipProvider = ({ children }) => {
             fontWeight: '500',
             pointerEvents: 'none',
             zIndex: 9999,
-            boxShadow: '0 4px 12px rgba(0,0,0,0.5)',
+            boxShadow: '0 4px 12px rgba(0,0,0,0.35)',
             transition: 'opacity 0.1s ease-in-out',
             fontFamily: '"Advent Pro", "Amiri", sans-serif'
           }}

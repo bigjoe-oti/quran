@@ -115,7 +115,7 @@ export const DotStrip = ({ title, note, rows, unit = '', lines = [], marks = [],
       {marks.map(m => (
         <g key={m.label}>
           <circle cx={sx(m.v)} cy={base - 9} r="5" fill="none" stroke={T.red} strokeWidth="1.8" strokeDasharray="2.5,2"/>
-          <text x={sx(m.v) + (sx(m.v) > W / 2 ? -9 : 9)} y={base - 6} fill="#F7A8BC" fontSize="9.5"
+          <text x={sx(m.v) + (sx(m.v) > W / 2 ? -9 : 9)} y={base - 6} fill="#E28E97" fontSize="9.5"
                 textAnchor={sx(m.v) > W / 2 ? 'end' : 'start'} style={{ fontFamily: SANS }}>{m.label}</text>
         </g>
       ))}
@@ -215,7 +215,7 @@ export const ScreeChart = () => {
         </g>
       ))}
       <circle cx={sx(4)} cy={sy(90)} r="5.5" fill="none" stroke={T.red} strokeWidth="1.8" strokeDasharray="2.5,2"/>
-      <text x={sx(4) - 11} y={sy(90) - 7} fill="#F7A8BC" fontSize="9.5" textAnchor="end" style={{ fontFamily: SANS }}>first edition: 90% here</text>
+      <text x={sx(4) - 11} y={sy(90) - 7} fill="#E28E97" fontSize="9.5" textAnchor="end" style={{ fontFamily: SANS }}>first edition: 90% here</text>
       <text x={sx(4) + 9} y={sy(cum[3]) + 14} fill={INK} fontSize="10" fontWeight="700" style={{ fontFamily: SANS }}>{cum[3].toFixed(1)}% after four</text>
       <text x={sx(4) + 9} y={sy(raw[3]) + 14} fill={INK} fontSize="10" fontWeight="700" style={{ fontFamily: SANS }}>{raw[3].toFixed(1)}%</text>
       <text x={x1} y={y0 + 27} fill={AXIS} fontSize="9" textAnchor="end" style={{ fontFamily: SANS }}>number of components</text>
@@ -403,7 +403,7 @@ const SurahStrip = ({ title, note, cls, legend, brackets = [] }) => {
         return (
           <g key={s} {...tip(c.tip)}>
             <rect x={x0 + i * bw + 0.5} y={base - c.h} width={bw - 1} height={c.h} rx="1" fill={c.col} opacity={c.o || 1}/>
-            {c.glyph && <text x={x0 + (i + 0.5) * bw} y={base - c.h - 4} fill={c.col} fontSize="8" textAnchor="middle">{c.glyph}</text>}
+            {c.glyph && <text x={x0 + (i + 0.5) * bw} y={base - c.h - 4} fill={c.col === T.red ? "#E28E97" : c.col} fontSize="8" textAnchor="middle">{c.glyph}</text>}
           </g>
         );
       })}
@@ -479,7 +479,7 @@ export const PerVerseBars = () => {
                     {...tip(`Verse ${i + 1}: ${v} ${p.letter}`)}/>
             ))}
             <line x1={p.x} y1={sy(p.claim)} x2={p.x + 200} y2={sy(p.claim)} stroke={T.red} strokeWidth="1.5" strokeDasharray="5,4"/>
-            <text x={p.x + 200} y={sy(p.claim) - 5} fill="#F7A8BC" fontSize="9.5" textAnchor="end" style={{ fontFamily: SANS }}>
+            <text x={p.x + 200} y={sy(p.claim) - 5} fill="#E28E97" fontSize="9.5" textAnchor="end" style={{ fontFamily: SANS }}>
               first edition: {p.claim} per verse
             </text>
             <text x={p.x + 100} y={base + 14} fill={AXIS} fontSize="9" textAnchor="middle" style={{ fontFamily: SANS }}>
@@ -537,7 +537,7 @@ export const ShapeGroups = () => {
         const ls = [...g.letters].sort((a, b) => b.n - a.n), x = W - 14 - (i + 0.5) * cw, used = ls.some(l => l.in);
         return (
           <g key={i}>
-            <rect x={x - cw / 2 + 1.5} y="34" width={cw - 3} height="186" rx="5" fill={used ? 'rgba(224,184,74,0.06)' : 'rgba(90,122,150,0.07)'}
+            <rect x={x - cw / 2 + 1.5} y="34" width={cw - 3} height="186" rx="5" fill={used ? 'rgba(208, 180, 109,0.06)' : 'rgba(90,122,150,0.07)'}
                   stroke={T.border} strokeWidth=".8"/>
             {ls.map((l, j) => (
               <g key={l.l} {...tip(`${l.l}: written ${num(l.n)} times`)}>
@@ -599,7 +599,7 @@ export const NineteenTiles = () => {
         const x = 14 + (i % 7) * (tw + 6), y = 34 + Math.floor(i / 7) * (th + 8), ok = r.rem === 0;
         return (
           <g key={r.o} {...tip(ok ? `${r.o}: ${num(r.n)} = 19 × ${r.n / 19}` : `${r.o}: ${num(r.n)}, remainder ${r.rem}`)}>
-            <rect x={x} y={y} width={tw} height={th} rx="6" fill={ok ? 'rgba(224,184,74,0.12)' : 'rgba(21,32,56,0.7)'}
+            <rect x={x} y={y} width={tw} height={th} rx="6" fill={ok ? 'rgba(208, 180, 109,0.12)' : 'rgba(21,32,56,0.7)'}
                   stroke={ok ? T.gold : T.border} strokeWidth={ok ? 1.6 : 1}/>
             <text x={x + tw / 2} y={y + 27} textAnchor="middle" fontSize="20" fontWeight="700" fill={ok ? T.goldLt : SOFT}
                   style={{ fontFamily: QURAN }}>{r.o}</text>
@@ -623,8 +623,8 @@ export const Recount = ({ rows, foot }) => (
     {rows.map(r => (
       <div key={r.k} className="grid grid-cols-[1.3fr_1fr_1fr] gap-x-3 py-2 border-b items-baseline" style={{ borderColor: `${T.border}99` }}>
         <span className="text-[14px] leading-snug" style={{ color: SOFT }}>{iso(r.k)}</span>
-        <span className={`text-[14px] leading-snug ${r.ok ? '' : 'line-through decoration-rose-400'}`}
-              style={{ color: r.ok ? SOFT : '#F7A8BC', fontFamily: MONO }}>{r.was}</span>
+        <span className={`text-[14px] leading-snug ${r.ok ? '' : 'line-through decoration-[#D9717C]'}`}
+              style={{ color: r.ok ? SOFT : '#E28E97', fontFamily: MONO }}>{r.was}</span>
         <span className="text-[13px] leading-snug font-semibold" style={{ color: INK, fontFamily: MONO }}>{iso(r.now)}</span>
       </div>
     ))}
@@ -719,7 +719,7 @@ const CLS = {
   oath: { label: 'oath', glyph: '✦', color: T.purple },
   other: { label: 'a sentence that stands alone', glyph: '○', color: AXIS },
 };
-const HIT = { background: 'rgba(224,184,74,0.2)', color: T.goldLt, borderRadius: 3, padding: '0 3px' };
+const HIT = { background: 'rgba(208, 180, 109,0.2)', color: T.goldLt, borderRadius: 3, padding: '0 3px' };
 const HIT_WIDE = { color: T.goldLt, borderRadius: 3, padding: '0 3px', boxShadow: `inset 0 0 0 1px ${T.gold}` };   // wide list only
 
 const OpeningRow = ({ o, tail }) => (

@@ -1,11 +1,10 @@
-import React, { useState, useEffect, useRef, useMemo } from 'react';
+import React, { useMemo } from 'react';
 import { clamp } from '../utils/math';
 import { T } from '../constants/data';
 import Defs from './Defs';
 
 export const RotatingCuboctahedron = () => {
-  const [t, setT] = useState(0);
-  const raf = useRef();
+  const t = 1.1;   // a fixed, three-quarter view that shows the triangles and the squares
   const VERTS = useMemo(() => [
     [1,1,0],[1,-1,0],[-1,1,0],[-1,-1,0],
     [1,0,1],[1,0,-1],[-1,0,1],[-1,0,-1],
@@ -19,12 +18,6 @@ export const RotatingCuboctahedron = () => {
     }
     return e;
   },[VERTS]);
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
-    const anim = ts => { setT(ts*.001); raf.current=requestAnimationFrame(anim); };
-    raf.current = requestAnimationFrame(anim);
-    return () => cancelAnimationFrame(raf.current);
-  }, []);
   const proj = ([vx,vy,vz]) => {
     const cy2=Math.cos(t*.60), sy=Math.sin(t*.60);
     const cx2=Math.cos(t*.35), sx=Math.sin(t*.35);
@@ -36,7 +29,7 @@ export const RotatingCuboctahedron = () => {
   const sorted=[...EDGES].sort((a,b)=>(PV[a[0]].z+PV[a[1]].z)/2-(PV[b[0]].z+PV[b[1]].z)/2);
   return (
     <svg viewBox="0 0 292 220" className="w-full h-full"
-         role="img" aria-label="A rotating cuboctahedron: 12 vertices, 24 edges and 14 faces (8 triangles and 6 squares).">
+         role="img" aria-label="A cuboctahedron: 12 vertices, 24 edges and 14 faces (8 triangles and 6 squares).">
       <Defs/>
       <circle cx="146" cy="108" r="86" fill="url(#gTealR)"/>
       {sorted.map(([a,b],i) => {
@@ -45,15 +38,14 @@ export const RotatingCuboctahedron = () => {
         return (
           <line key={i} x1={p1.x} y1={p1.y} x2={p2.x} y2={p2.y}
                 stroke={T.teal} strokeWidth={avgZ>0.2?'2.5':'1.2'}
-                strokeOpacity={op} filter={avgZ>0.6?'url(#fTeal)':''}/>
+                strokeOpacity={op}/>
         );
       })}
       {PV.map((p,i) => {
         const nz=clamp((p.z+1.5)/3,0,1);
         return (
           <circle key={i} cx={p.x} cy={p.y} r={2.5+nz*3.5}
-                  fill={T.gold} opacity={0.2+nz*0.8}
-                  filter={nz>0.7?'url(#fGold)':''}/>
+                  fill={T.gold} opacity={0.2+nz*0.8}/>
         );
       })}
       <text x="146" y="198" fill={T.dim} fontSize="9.5" textAnchor="middle">

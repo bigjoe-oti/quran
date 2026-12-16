@@ -3,7 +3,7 @@ import logo from '../assets/logo-192.png';
 import bannerBg from '../assets/hero-bg.webp';
 
 // Each tab's mark takes the colour of the verdict it lists, so the bar and the cards speak one language.
-const MARK = { overview: '#F5D06A', new: '#22D3EE', holds: '#34D399', arithmetic: '#C084FC', withdrawn: '#F43F6E', method: '#B6CBE0' };
+const MARK = { overview: '#E7CF91', new: '#80D4E0', holds: '#53B9A4', arithmetic: '#C895D5', withdrawn: '#D9717C', method: '#B6CBE0' };
 const FADES_IN_CSS = '(animation-timeline: scroll()) and (animation-range: 0% 100%)';
 
 // The banner stays on screen while the page scrolls. At the top it carries the title; once the reader is past the top
@@ -50,8 +50,7 @@ const Header = ({ tabs, activeTab, onTabChange, compact }) => {
         <div className="max-w-[1600px] mx-auto flex flex-col min-[1440px]:flex-row min-[1440px]:items-center min-[1440px]:justify-between gap-x-6 gap-y-3">
           <div className={`items-center gap-3 md:gap-4 min-w-0 ${compact ? 'hidden min-[1440px]:flex' : 'flex'}`}>
             <img src={logo} alt="" width="192" height="192"
-                 className={`shrink-0 transition-[width,height] duration-200 ${compact ? 'w-9 h-9' : 'w-12 h-12 md:w-[60px] md:h-[60px]'}`}
-                 style={{ filter: 'drop-shadow(0 0 12px rgba(224,184,74,0.45))' }}/>
+                 className={`shrink-0 transition-[width,height] duration-200 ${compact ? 'w-9 h-9' : 'w-12 h-12 md:w-[60px] md:h-[60px]'}`}/>
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
                 <span className={`brand-title ${compact ? 'text-[17px]' : 'text-[19px] md:text-[23px]'}`}>The Opening Letters</span>

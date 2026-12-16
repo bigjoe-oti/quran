@@ -199,7 +199,7 @@ export const MethodPanel = () => (
             <div key={k} className="flex flex-col items-start gap-1.5">
               <span className="text-[11.5px] px-2 py-0.5 rounded border shrink-0 whitespace-nowrap"
                     style={{ background: `${v.color}1F`, borderColor: `${v.color}77`, color: T.text, fontWeight: 600 }}>
-                <b style={{ color: v.color }}>{v.glyph}</b> {v.label}
+                <b style={{ color: v.color === T.red ? '#E28E97' : v.color === T.blue ? '#7AA7DC' : v.color }}>{v.glyph}</b> {v.label}
               </span>
               <span className="text-[14.5px] leading-snug" style={{ color: T.dim }}>{MEANING[k]}</span>
             </div>

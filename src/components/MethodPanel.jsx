@@ -202,7 +202,9 @@ export const MethodPanel = () => (
           </li>
           <li>
             17 December 2026: the Overview and card N13 now name the search by number, and card N15 gained one worked
-            example of a joined number. No figure changed.
+            example of a joined number. The bar at the top was redrawn: a shorter name block and larger tabs, each in the
+            colour of the verdict it lists. On the Overview, pointing at a surah on the map no longer shifts the page, and
+            the box that reads the surah out keeps one size. No figure changed.
           </li>
         </ul>
       </Sheet>

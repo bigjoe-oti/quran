@@ -163,7 +163,7 @@ export default function App() {
             <MethodPanel />
           ) : (
             <>
-              <div className="max-w-3xl mb-6">
+              <div className="mb-6">
                 <h1 className="text-[28px] md:text-4xl mb-3" style={{ color: T.gold, fontFamily: TITLE }}>{tab.label}</h1>
                 <p className="text-[16px] md:text-[17px] leading-relaxed" style={{ color: 'rgba(232,238,246,0.9)', fontFamily: BODY }}>
                   {tab.intro}

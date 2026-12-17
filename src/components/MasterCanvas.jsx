@@ -19,52 +19,77 @@ const HIT = { background: 'rgba(208, 180, 109,0.2)', color: T.goldLt, borderRadi
 const HIT_WIDE = { color: T.goldLt, borderRadius: 4, padding: '0 5px', boxShadow: `inset 0 0 0 1.5px ${T.gold}` };
 const BTN = 'text-[13px] px-3 py-1.5 rounded-lg border transition-colors hover:bg-white/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#80D4E0]';
 
-// One surah read off the map: its opener, the words after it, and what the counts say about it.
-const Readout = ({ o, onPrev, onNext }) => {
-  const state = o.narrow ? { text: 'Opens on the revelation · narrow list', color: T.gold }
-    : o.wide ? { text: 'Opens on the revelation · wide list only', color: T.goldLt }
+// The four parts of the readout, each drawn for one surah.
+const Opener = ({ o }) => (
+  <span className="readout-opener block text-[44px] leading-none whitespace-nowrap" lang="ar" style={{ color: T.gold, fontFamily: QURAN, fontWeight: 700 }}>{o.opener}</span>
+);
+const Ident = ({ o }) => {
+  const state = o.narrow ? { text: 'Opens on the revelation ·\u00A0narrow list', color: T.gold }
+    : o.wide ? { text: 'Opens on the revelation ·\u00A0wide list only', color: T.goldLt }
     : { text: 'Does not open on the revelation', color: T.red };
-  const facts = [
-    ['First word', FIRST_WORD[o.cls]],
-    ['Revelation word', o.wide ? `word ${o.pos} after the letters` : `not until word ${o.pos}`],
-    ['Order of revelation', `${o.order} of 114, by tradition`],
-    ['The letters', o.ownVerse ? `a verse of their own${o.rhyme ? ', rhyming with the next' : ''}` : 'inside a longer first verse'],
-    ['At the close', o.close ? 'the last three verses name the Book again' : 'the last three verses do not name the Book'],
-  ];
   return (
-    <div className="rounded-xl border p-4" style={{ background: T.card, borderColor: `${T.gold}66` }} aria-live="polite">
-      <div className="flex items-center gap-3">
-        <span className="text-[44px] leading-none" lang="ar" style={{ color: T.gold, fontFamily: QURAN, fontWeight: 700 }}>{o.opener}</span>
-        <div className="min-w-0">
-          <div className="text-lg leading-tight" style={{ color: T.text, fontFamily: '"Righteous", display' }}>Surah {o.s}</div>
-          <div className="text-[13px] flex items-center gap-1.5" style={{ color: T.dim, fontFamily: BODY, fontWeight: 600 }}>
-            <i className="inline-block w-2 h-2 rounded-full shrink-0" style={{ background: o.narrow || !o.wide ? state.color : 'transparent', border: `2px solid ${state.color}` }}/>
-            {state.text}
-          </div>
-        </div>
-        <div className="ml-auto flex gap-1.5 shrink-0">
-          <button type="button" onClick={onPrev} aria-label="Previous letter-surah" className={`${BTN} min-w-[44px] min-h-[44px] !text-xl`} style={{ color: T.text, borderColor: T.borderBr, fontFamily: BODY, fontWeight: 700 }}>‹</button>
-          <button type="button" onClick={onNext} aria-label="Next letter-surah" className={`${BTN} min-w-[44px] min-h-[44px] !text-xl`} style={{ color: T.text, borderColor: T.borderBr, fontFamily: BODY, fontWeight: 700 }}>›</button>
-        </div>
+    <>
+      <div className="text-lg leading-tight" style={{ color: T.text, fontFamily: '"Righteous", display' }}>Surah {o.s}</div>
+      <div className="text-[13px] flex items-start gap-1.5" style={{ color: T.dim, fontFamily: BODY, fontWeight: 600 }}>
+        <i className="inline-block w-2 h-2 mt-[6px] rounded-full shrink-0" style={{ background: o.narrow || !o.wide ? state.color : 'transparent', border: `2px solid ${state.color}` }}/>
+        {state.text}
       </div>
-      <p className="text-[27px] leading-relaxed mt-3 pb-3 border-b" dir="rtl" lang="ar" style={{ color: T.text, fontFamily: QURAN, borderColor: T.border }}>
-        <span style={{ color: T.goldLt }}>{o.opener}</span>{' '}
-        {o.words.split(' ').map((w, i) => (
-          <React.Fragment key={i}><span style={o.wide && i === o.pos - 1 ? (o.narrow ? HIT : HIT_WIDE) : undefined}>{w}</span>{' '}</React.Fragment>
-        ))}
-        <span style={{ color: LABEL }}>…</span>
-      </p>
-      <dl className="grid grid-cols-[124px_1fr] gap-x-3 gap-y-1.5 mt-3 text-[13.5px] leading-snug" style={{ fontFamily: BODY }}>
-        {facts.map(([k, v]) => (
-          <React.Fragment key={k}>
-            <dt style={{ color: LABEL }}>{k}</dt>
-            <dd style={{ color: T.text }}>{v}</dd>
-          </React.Fragment>
-        ))}
-      </dl>
-    </div>
+    </>
   );
 };
+const Words = ({ o }) => (
+  <p className="readout-words leading-relaxed pb-3 border-b" dir="rtl" lang="ar" style={{ color: T.text, fontFamily: QURAN, borderColor: T.border }}>
+    <span style={{ color: T.goldLt }}>{o.opener}</span>{' '}
+    {o.words.split(' ').map((w, i) => (
+      <React.Fragment key={i}><span style={o.wide && i === o.pos - 1 ? (o.narrow ? HIT : HIT_WIDE) : undefined}>{w}</span>{' '}</React.Fragment>
+    ))}
+    <span style={{ color: LABEL }}>…</span>
+  </p>
+);
+const Facts = ({ o }) => (
+  <dl className="grid grid-cols-[124px_1fr] gap-x-3 gap-y-1.5 text-[13.5px] leading-snug" style={{ fontFamily: BODY }}>
+    {[
+      ['First word', FIRST_WORD[o.cls]],
+      ['Revelation word', o.wide ? `word ${o.pos} after the letters` : `not until word ${o.pos}`],
+      ['Order of revelation', `${o.order} of 114, by tradition`],
+      ['The letters', o.ownVerse ? `a verse of their own${o.rhyme ? ', rhyming with the next' : ''}` : 'inside a longer first verse'],
+      ['At the close', o.close ? 'the last three verses name the Book again' : 'the last three verses do not name the Book'],
+    ].map(([k, v]) => (
+      <React.Fragment key={k}>
+        <dt style={{ color: LABEL }}>{k}</dt>
+        <dd style={{ color: T.text }}>{v}</dd>
+      </React.Fragment>
+    ))}
+  </dl>
+);
+
+// Holds a part of the readout at the size of its largest version: every surah's version is laid out in the same cell,
+// unseen, under the one that shows. So going from surah to surah changes the words and moves nothing.
+const Sizers = React.memo(({ part: Part }) => OPENINGS.map(x => (
+  <div key={x.s} aria-hidden="true" className="invisible [grid-area:1/1] min-w-0"><Part o={x}/></div>
+)));
+const Fixed = ({ part: Part, o, className = '' }) => (
+  <div className={`grid ${className}`}>
+    <Sizers part={Part}/>
+    <div className="[grid-area:1/1] min-w-0"><Part o={o}/></div>
+  </div>
+);
+
+// One surah read off the map: its opener, the words after it, and what the counts say about it.
+const Readout = ({ o, onPrev, onNext }) => (
+  <div className="readout rounded-xl border p-4" style={{ background: T.card, borderColor: `${T.gold}66` }} aria-live="polite">
+    <div className="readout-head">
+      <Fixed part={Opener} o={o} className="justify-self-start"/>
+      <Fixed part={Ident} o={o} className="readout-id min-w-0"/>
+      <div className="flex gap-1.5">
+        <button type="button" onClick={onPrev} aria-label="Previous letter-surah" className={`${BTN} min-w-[44px] min-h-[44px] !text-xl`} style={{ color: T.text, borderColor: T.borderBr, fontFamily: BODY, fontWeight: 700 }}>‹</button>
+        <button type="button" onClick={onNext} aria-label="Next letter-surah" className={`${BTN} min-w-[44px] min-h-[44px] !text-xl`} style={{ color: T.text, borderColor: T.borderBr, fontFamily: BODY, fontWeight: 700 }}>›</button>
+      </div>
+    </div>
+    <Fixed part={Words} o={o} className="mt-3"/>
+    <Fixed part={Facts} o={o} className="mt-3"/>
+  </div>
+);
 
 // Overview: the correction notice, the tally of verdicts, and one map of the letters and the 29 surahs drawn from counts.
 export const MasterCanvas = ({ tiles = [], onOpen = () => {} }) => {
@@ -78,6 +103,12 @@ export const MasterCanvas = ({ tiles = [], onOpen = () => {} }) => {
     if (b && large) { b.scrollLeft = (b.scrollWidth - b.clientWidth) / 2; b.scrollTop = (b.scrollHeight - b.clientHeight) / 2; }
   }, [large]);
   const tip = text => ({ onMouseEnter: e => showTooltip(text, e), onMouseMove: moveTooltip, onMouseLeave: hideTooltip });
+  // Pointing chooses a surah once the pointer has rested on it for a moment, so crossing the ring on the way to
+  // somewhere else does not run through every surah under the pointer. A click or tap chooses at once.
+  const rest = React.useRef(0);
+  const point = s => { clearTimeout(rest.current); rest.current = setTimeout(() => setSel(s), 80); };
+  const unpoint = () => clearTimeout(rest.current);
+  React.useEffect(() => unpoint, []);
   const maxN = Math.max(...LETTERS28.map(l => l.n));
   const top3 = new Set([...LETTERS28].sort((a, b) => b.n - a.n).slice(0, 3).map(l => l.l));
   const opens = OPENINGS.filter(o => o.wide).length, strict = OPENINGS.filter(o => o.narrow).length;
@@ -156,7 +187,9 @@ export const MasterCanvas = ({ tiles = [], onOpen = () => {} }) => {
 
         <div className="w-full xl:w-[720px] shrink-0">
           <div ref={mapBox} className={large ? 'overflow-auto rounded-2xl' : ''} style={large ? { aspectRatio: '1 / 1' } : undefined}>
-          <svg viewBox="0 0 1000 1000" className="block" style={{ width: large ? '240%' : '100%', maxWidth: 'none' }}
+          {/* overflowAnchor: the letter in the middle changes size with the surah; without this the browser takes it as its
+              scroll anchor and slides the page to follow it. */}
+          <svg viewBox="0 0 1000 1000" className="block" style={{ width: large ? '240%' : '100%', maxWidth: 'none', overflowAnchor: 'none' }}
                role="img" aria-label={`Map of the opening letters. Outer ring: the 28 letters, the 14 opening letters in gold, each with a bar for how often it is written. Inner ring: the 29 surahs that open with letters, each with its opener; ${strict} of them open on the revelation by the narrow list and ${opens} by the wide one.`}>
             <Defs/>
             <circle cx={cx} cy={cy} r="490" fill="url(#gBgR)" opacity=".95"/>
@@ -190,7 +223,7 @@ export const MasterCanvas = ({ tiles = [], onOpen = () => {} }) => {
               const len = o.opener.replace(' ', '').length;
               const hm = HAMIN.has(o.s), one = ONE.has(o.s);
               return (
-                <g key={o.s} style={{ cursor: 'pointer' }} onClick={() => setSel(o.s)} onMouseEnter={() => setSel(o.s)}>
+                <g key={o.s} style={{ cursor: 'pointer' }} onClick={() => { unpoint(); setSel(o.s); }} onMouseEnter={() => point(o.s)} onMouseLeave={unpoint}>
                   {o.s === sel && <>
                     <line x1={polar(cx, cy, 152, a).x} y1={polar(cx, cy, 152, a).y} x2={polar(cx, cy, 190, a).x} y2={polar(cx, cy, 190, a).y} stroke={T.goldLt} strokeWidth="1.5" opacity=".8"/>
                     <circle cx={p.x} cy={p.y} r="26" fill="none" stroke={T.text} strokeWidth="2.5"/>

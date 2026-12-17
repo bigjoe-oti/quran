@@ -220,7 +220,8 @@ body {
   color: #D5E1EE;
 }
 
-/* The tabs sit on one dark rail. Only the open tab is drawn as a plate; the rest are plain labels. */
+/* The tabs sit on one dark rail. Each carries the mark of the verdict it lists, in a small seal; the open tab is a
+   plate in that same colour, with a hairline all the way round. */
 @property --fade-start { syntax: "<length>"; inherits: false; initial-value: 0px; }
 @property --fade-end   { syntax: "<length>"; inherits: false; initial-value: 0px; }
 
@@ -228,14 +229,25 @@ body {
   --fade-size: 2.75rem;
   --fade-start: 0px;
   --fade-end: 0px;
+  --tab-pad: 9px;
+  --tab-padx: 10px;
+  --tab-gap: 6px;
+  --tab-font: 14px;
+  --seal: 19px;
   display: flex;
   flex-wrap: nowrap;
-  gap: 2px;
+  gap: 3px;
   max-width: 100%;
-  padding: 4px;
-  border: 1px solid rgba(208, 180, 109, 0.3);
-  border-radius: 14px;
-  background: rgba(6, 12, 24, 0.8);
+  padding: 5px;
+  border: 1px solid transparent;
+  border-radius: 16px;
+  background:
+    linear-gradient(rgba(6, 12, 24, 0.86), rgba(6, 12, 24, 0.86)) padding-box,
+    linear-gradient(90deg,
+      rgba(208, 180, 109, 0.55) 0%,
+      rgba(58, 90, 128, 0.55) 22%,
+      rgba(58, 90, 128, 0.55) 78%,
+      rgba(208, 180, 109, 0.55) 100%) border-box;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 8px 24px -16px rgba(0, 0, 0, 0.35);
   overflow-x: auto;
   scrollbar-width: none;
@@ -246,6 +258,9 @@ body {
     linear-gradient(to right, black, transparent) 0 0 / var(--fade-start) 100% no-repeat no-clip,
     linear-gradient(to right, transparent, black) 100% 0 / var(--fade-end) 100% no-repeat no-clip;
   transition: --fade-start 0.2s, --fade-end 0.2s;
+}
+@media (min-width: 1440px) {
+  .tab-rail { --tab-pad: 10px; --tab-padx: 13px; --tab-gap: 7px; --tab-font: 15px; --seal: 21px; }
 }
 .tab-rail::-webkit-scrollbar { display: none; }
 /* once the banner has slimmed down it is itself a dark plate, so the rail drops its own frame: one frame, not two */
@@ -270,14 +285,14 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  padding: 8px 11px;
+  gap: var(--tab-gap);
+  padding: var(--tab-pad) var(--tab-padx);
   border: 1px solid transparent;
-  border-radius: 10px;
+  border-radius: 11px;
   background: transparent;
   color: #C9D8E8;
   font-family: 'Advent Pro', 'Amiri', sans-serif;
-  font-size: 14.5px;
+  font-size: var(--tab-font);
   font-weight: 650;
   line-height: 1.2;
   letter-spacing: 0.015em;
@@ -285,28 +300,55 @@ body {
   cursor: pointer;
   transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
 }
-.tab-btn:hover { color: #F4F8FC; background: rgba(255, 255, 255, 0.07); }
-.tab-btn:focus-visible { outline-offset: -2px; border-radius: 10px; }   /* drawn inside the tab, so the rail's edge cannot clip it */
+/* a hairline between two resting tabs; it steps aside for the open tab and for the one under the pointer */
+.tab-btn + .tab-btn::before {
+  content: "";
+  position: absolute;
+  left: -3px;
+  top: 27%;
+  bottom: 27%;
+  width: 1px;
+  background: rgba(143, 169, 196, 0.24);
+  transition: background-color 0.15s ease;
+}
+.tab-btn[aria-selected="true"]::before,
+.tab-btn[aria-selected="true"] + .tab-btn::before,
+.tab-btn:hover::before,
+.tab-btn:hover + .tab-btn::before { background: transparent; }
+.tab-btn:hover { color: #F4F8FC; background: rgba(255, 255, 255, 0.06); }
+.tab-btn:focus-visible { outline-offset: -2px; border-radius: 11px; }   /* drawn inside the tab, so the rail's edge cannot clip it */
 .tab-btn[aria-selected="true"] {
-  color: #E7CF91;
-  background: rgba(208, 180, 109, 0.14);
-  border-color: rgba(208, 180, 109, 0.6);
+  color: #F4F8FC;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--tc, #E7CF91) 24%, transparent), color-mix(in srgb, var(--tc, #E7CF91) 11%, transparent));
+  border-color: color-mix(in srgb, var(--tc, #E7CF91) 62%, transparent);
 }
 .tab-ico {
-  font-size: 13px;
-  line-height: 1;
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: var(--seal);
+  height: var(--seal);
+  border: 1px solid color-mix(in srgb, var(--tc, #E7CF91) 50%, transparent);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--tc, #E7CF91) 12%, transparent);
   color: var(--tc, #E7CF91);
+  font-size: calc(var(--seal) * 0.58);
+  line-height: 1;
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
 }
 .tab-count {
   padding: 1px 7px;
+  border: 1px solid color-mix(in srgb, var(--tc, #E7CF91) 32%, transparent);
   border-radius: 999px;
-  background: rgba(208, 180, 109, 0.16);
-  color: #E7CF91;
-  font-size: 12px;
+  background: color-mix(in srgb, var(--tc, #E7CF91) 10%, transparent);
+  color: color-mix(in srgb, var(--tc, #E7CF91) 76%, white);
+  font-size: calc(var(--tab-font) - 2.5px);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
 }
-.tab-btn[aria-selected="true"] .tab-count { background: #D0B46D; color: #0C1628; }
+.tab-btn[aria-selected="true"] .tab-ico,
+.tab-btn[aria-selected="true"] .tab-count { border-color: var(--tc, #E7CF91); background: var(--tc, #E7CF91); color: #0C1628; }
 
 @media (pointer: coarse) {
   .tab-btn { padding-block: 11px; }   /* a taller target for a finger */
@@ -335,3 +377,21 @@ body {
   border-radius: 4px;
 }
 
+/* ── The readout beside the Overview map ────────────────────────────────────
+   Its head is one row (letters, name, arrows) down to the width where the name would be squeezed to a sliver;
+   below that it is two rows (letters and arrows, then the name). The words after the letters are sized to the
+   box so the longest opening still fits on one line on a phone. */
+.readout { container-type: inline-size; }
+.readout-head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px 12px;
+}
+.readout-opener { text-align: center; }
+.readout-words { font-size: min(27px, 7.6cqi); }
+@container (max-width: 379px) {
+  .readout-head { grid-template-columns: minmax(0, 1fr) auto; }
+  .readout-opener { text-align: left; }
+  .readout-id { grid-row: 2; grid-column: 1 / -1; }
+}

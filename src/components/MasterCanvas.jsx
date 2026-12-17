@@ -147,7 +147,7 @@ export const MasterCanvas = ({ tiles = [], onOpen = () => {} }) => {
           ))}
         </div>
         <p className="text-[12.5px] text-center" style={{ color: LABEL, fontFamily: BODY }}>
-          Also in this edition: one open question (the number 19), a selection of the tests that found nothing, and a note on where the question stands.
+          Also in this edition: one open question (the number 19), a selection of the tests that found nothing, a sweep of every layer of the text, a search by number that found no code, and a note on where the question stands.
         </p>
       </div>
 

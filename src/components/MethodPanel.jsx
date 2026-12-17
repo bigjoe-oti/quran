@@ -200,6 +200,10 @@ export const MethodPanel = () => (
             the folder decode/wave11, and each says what was changed in it. The same day the look of the site was made
             calmer: quieter colours, no glow and no moving decoration. No wording and no figure changed with it.
           </li>
+          <li>
+            17 December 2026: the Overview and card N13 now name the search by number, and card N15 gained one worked
+            example of a joined number. No figure changed.
+          </li>
         </ul>
       </Sheet>
 

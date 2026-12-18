@@ -651,7 +651,7 @@ export const CountBars = ({ rows, legend, foot }) => (
             <div className="flex-1 h-[9px] rounded-sm overflow-hidden" style={{ background: '#101C33', border: `1px solid ${T.border}` }}>
               <div style={{ width: `${(100 * b.k) / b.n}%`, height: '100%', background: b.color, borderRadius: 2 }}/>
             </div>
-            <span className="text-[13px] tabular-nums w-[74px] text-right shrink-0" style={{ color: SOFT, fontFamily: MONO }}>{b.k} of {b.n}</span>
+            <span className="text-[13px] tabular-nums w-[84px] text-right shrink-0 whitespace-nowrap" style={{ color: SOFT, fontFamily: MONO }}>{b.k} of {b.n}</span>
           </div>
         ))}
       </div>
@@ -941,7 +941,8 @@ export const PlainList = ({ items, glyph = '✕', color = AXIS, foot, strict, ta
           <div className="flex-1 min-w-0">
             <div className="text-[14px] leading-snug" style={{ color: INK }}>{iso(it.t)}</div>
             {it.p && <PStrip marks={it.p} strict={strict} tip={tip}/>}
-            <div className="text-[12.5px] leading-snug mt-0.5" style={{ color: SOFT, fontFamily: MONO }}>{iso(it.d)}</div>
+            {it.ar && <div lang="ar" className="text-[18px] leading-relaxed mt-0.5" style={{ color: INK, fontFamily: '"Amiri", serif' }}>{iso(it.ar)}</div>}
+            {it.d && <div className="text-[12.5px] leading-snug mt-0.5" style={{ color: SOFT, fontFamily: MONO }}>{iso(it.d)}</div>}
           </div>
         </div>
       ))}
@@ -960,5 +961,62 @@ export const TwoColumns = ({ left, right }) => (
         {c.items.map(t => <div key={t} className="text-[14px] leading-snug py-1" style={{ color: SOFT }}>{iso(t)}</div>)}
       </div>
     ))}
+  </div>
+);
+
+// A ledger of claims: what is usually said, what the text gives, and a verdict word with its own glyph.
+const CLAIM = {
+  holds: { glyph: '✓', label: 'holds', color: T.green },
+  rule: { glyph: '◐', label: 'by one rule', color: T.amber },
+  no: { glyph: '✕', label: 'not found', color: '#E28E97' },
+  count: { glyph: '·', label: 'a count', color: AXIS },
+};
+
+export const ClaimRows = ({ rows, foot }) => (
+  <div className="w-full text-left" style={{ fontFamily: SANS }}>
+    <div className="hidden sm:grid grid-cols-[1.1fr_2fr_0.9fr] gap-x-4 text-[11.5px] pb-1.5 border-b" style={{ color: AXIS, borderColor: T.borderBr }}>
+      <span>As usually stated</span><span>Counted from the text</span><span>Verdict</span>
+    </div>
+    {rows.map(r => {
+      const v = CLAIM[r.v];
+      return (
+        <div key={r.k} className="grid grid-cols-1 sm:grid-cols-[1.1fr_2fr_0.9fr] gap-x-4 gap-y-0.5 py-2 border-b sm:items-baseline"
+             style={{ borderColor: `${T.border}99` }}>
+          <span className="text-[14px] leading-snug" style={{ color: INK }}>{iso(r.k)}</span>
+          <span className="text-[14px] leading-snug tabular-nums" style={{ color: SOFT }}>{iso(r.now)}</span>
+          <span className="text-[13px] leading-snug font-semibold" style={{ color: INK }}>
+            <b className="mr-1" style={{ color: v.color }}>{v.glyph}</b>{r.say || v.label}
+          </span>
+        </div>
+      );
+    })}
+    {foot && <div className="text-[13px] leading-snug mt-2.5" style={{ color: SOFT }}>{iso(foot)}</div>}
+  </div>
+);
+
+// Every mention of a name as one cell, in the order of the Book; the cells a card speaks of are lit and set in bold.
+export const MentionRows = ({ rows, lit, foot }) => (
+  <div className="w-full flex flex-col gap-4 text-left" style={{ fontFamily: SANS }}>
+    {rows.map(r => (
+      <div key={r.name}>
+        <div className="text-[14px] leading-snug mb-1.5" style={{ color: INK }}>
+          {iso(r.name)} <span style={{ color: SOFT }}>· {r.refs.length} mentions, numbered in the order of the Book</span>
+        </div>
+        <ol className="flex flex-wrap gap-1 list-none p-0 m-0">
+          {r.refs.map((ref, i) => {
+            const on = lit.includes(i + 1);
+            return (
+              <li key={ref + i} className="rounded-sm px-1.5 py-1 text-center min-w-[48px]"
+                  style={{ background: on ? 'rgba(208, 180, 109,0.2)' : '#101C33', border: `1px solid ${on ? T.gold : T.border}` }}>
+                <div className="text-[10.5px] leading-none" style={{ color: on ? T.goldLt : AXIS, fontFamily: MONO }}>{i + 1}</div>
+                <div className="text-[12px] leading-tight mt-0.5 tabular-nums"
+                     style={{ color: on ? INK : SOFT, fontFamily: MONO, fontWeight: on ? 700 : 400 }}>{ref}</div>
+              </li>
+            );
+          })}
+        </ol>
+      </div>
+    ))}
+    {foot && <div className="text-[13px] leading-snug" style={{ color: SOFT }}>{iso(foot)}</div>}
   </div>
 );

@@ -7,13 +7,13 @@ const LABEL = '#8FA9C4';
 const num = n => n.toLocaleString('en-US');
 
 const MEANING = {
-  NEW: 'Counted in December 2026, with its chance figure and its limits.',
+  NEW: 'Counted in December 2026, with its limits, and with a chance figure where one can fairly be given.',
   HOLDS: 'The main statement stands after re-checking. Small fixes are noted on the card.',
   CORRECTED: 'Something real is there, but its size or its meaning changed.',
   ARITHMETIC: 'The sum is right, but it measures nothing in the text.',
   WITHDRAWN: 'The figures do not come out of the text.',
   OPEN: 'Neither shown nor ruled out.',
-  MISS: 'Tested the same way as the findings; came out at chance level.',
+  MISS: 'Tested the same way as the findings; came out at chance level, or the claim did not hold.',
   READING: 'An interpretation, not a count. Counting can neither confirm nor refute it.',
 };
 
@@ -205,6 +205,17 @@ export const MethodPanel = () => (
             example of a joined number. The bar at the top was redrawn: a shorter name block and larger tabs, each in the
             colour of the verdict it lists. On the Overview, pointing at a surah on the map no longer shifts the page, and
             the box that reads the surah out keeps one size. No figure changed.
+          </li>
+          <li>
+            18 December 2026: card N16 was added, a reading of every far pointing word in the text (<Ar>ذلك، تلك</Ar> and
+            their joined forms, 523 places) by two readers working apart, under rules written down before the reading; cards
+            N1 and N13 now point to it. A new page, Word Counts, was added beside the letters: four cards on word counts that
+            are widely repeated (angels and devils, "day" and "month", Jesus and Adam) and on the rule called{' '}
+            <Ar>واو الثمانية</Ar>. Each word was counted three ways with the rules written down first, and counted a second
+            time independently; fifteen of the written forms were also compared across the eight transmissions, surah by
+            surah. The scripts are public with the others, in the
+            folders decode/wave12 and decode/wave13, and so are the two readers' tables of marks, one line for each of the 523 places. On this page the meanings of two verdicts, "New count" and "Found nothing",
+            were widened to cover cards that carry no chance figure. No earlier figure changed.
           </li>
         </ul>
       </Sheet>

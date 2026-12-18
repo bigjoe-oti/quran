@@ -347,6 +347,10 @@ body {
   font-variant-numeric: tabular-nums;
   transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
 }
+/* seven tabs: from a small laptop up to a wide screen the counts give up their room, so that no tab is pushed off the rail */
+@media (min-width: 1024px) and (max-width: 1599.98px) {
+  .tab-count { display: none; }
+}
 .tab-btn[aria-selected="true"] .tab-ico,
 .tab-btn[aria-selected="true"] .tab-count { border-color: var(--tc, #E7CF91); background: var(--tc, #E7CF91); color: #0C1628; }
 

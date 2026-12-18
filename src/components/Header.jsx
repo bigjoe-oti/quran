@@ -3,7 +3,7 @@ import logo from '../assets/logo-192.png';
 import bannerBg from '../assets/hero-bg.webp';
 
 // Each tab's mark takes the colour of the verdict it lists, so the bar and the cards speak one language.
-const MARK = { overview: '#E7CF91', new: '#80D4E0', holds: '#53B9A4', arithmetic: '#C895D5', withdrawn: '#D9717C', method: '#B6CBE0' };
+const MARK = { overview: '#E7CF91', new: '#80D4E0', holds: '#53B9A4', arithmetic: '#C895D5', withdrawn: '#D9717C', words: '#E69F62', method: '#B6CBE0' };
 const FADES_IN_CSS = '(animation-timeline: scroll()) and (animation-range: 0% 100%)';
 
 // The banner stays on screen while the page scrolls. At the top it carries the title; once the reader is past the top
@@ -69,7 +69,7 @@ const Header = ({ tabs, activeTab, onTabChange, compact }) => {
           </div>
 
           <nav ref={strip} role="tablist" aria-label="Sections" onKeyDown={onKeyDown}
-               className="tab-rail w-full xl:w-auto xl:flex-1 xl:max-w-[1040px] xl:ml-auto">
+               className="tab-rail w-full xl:w-auto xl:flex-1 xl:max-w-[1040px] min-[1600px]:max-w-[1160px] xl:ml-auto">
             {tabs.map((tab, idx) => {
               const isActive = activeTab === idx;
               return (

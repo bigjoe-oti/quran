@@ -41,7 +41,7 @@ const Permalink = ({ id, tag }) => {
 export const FindingCard = ({ P, level: Title = 'h2' }) => {
   const V = VERDICTS[P.verdict];
   const old = typeof P.id === 'number';
-  const tag = old ? `Finding ${String(P.id).padStart(2, '0')}` : `New ${P.id.slice(1).padStart(2, '0')}`;
+  const tag = old ? `Finding ${String(P.id).padStart(2, '0')}` : `${P.id[0] === 'W' ? 'Words' : 'New'} ${P.id.slice(1).padStart(2, '0')}`;
   const drawing = !P.auto && !P.narrow;   // a wide drawing: on a phone it keeps a readable size and scrolls sideways
   return (
     <article id={anchorOf(P.id)}

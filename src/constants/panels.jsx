@@ -12,7 +12,7 @@ import { FFTSignalViz } from '../components/AnalyticsCharts';
 import {
   DotStrip, QafStrip, NunStrip, QafNunScatter, ScreeChart, IsolationScatter, RunsStrip, PatternStrip, PerVerseBars,
   ThisThatViz, ShapeGroups, TimeViz, NineteenTiles, Recount, CountBars, OpeningsTable, ExceptionsList, PhraseRows,
-  PlainList, TwoColumns, LetterCensus, EntropyLength, PcaLength, ValueRows, BandRows,
+  PlainList, TwoColumns, LetterCensus, EntropyLength, PcaLength, ValueRows, BandRows, ClaimRows, MentionRows,
 } from '../components/EditionCharts';
 
 // Second edition (December 2026). Each first-edition finding keeps its number and carries a verdict:
@@ -487,7 +487,7 @@ export const FINDINGS = [
     arabicBody: 'هذه هي النتيجة 22 من الطبعة الأولى، أُعيد عدّها بقاعدة مكتوبة. بقائمة ضيقة من خمسة ألفاظ أُخذت من مراجعة مايو (كتاب، قرآن، الذكر، تنزيل، آيات) تكون أول كلمة أو ثاني كلمة بعد الحروف من ألفاظ الوحي في 22 سورة من 29، مقابل سورتين من 32 سورة طويلة أخرى. وبقائمة واسعة وُضعت بعد النظر فيما فات الأولى (كل لفظ يدل على: الكتاب، القرآن، التنزيل، الوحي، الذكر، الآيات، القلم، السطر) يصير العدد 26 من 29، مقابل 3 من 32 و6 من 85. وفي المواضع 38 إلى 66 من ترتيب النزول المأثور: 17 من 20 مقابل 1 من 9 بالقائمة الضيقة، و20 من 20 مقابل 2 من 9 بالواسعة.',
     visual: <OpeningsTable/>,
     measured: 'Narrow list 22 of 29 vs 2 of 32 (p = 1 × 10⁻⁸) · wide list 26 of 29 vs 3 of 32 (p = 8 × 10⁻¹¹) · places 38 to 66: 17 of 20 vs 1 of 9 (p = 0.0003), wide list 20 of 20 vs 2 of 9 · counted once per opener: 9 of 14 vs 2 of 32 (p = 0.00008)',
-    caveat: 'Neither list is blind. The narrow list comes from the May audit, where it was written to re-test the first edition\'s claim about these same openings; in December it was reduced to five stems and matched inside longer words, and no word was added. The wide list was drawn up after seeing which surahs the narrow one missed. The narrow list counts الذكر with its article only, and the wide list counts any word built on its roots (اقرأ in Surah 96 is one of its six hits among the 85). The narrow list was run on seven windows (five of 1 to 20 words, two of 2 and 4 verses): two words gave the strongest figure, and the weakest, one word, gives 13 of 29 against 1 of 32 (p = 0.0001). Surahs that share an opener are not separate cases: in 9 of the 14 openers every surah has the statement (in الم, 3 of 6), which still clears the bar. Cards N2, N3 and N4 look at this same sentence from other sides and are not further independent findings. The p-values are one-sided. The order of revelation is the traditional one.',
+    caveat: 'Neither list is blind. The narrow list comes from the May audit, where it was written to re-test the first edition\'s claim about these same openings; in December it was reduced to five stems and matched inside longer words, and no word was added. The wide list was drawn up after seeing which surahs the narrow one missed. The narrow list counts الذكر with its article only, and the wide list counts any word built on its roots (اقرأ in Surah 96 is one of its six hits among the 85). The narrow list was run on seven windows (five of 1 to 20 words, two of 2 and 4 verses): two words gave the strongest figure, and the weakest, one word, gives 13 of 29 against 1 of 32 (p = 0.0001). Surahs that share an opener are not separate cases: in 9 of the 14 openers every surah has the statement (in الم, 3 of 6), which still clears the bar. Cards N2, N3, N4 and N16 look at this same sentence from other sides and are not further independent findings. The p-values are one-sided. The order of revelation is the traditional one.',
   },
   {
     id: 'N2', verdict: 'NEW', auto: true, surahRef: 'First word of all 114 surahs',
@@ -524,6 +524,22 @@ export const FINDINGS = [
     visual: <PhraseRows/>,
     measured: 'آيات الكتاب / القرآن: 8 of 8 · الكتاب / القرآن الحكيم: 3 of 3 · تنزيل الكتاب: 4 of 5 · الكتاب المبين / قرآن مبين: 7 of 14 · قرآنا عربيا: 0 of 6',
     caveat: 'These are the sentences already counted in N1 to N3: a closer description of them, not a separate finding. Found by reading the openings, then counted across the whole text on the phrase as written. A separate test on every word pair used four times or more found three that live mostly after the letters, where chance gives about one (p = 0.04).',
+  },
+  {
+    id: 'N16', verdict: 'NEW', auto: true, surahRef: 'Every far pointing word in the text · 523 places · two readers',
+    title: 'Outside the openings, "that" points back in 507 of 513 places',
+    statement: 'Cards N2 and N3 count the pointing word that follows the letters. This card asks what that word does in the rest of the text. Every far pointing word was listed (ذلك، تلك and their joined forms such as كذلك and ذلكم: 523 places), and each was read in its passage by two readers working apart, under rules written before the reading: does it point back to something already said, forward to something about to be said, at a thing present in the scene, or is it unclear? Outside the surah openings there are 513 places. Both readers marked 507 of them as pointing back, and neither marked a single one as pointing forward; in four of the other six, the notes of one reader or both name a forward reading as one of two options and do not choose it. The ten places right after the letters are the only ones where nothing stands before the word except the letters, and both readers marked all ten unclear for that reason.',
+    arabicSummary: 'خارج مطالع السور، «ذلك» يعود على ما سبق في 507 مواضع من 513.',
+    arabicBody: 'تعدّ بطاقتان سابقتان اسم الإشارة الذي يلي الحروف، وهذه البطاقة تسأل: ماذا يصنع هذا اللفظ في بقية النص؟ جُمعت مواضع اسم الإشارة للبعيد كلها (ذلك وتلك وما اتصل بهما مثل كذلك وذلكم: 523 موضعاً)، وقرأ كلَّ موضع في سياقه قارئان، كلٌّ على حدة، بقواعد كُتبت قبل القراءة: أيعود اللفظ على شيء سبق ذكره، أم يشير إلى ما سيأتي، أم إلى شيء حاضر في المشهد، أم لا يتبيّن؟ خارج مطالع السور 513 موضعاً: اتفق القارئان على أن 507 منها تعود على ما سبق، ولم يعدّ أحدهما موضعاً واحداً مشيراً إلى ما سيأتي، وإن ذكر أحدهما هذا الاحتمال في أربعة من المواضع الستة الباقية ولم يرجّحه. أما المواضع العشرة التي تلي الحروف مباشرة فهي وحدها التي لا يسبق اللفظَ فيها إلا الحروف، ولذلك عدّها القارئان غير بيّنة. وهذا وصف لعادة النص، لا برهان على مرجع «ذلك الكتاب».',
+    visual: <CountBars rows={[
+      { label: 'Outside the openings: points back, by both readers', bars: [{ k: 507, n: 513, color: T.gold }] },
+      { label: 'Outside the openings: points forward, by either reader', bars: [{ k: 0, n: 513, color: T.teal }] },
+      { label: 'Outside the openings: unclear to both readers, or the readers differ', bars: [{ k: 5, n: 513, color: REST }] },
+      { label: 'Outside the openings: a thing present in the scene', bars: [{ k: 1, n: 513, color: REST }] },
+      { label: 'Right after the letters: unclear, because nothing stands before the word but the letters', bars: [{ k: 10, n: 10, color: T.gold }] },
+    ]} foot="The six outside the openings: 13:30, 15:66 and 18:59 are unclear to both readers · at 6:75 and 51:52, both كذلك, one reader marked back and the other unclear · 20:17 «وما تلك بيمينك» points at the staff in Moses' hand."/>,
+    measured: 'Outside the openings: 507 of 513 point back by both readers · 0 point forward by either reader · 3 unclear to both (13:30, 15:66, 18:59) · 2 where the readers differ (6:75, 51:52) · 1 points at a thing in the scene (20:17) · the two readers gave the same mark on 521 of 523 · right after the letters: 10 of 10 unclear',
+    caveat: 'A census by reading, not a test: it has no chance figure. Both readers are language models, not scholars of Arabic; the second was given the verses and a neutral brief with no hypothesis. A pointing word that looks back is the ordinary case in any language, so the 507 is a baseline, and what the card shows is the contrast with the ten openings. It describes the habit of the text and does not prove what «ذلك الكتاب» points at: the other reading, that the word points at the Book in hand and uses the far form for honour, has one clear parallel in the body of the text, 20:17, a thing present in a dialogue. Where something earlier in the text could be the thing meant, the place was marked as pointing back; the first reader noted that 16 of the 126 uses of كذلك could also be read as a bare "thus". That no place points forward is true of the marks: at 6:75, 13:30, 15:66 and 51:52 a forward reading was named and not chosen, and 15:66 comes nearest to one, since the words after «ذلك الأمر» say what "that matter" is. أولئك (204 uses) was not covered. The marks of both readers, one line for each place, are public with the scripts. Like N2 to N4, this card describes the opening sentence of N1 and is not a separate finding.',
   },
   {
     id: 'N5', verdict: 'NEW', surahRef: 'The 61 long surahs · the word آية',
@@ -741,13 +757,14 @@ export const FINDINGS = [
   {
     id: 'N13', verdict: 'READING', auto: true, surahRef: 'A reading of the counts, not a count',
     title: 'Where this leaves the question',
-    statement: 'What the counts show: in most of these surahs the letters are followed at once by a sentence that names the revelation: "that is the Book", "those are the signs of the Book", "a Book sent down". Where it points, it says "that" and never "this". These are one pattern seen from several sides. In the traditional order the one-letter openers come first, a lead that rests on that order. A search by number, the letters\' values and counts set against known constants, found nothing that other letters do not give as well. Whether the letters and that sentence form one opening, and whether "that" points back at the letters, are readings of the grammar, not something a count can show. What the counts do not answer: what each letter stands for, why these fourteen and no others, and why these 29 surahs. No count here states what God intends by the letters.',
+    statement: 'What the counts show: in most of these surahs the letters are followed at once by a sentence that names the revelation: "that is the Book", "those are the signs of the Book", "a Book sent down". Where it points, it says "that" and never "this". These are one pattern seen from several sides. In the traditional order the one-letter openers come first, a lead that rests on that order. A search by number, the letters\' values and counts set against known constants, found nothing that other letters do not give as well. Whether the letters and that sentence form one opening, and whether "that" points back at the letters, are readings of the grammar, not something a count can show. A reading of every far pointing word in the text (N16) shows the habit that reading rests on: outside the openings the word looks back in 507 of 513 places and is marked as pointing forward in none. That supports the reading and does not prove it. What the counts do not answer: what each letter stands for, why these fourteen and no others, and why these 29 surahs. No count here states what God intends by the letters.',
     arabicSummary: 'أين تقف المسألة الآن.',
-    arabicBody: 'ما يُظهره العدّ: في أكثر هذه السور تأتي بعد الحروف مباشرةً جملة تسمّي الوحي، وإذا أشارت إليه فبلفظ البعيد: «ذلك الكتاب»، «تلك آيات الكتاب»، ولا تأتي بلفظ «هذا». وهذه أوجه لنمط واحد. وفي ترتيب النزول المأثور تتقدّم السور المفتتحة بحرف واحد، وهذه قرينة تقوم على ذلك الترتيب. والبحث بالأرقام لم يُظهر شيئاً: حروف أخرى تعطي مثل ما تعطيه حروف الفواتح. أما أن الحروف وهذه الجملة مطلع واحد، وأن الإشارة عائدة إلى الحروف، فرأي نحوي لا يثبته العدّ. وما لا يجيب عنه العدّ: معنى كل حرف، ولماذا هذه الأربعة عشر دون غيرها، ولماذا هذه السور التسع والعشرون. ولا يقول أي عدٍّ هنا ما مراد الله بهذه الحروف.',
+    arabicBody: 'ما يُظهره العدّ: في أكثر هذه السور تأتي بعد الحروف مباشرةً جملة تسمّي الوحي، وإذا أشارت إليه فبلفظ البعيد: «ذلك الكتاب»، «تلك آيات الكتاب»، ولا تأتي بلفظ «هذا». وهذه أوجه لنمط واحد. وفي ترتيب النزول المأثور تتقدّم السور المفتتحة بحرف واحد، وهذه قرينة تقوم على ذلك الترتيب. والبحث بالأرقام لم يُظهر شيئاً: حروف أخرى تعطي مثل ما تعطيه حروف الفواتح. أما أن الحروف وهذه الجملة مطلع واحد، وأن الإشارة عائدة إلى الحروف، فرأي نحوي لا يثبته العدّ. وقراءة مواضع اسم الإشارة للبعيد كلها تُظهر أنه في سائر النص يعود على ما سبق (507 من 513) ولم يُعدّ في موضع منها مشيراً إلى ما سيأتي، وهذه قرينة لذلك الرأي لا برهان عليه. وما لا يجيب عنه العدّ: معنى كل حرف، ولماذا هذه الأربعة عشر دون غيرها، ولماذا هذه السور التسع والعشرون. ولا يقول أي عدٍّ هنا ما مراد الله بهذه الحروف.',
     visual: <TwoColumns
       left={{ title: 'The counts show', glyph: '✓', color: T.green, items: [
         'The letters are followed at once by a statement about the revelation (22 of 29 by the narrow list, 26 by the wide one). This is the result that clears the strictest bar.',
         'Where that statement points, it says "that", never "this" (9 of 9): the same sentences, not a second result.',
+        'A description: outside the openings the far pointing word looks back in 507 of 513 places and is marked forward in none (N16).',
         'Some of its wordings are found almost only in this place (آيات الكتاب: 8 of 8): again the same sentences.',
         'A description: the 14 letters are one from each written shape, mostly the commonest.',
         'A lead: in the traditional order of revelation the one-letter openers come first.',
@@ -755,7 +772,7 @@ export const FINDINGS = [
         'No code by number: in nine searches, other letters match the known constants as often and as closely as the opening letters do (N15).',
       ] }}
       right={{ title: 'The counts do not answer', glyph: '?', color: T.amber, items: [
-        'Whether "that" points back at the letters: a reading of the grammar.',
+        'Whether "that" points back at the letters: the habit of the text is on that side (N16), and it is still a reading of the grammar.',
         'What any single letter stands for.',
         'Why these fourteen letters and not others.',
         'Why these 29 surahs and not other long surahs of the same period.',
@@ -763,6 +780,85 @@ export const FINDINGS = [
         'What God intends by the letters.',
       ] }}/>,
     measured: 'One pattern counted: the statement after the letters. Meaning: not decoded.',
+  },
+];
+
+// ── Beside the letters: the word counts in circulation, counted on 18 December 2026 ──────────────────────────────────
+const JESUS = ['2:87', '2:136', '2:253', '3:45', '3:52', '3:55', '3:59', '3:84', '4:157', '4:163', '4:171', '5:46', '5:78', '5:110', '5:112',
+  '5:114', '5:116', '6:85', '19:34', '33:7', '42:13', '43:63', '57:27', '61:6', '61:14'];
+const ADAM = ['2:31', '2:33', '2:34', '2:35', '2:37', '3:33', '3:59', '5:27', '7:11', '7:19', '7:26', '7:27', '7:31', '7:35', '7:172',
+  '17:61', '17:70', '18:50', '19:58', '20:115', '20:116', '20:117', '20:120', '20:121', '36:60'];
+
+export const WORDS = [
+  {
+    id: 'W1', verdict: 'NEW', wide: true, auto: true, surahRef: 'Whole text · three ways of counting · eight transmissions',
+    title: 'The famous word counts, checked',
+    statement: 'Each word was counted three ways, written down before counting: every form of it (singular, dual and plural, with anything joined to it), the singular only, and the singular with no pronoun joined after it. A claim holds when it comes out counting every form. Three famous pairs do: angels and devils (88 and 88), Jesus and Adam (25 and 25), and this world and the hereafter (115 and 115). "Day" comes to 365 and "month" to 12 only when the singular alone is counted, and for "day" only with no pronoun joined after it; counting every form, "day" is 405, with another 70 for يومئذ. Sky and earth are not equal, and life and death did not come to 145 each under any rule tried. Fifteen of the written forms (the two names, devil, angels in the plural, الدنيا and الآخرة, day, days, month and years) were also counted in each of the eight transmissions: the counts are the same in every surah.',
+    arabicSummary: 'الأعداد المشهورة لتكرار الكلمات: ما يثبت منها وما لا يثبت.',
+    arabicBody: 'عُدّت كل كلمة بثلاث طرق كُتبت قبل العدّ: بكل صيغها (المفرد والمثنى والجمع وما اتصل بها)، وبالمفرد وحده، وبالمفرد الذي لم يتصل به ضمير. وتثبت الدعوى إذا صحّت بالطريقة الأولى. ثلاثة أزواج مشهورة تثبت: الملائكة والشياطين (88 و88)، وعيسى وآدم (25 و25)، والدنيا والآخرة (115 و115). أما «يوم» فيبلغ 365 و«شهر» 12 بعدّ المفرد وحده، و«يوم» بشرط ألا يتصل به ضمير؛ وهو بكل صيغه 405، ومعه «يومئذ» 70 أخرى. والسماء والأرض غير متساويتين (310 و461). والحياة والموت لم يبلغا 145 بأي طريقة جُرّبت. وعُدّت خمس عشرة صيغة مكتوبة (منها الاسمان، والشيطان، والملائكة، والدنيا والآخرة، ويوم وأيام وشهر) في كل رواية من الروايات الثماني، فجاءت أعدادها واحدة في كل سورة.',
+    visual: <ClaimRows rows={[
+      { k: 'Angels and devils, 88 each', now: 'angel: 13 singular + 2 dual + 73 plural = 88 · devil: 70 singular + 18 plural = 88', v: 'holds', say: 'holds, counting every form' },
+      { k: 'Jesus and Adam, 25 each', now: 'عيسى 25 · آدم 25, under all three rules', v: 'holds' },
+      { k: 'This world and the hereafter, 115 each', now: 'الدنيا 115 · الآخرة 115', v: 'holds', say: 'holds, by the written word' },
+      { k: '"Day", 365 times', now: '365 singular with nothing joined after it · 375 with يومهم and يومكم · 405 with the dual and plural · يومئذ: 70 more', v: 'rule' },
+      { k: '"Days", 30 times', now: 'أيام 27 + يومين 3 = 30', v: 'rule', say: 'plural and dual together' },
+      { k: '"Month", 12 times', now: 'شهر: 12 singular · 21 with the dual and plural', v: 'rule' },
+      { k: 'Man and woman, 24 each', now: 'singular: رجل 24 · امرأة 24 · every form: 57 and 85', v: 'rule', say: 'singular only' },
+      { k: 'Faith and unbelief, 25 each', now: 'the nouns with no pronoun joined: إيمان 25 · كفر 25 · every form: 45 and 37', v: 'rule' },
+      { k: 'Life and death, 145 each', now: 'by root: 184 and 165 · the nouns حياة and موت: 76 and 50', v: 'no' },
+      { k: 'Sky against earth', now: 'sky 310 (120 singular, 190 plural) · earth 461', v: 'no', say: 'not equal' },
+      { k: 'Year', now: 'سنة 7 · سنين 12 · عام 9', v: 'count' },
+      { k: 'Seven heavens', now: '"seven" stands beside سماوات in 7 verses', v: 'count' },
+      { k: 'The word seven', now: '24 words in 20 verses · seventy: 3 more', v: 'count' },
+      { k: 'The number 19', now: 'once: 74:30 «عليها تسعة عشر»', v: 'count' },
+      { k: 'Al-Fatiha, 7 verses', now: '7 in each of the eight transmissions, by two different divisions', v: 'holds' },
+      { k: 'The basmala, 19 letters', now: '19 written letters in 4 words', v: 'holds' },
+    ]}/>,
+    measured: 'Angel 88 (13 singular, 2 dual, 73 plural) and devil 88 (70 singular, 18 plural) · عيسى 25 and آدم 25 · الدنيا 115 and الآخرة 115 · day: 365 singular with nothing joined after it, 375 singular, 405 every form, and يومئذ 70 · أيام 27 and يومين 3 · month: 12 singular, 21 every form · sky 310 and earth 461 · fifteen written forms compared across the eight transmissions: the same count in every surah',
+    caveat: 'The figures in the first column are the ones usually quoted. That a count is true says nothing about how surprising it is: these pairs reach us already chosen by people who looked through many words and many ways of counting, and no fair chance figure can be put on a match picked that way (card W3 counts how often ordinary pairs come out equal). The comparison of 365, 30 and 12 is with the calendar. The text itself says that the months are twelve (9:36); it gives no number for the days of a year. The 365 leaves out يومئذ (70), the ten singular forms with a pronoun (يومهم، يومكم), and the dual and plural. الدنيا and الآخرة are equal as written words, and not in every place by sense: in three verses الدنيا describes the nearest heaven (السماء الدنيا: 37:6, 41:12, 67:5), and in some الآخرة is the later of two things and not the hereafter (17:7, 38:7). الآخرة is the feminine form only: اليوم الآخر, "the Last Day" (26 times), is not in the 115. The 13 singular uses of "angel" rest on the vowels, since ملك without them can also be "king"; the eight transmissions were compared on the written word, which cannot tell those two apart. Life and death were counted by root and by noun only. Words are taken by the dictionary forms of the morphology file. "Seven heavens" was counted after the main count: two more verses mean the heavens without the word (23:17, 78:12).',
+  },
+  {
+    id: 'W2', verdict: 'NEW', auto: true, surahRef: 'The names عيسى and آدم · order of the Book',
+    title: 'Jesus and Adam: 25 mentions each, and one shared verse',
+    statement: 'The names عيسى and آدم each occur 25 times, under every way of counting and in all eight transmissions. One verse names both: 3:59, «إن مثل عيسى عند الله كمثل آدم», "the likeness of Jesus with God is as the likeness of Adam". In the order of the Book, that verse is the 7th mention of Jesus and the 7th mention of Adam. The 19th mention of each falls in Surah 19: Jesus at 19:34, Adam at 19:58.',
+    arabicSummary: 'عيسى وآدم: 25 مرة لكلٍّ، وآية واحدة تجمعهما.',
+    arabicBody: 'ورد اسم «عيسى» 25 مرة واسم «آدم» 25 مرة، بكل طرق العدّ وفي الروايات الثماني. وآية واحدة تجمع الاسمين: آل عمران 59، «إن مثل عيسى عند الله كمثل آدم». وهي في ترتيب المصحف الموضع السابع لذكر عيسى والموضع السابع لذكر آدم. والموضع التاسع عشر لكلٍّ منهما في سورة مريم، وهي السورة التاسعة عشرة: عيسى في الآية 34 وآدم في الآية 58. العدد 25 عُدّ بقاعدة كُتبت قبل العدّ. أما مواضع الذكر فتُحقّق منها بعده، وهي صحيحة كما تُروى، ولا يُعطى لها رقم مصادفة.',
+    visual: <MentionRows lit={[7, 19]} rows={[{ name: 'Jesus · عيسى', refs: JESUS }, { name: 'Adam · آدم', refs: ADAM }]}
+                         foot="Lit: the 7th mention of each is the one verse that names both (3:59), and the 19th of each is in Surah 19."/>,
+    measured: 'عيسى 25 and آدم 25 · one verse names both, 3:59: the 7th mention of each · the 19th mention of each is in Surah 19 (19:34 and 19:58)',
+    caveat: 'The count of 25 was written down as a claim before counting. Where the mentions fall was checked afterwards, as it is usually stated, and it is true as stated. No chance figure is given: it would need a model of where names fall in the text, and the claim reached us already chosen. The count is of the name عيسى alone; the title المسيح, which occurs 11 times, is not counted. The order is the order of the Book. The verse numbers are the Kufan ones; another numbering changes the labels, not the order.',
+  },
+  {
+    id: 'W3', verdict: 'NEW', auto: true, surahRef: 'Whole text · 31 pairs listed before counting',
+    title: 'Equal counts are not a habit of the text',
+    statement: 'If opposites in the text were usually counted equal, the three pairs that hold on card W1 would mean little. So before counting, 31 pairs of opposites and companions were listed: those three and 28 others, among them life and death, sun and moon, night and day, good and evil, garden and fire, east and west. Counting every form, one of the 28 comes out equal: summer and winter, once each, in the same verse (106:2). Under narrower rules two more are equal: man and woman in the singular (24 and 24), and faith and unbelief as nouns with no pronoun joined (25 and 25). Equal counts are the exception. One more measure: of the 3,285 dictionary forms of nouns, names, adjectives and adverbs of time in the text, three occur exactly 88 times, and two of the three are angel and devil (the third is مثل).',
+    arabicSummary: 'تساوي الأعداد ليس عادةً في النص.',
+    arabicBody: 'لو كانت الأضداد في النص تتساوى أعدادها عادةً لقلّ شأن الأزواج الثلاثة التي ثبتت في البطاقة الأولى. فكُتبت قبل العدّ قائمة من 31 زوجاً من الأضداد والمتلازمات: تلك الثلاثة و28 زوجاً آخر، منها الحياة والموت، والشمس والقمر، والليل والنهار، والخير والشر، والجنة والنار، والمشرق والمغرب. بعدّ كل الصيغ تساوى زوج واحد من الثمانية والعشرين: الصيف والشتاء، مرة لكلٍّ، في آية واحدة. وبقواعد أضيق يتساوى زوجان آخران: الرجل والمرأة في المفرد (24 و24)، والإيمان والكفر اسمين لم يتصل بهما ضمير (25 و25). فالتساوي ليس قاعدة عامة في النص. ولا يمكن وضع رقم مصادفة عادل للأزواج الثلاثة، لأنها وصلتنا مختارةً بعد بحث.',
+    visual: <CountBars legend={[{ color: T.gold, label: 'the three pairs that hold on card W1' }, { color: T.teal, label: 'the other 28 pairs' }]} rows={[
+      { label: 'Equal, counting every form', bars: [{ k: 3, n: 3, color: T.gold }, { k: 1, n: 28, color: T.teal }] },
+      { label: 'Equal, counting the singular only', bars: [{ k: 2, n: 3, color: T.gold }, { k: 2, n: 28, color: T.teal }] },
+      { label: 'Equal, counting the singular with no pronoun joined', bars: [{ k: 2, n: 3, color: T.gold }, { k: 2, n: 28, color: T.teal }] },
+    ]} foot="Near, and not equal: garden 147 and fire 145 · many 74 and few 71 · east 11 and west 10 · sun 33 and moon 27."/>,
+    measured: 'Every form: the 3 pairs of card W1 equal, and 1 of the 28 others (summer and winter, 1 and 1) · singular only: 2 of 28 (summer and winter; man and woman, 24 and 24) · singular with no pronoun: 2 of 28 (summer and winter; faith and unbelief, 25 and 25) · angels and devils are equal only when every form is counted: 13 and 70 in the singular',
+    caveat: 'The list of pairs was drawn up for this count, before counting; another list would give other numbers. Some of the 28 are themselves counts in circulation (man and woman, faith and unbelief, life and death). Which dictionary forms make up a word is a choice too: "woman" here is امرأة and نساء together, "man" is رجل and رجال. The list cannot say how surprising the three equal pairs are. They were found by searching, and a search through enough words and enough ways of counting will always turn up some equal pairs. What the list does show is that equal counts are not general: most opposites in the text are not counted equal.',
+  },
+  {
+    id: 'W4', verdict: 'MISS', auto: true, surahRef: 'Every word for eight · every list set side by side',
+    title: 'واو الثمانية, the "and" of eight: not a rule of the text',
+    statement: 'A claim known as واو الثمانية holds that Arabic, and the Quran with it, puts و ("and") before the eighth of a count. It was checked two ways. A word for eight, eighth or eighty occurs 7 times and carries a joined و twice; one of the two is "seven nights and eight days" (69:7), an ordinary "and" between two things counted. And of the lists whose items stand side by side with nothing joining them, four reach eight items: two put و on the eighth (9:112, 66:5) and two do not (59:23, eight names of God, and 68:10 to 13, nine traits). In the two that do, the و joins a pair: "those who command what is right and forbid what is wrong", a pair joined by و in all nine verses where commanding and forbidding stand together (in one of them, 9:67, with right and wrong exchanged), and ثيبات وأبكارا, previously married and virgins, which no one woman is at once. One direct contrast remains: in 18:22 the fourth and the sixth are said without و and the eighth with it.',
+    arabicSummary: 'واو الثمانية ليست قاعدة في النص.',
+    arabicBody: 'يُقال إن العربية، والقرآن معها، تُدخل الواو على المعدود الثامن. فُحص ذلك من وجهين. لفظ الثمانية (ثمانية، ثامن، ثمانين) ورد 7 مرات، واتصلت به الواو مرتين، إحداهما «سبع ليال وثمانية أيام»، وهي عطف عادي بين معدودين. والقوائم التي تتوالى عناصرها بلا واو وتبلغ ثمانية أربع: اثنتان دخلت الواو على ثامنهما (التوبة 112 والتحريم 5)، واثنتان لم تدخل (الحشر 23، ثمانية أسماء؛ والقلم 10 إلى 13، تسع صفات). وفي اللتين دخلت فيهما تعطف الواو زوجاً: «الآمرون بالمعروف والناهون عن المنكر»، والأمر والنهي معطوفان بالواو في الآيات التسع التي يجتمعان فيها كلها (وفي إحداها، التوبة 67، على العكس: يأمرون بالمنكر وينهون عن المعروف)؛ و«ثيبات وأبكارا»، ولا تجتمع الصفتان في امرأة واحدة. ويبقى موضع واحد فيه مقابلة صريحة: الكهف 22، «رابعهم» و«سادسهم» بلا واو و«وثامنهم» بالواو. أما مثال سورة الزمر (فتحت، وفتحت) فيحتاج إلى أن تكون أبواب الجنة ثمانية، وهذا العدد ليس في النص.',
+    visual: <PlainList glyph="·" items={[
+      { t: '9:112 · nine items, و before the eighth and the ninth', ar: 'التائبون العابدون الحامدون السائحون الراكعون الساجدون الآمرون بالمعروف والناهون عن المنكر والحافظون لحدود الله' },
+      { t: '66:5 · eight items, و before the eighth', ar: 'مسلمات مؤمنات قانتات تائبات عابدات سائحات ثيبات وأبكارا' },
+      { t: '59:23 · eight names, no و', ar: 'الملك القدوس السلام المؤمن المهيمن العزيز الجبار المتكبر' },
+      { t: '68:10 to 13 · nine traits, no و', ar: 'حلاف مهين هماز مشاء بنميم مناع للخير معتد أثيم عتل بعد ذلك زنيم' },
+      { t: '18:22 · the one direct contrast', ar: 'ثلاثة رابعهم كلبهم، خمسة سادسهم كلبهم، سبعة وثامنهم كلبهم' },
+      { t: 'The word for eight: و on 2 of 7', d: 'with و: 18:22, 69:7 · without: 6:143, 24:4, 28:27, 39:6, 69:17' },
+      { t: '39:71 against 39:73 · rests on a number that is not in the text', ar: 'فتحت أبوابها، وفتحت أبوابها', d: 'the first of the Fire, the second of the Garden · 15:44 gives the Fire seven gates; no verse numbers the gates of the Garden' },
+    ]}/>,
+    measured: 'A word for eight carries و in 2 of 7 places · lists set side by side that reach eight items: 4, with و on the eighth in 2 · commanding and forbidding are joined by و in 9 of 9 verses (8 in this order, and 9:67 with right and wrong exchanged) · one direct contrast: 18:22',
+    caveat: 'A reading, with no chance figure, by two readers working apart. The second was given the verses and a set of questions with no hypothesis, searched the text by its own method, and found the same four lists. Both searches look for runs of nouns or adjectives in the same case with no و between them; a list whose items differ in form, or whose items are whole clauses, can be missed. The first search returned six runs of eight or more: three of them are not lists set side by side, since their items are joined by أو or ولا (24:31, 24:61, 33:55), and were set aside by reading; and it saw seven items in 9:112, which has nine by reading. 68:10 to 13 has nine traits counted from حلاف, or eight if حلاف is taken as the noun they describe; either way the eighth has no و. In 40:3 a و of the same kind stands in the middle of a list of attributes («غافر الذنب وقابل التوب»), which is why a و inside such a list is read here as joining a pair and not as marking a number. In 18:22 the words «رجما بالغيب», a guess at the unseen, stand after the second saying and before the third. The fraction "an eighth" (الثمن, 4:12) is not among the seven words counted; it has no و. The example most often quoted, 39:71 against 39:73, needs the Garden to have eight gates. A number is put on gates only twice in the text, seven for the Fire (15:44) and "one gate" at 12:67, so that example falls outside this study.',
   },
 ];
 
@@ -780,13 +876,13 @@ export const TABS = [
   {
     label: 'New Findings', slug: 'new', icon: '＋', cards: FINDINGS,
     groups: [
-      { title: 'What follows the letters', ar: 'ما يلي الحروف', cards: byId(['N1', 'N2', 'N3', 'N4', 'N5']) },
+      { title: 'What follows the letters', ar: 'ما يلي الحروف', cards: byId(['N1', 'N2', 'N3', 'N16', 'N4', 'N5']) },
       { title: 'The fourteen letters', ar: 'الحروف الأربعة عشر', cards: byId(['N6', 'N7']) },
       { title: 'Time, close and rhyme', ar: 'الزمن والخاتمة والفاصلة', cards: byId(['N8', 'N9', 'N10']) },
       { title: 'What stays open', ar: 'ما بقي مفتوحاً', cards: byId(['N11', 'N12', 'N14', 'N15', 'N13']) },
     ],
-    intro: `What new counting found in December 2026: ${fresh} cards, each with its count, its chance figure and its limits. They are not ${fresh} separate findings: N1 to N4 describe one pattern, the sentence that follows the letters, from four sides, and N1 re-counts a finding of the first edition (card 22). A review on 12 December 2026 counted every figure again with separate code and corrected two counts and several chance figures; the Method page lists the changes. The last five cards are an open question, a selection of the tests that found nothing, a full sweep of the text added later that day, a search by number added on 16 December, and a reading of where the question stands.`,
-    introAr: 'ما أظهره العدّ الجديد في ديسمبر 2026: مع كل نتيجة عددها ومقارنتها بالمصادفة وحدودها. والبطاقات الأربع الأولى أوجه لنمط واحد، هو الجملة التي تلي الحروف، وليست أربع نتائج مستقلة. وقد أُعيد عدّ الأرقام كلها في 12 ديسمبر 2026 وصُحّح منها عددان وبعض أرقام المصادفة. ثم مسألة مفتوحة، ومختارات مما جُرّب ولم يثبت، وبحث شامل في النص، وبحث بالأرقام أُضيف في 16 ديسمبر، ورأي في موقف المسألة الآن.',
+    intro: `What new counting found in December 2026: ${fresh} cards, each with its count and its limits, and with a chance figure where one can fairly be given. They are not ${fresh} separate findings: N1 to N4 and N16 describe one pattern, the sentence that follows the letters, from five sides, and N1 re-counts a finding of the first edition (card 22). A review on 12 December 2026 counted every figure again with separate code and corrected two counts and several chance figures; the Method page lists the changes. The last five cards are an open question, a selection of the tests that found nothing, a full sweep of the text added later that day, a search by number added on 16 December, and a reading of where the question stands.`,
+    introAr: 'ما أظهره العدّ الجديد في ديسمبر 2026: مع كل نتيجة عددها وحدودها، ومقارنتها بالمصادفة حيث تصحّ المقارنة. والبطاقات الخمس الأولى أوجه لنمط واحد، هو الجملة التي تلي الحروف، وليست خمس نتائج مستقلة. وقد أُعيد عدّ الأرقام كلها في 12 ديسمبر 2026 وصُحّح منها عددان وبعض أرقام المصادفة. ثم مسألة مفتوحة، ومختارات مما جُرّب ولم يثبت، وبحث شامل في النص، وبحث بالأرقام أُضيف في 16 ديسمبر، ورأي في موقف المسألة الآن.',
   },
   {
     label: 'Holds & Corrected', slug: 'holds', icon: '✓', cards: [...pick('HOLDS'), ...pick('CORRECTED'), ...pick('READING')],
@@ -807,6 +903,11 @@ export const TABS = [
     label: 'Withdrawn', slug: 'withdrawn', icon: '✕', cards: pick('WITHDRAWN'),
     intro: `${n('WITHDRAWN')} findings whose figures do not come out of the text. They stay on the site, struck through, with the re-count beside them.`,
     introAr: 'نتائج لا يعطي النصُّ أرقامها. بقيت في الموقع مشطوبة ومعها العدّ الصحيح.',
+  },
+  {
+    label: 'Word Counts', slug: 'words', icon: '#', cards: WORDS,
+    intro: `Beside the letters. Some word counts are widely repeated: angels and devils 88 times each, "day" 365 times, "month" 12. They are not about the opening letters, but they are claims of the same kind, so they were counted here in the same way: the rule written down before the count, every figure counted a second time independently, and a verdict on each. ${WORDS.length} cards, added on 18 December 2026. A true count is not a proof of design: the first two cards say what holds, the third asks whether equal counts are usual in the text, and the fourth tests a rule of grammar that is tied to the number eight.`,
+    introAr: 'إلى جانب الحروف. تُتداول أعداد لتكرار بعض الكلمات: الملائكة والشياطين 88 لكلٍّ، و«يوم» 365 مرة، و«شهر» 12. ليست من مسألة الحروف المقطعة، لكنها دعاوى من الجنس نفسه، فعُدّت هنا بالطريقة نفسها: تُكتب قاعدة العدّ قبل العدّ، ويُعاد عدّ كل رقم عدّاً مستقلاً، ولكل دعوى حكمها. وصحة العدد ليست برهاناً على القصد.',
   },
   { label: 'Method', slug: 'method', icon: '§', type: 'method' },
 ];

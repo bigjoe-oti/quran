@@ -29,7 +29,7 @@ const readHash = () => {
   return home >= 0 ? { tab: home, card: h } : null;
 };
 
-const cardNo = id => (typeof id === 'number' ? String(id).padStart(2, '0') : `N${id.slice(1).padStart(2, '0')}`);
+const cardNo = id => (typeof id === 'number' ? String(id).padStart(2, '0') : `${id[0]}${id.slice(1).padStart(2, '0')}`);
 
 // The list of cards at the head of a tab: every card one click away.
 const CardIndex = ({ tab }) => {

@@ -101,6 +101,26 @@ done
 
 `python3 decode/wave11/ledger.py` prints the nine figures side by side. `python3 decode/wave11/calibrate.py m6_rules 40` runs a module on 40 stand-in systems that have nothing designed into them; a sound module gives them figures spread evenly between 0 and 1. Its opening comment says which leans it can show and which it cannot. `m5_invariants.py` is in the folder but was withdrawn: it is not part of the loop and no figure of it is used.
 
+6. The reading of the far pointing word, card N16. It needs `quran-simple-clean.xml` and the morphology file.
+
+```bash
+python3 decode/wave12/w12_list.py
+python3 decode/wave12/w12_view.py
+python3 decode/wave12/w12_tally.py
+```
+
+`w12_list.py` lists every far pointing word (523 places) and holds the reading rules in its opening comment. `w12_view.py` cuts a window of text around each place and writes the sheets both readers worked from; `python3 decode/wave12/w12_view.py show 20 17 18` prints whole verses. `w12_tally.py` sets the two readings side by side. The marks themselves are two tables, `decode/wave12/results/w12_read_a.tsv` and `w12_read_b.tsv`: one line for each place, with the direction, the construction and a short note. They are the readers' work and no script produces them, so they are kept in the repository; everything else in that folder is written by the scripts. `w12_put.py` is the tool the first reader's marks were recorded with.
+
+7. The word counts of the Word Counts page. The first two need `quran-simple-clean.xml` and the morphology file; the third reads the eight transmissions, uses the standard library only and is run with `-I`.
+
+```bash
+python3 decode/wave13/w13_counts.py
+python3 decode/wave13/w13_waw.py
+python3 -I decode/wave13/w13_across.py decode/data_riwayat
+```
+
+`w13_counts.py` counts each word by three rules written in its opening comment (every form, the singular only, the singular with no pronoun joined) and lists the 31 pairs. It still prints a chance column and an "expected by chance" line: they are unsound, no card quotes them, and the opening comment says why. `w13_waw.py` holds the checks of card W4: every word for eight, a search for lists whose items stand side by side with no و, and every verse that names gates. Its search finds candidate runs; which words make up a list, and where its eighth item falls, was decided by reading. `w13_across.py` counts fifteen written forms in each of the eight transmissions and compares them surah by surah.
+
 What these searches can and cannot show:
 
 - Each compares the real letters with stand-in systems. A figure near 1 means the real letters score as the stand-ins do. It does not mean that every single match was examined and dismissed: one match placed on purpose would sit unseen among the many that chance gives.
@@ -119,6 +139,8 @@ What these searches can and cannot show:
 - `decode/site_facts.py`, `decode/site_data.py`, `decode/site_checks_1.py` to `3`: the figures and chart data the cards quote.
 - `decode/engine/`: the full sweep. `core.py` holds the text loaders and the random stand-ins every result is compared with, `features.py` the measures per surah, and `s1a` to `s8` one stage each.
 - `decode/wave11/`: the search by number of 16 December 2026. `w11.py` holds what the modules share (the text in two views, the stand-in systems, the matching of numbers to constants); `m1` to `m10` are the searches, each with its grid written out in its opening comment (nine are reported; `m5` was withdrawn and says why); `ledger.py` prints their figures together and `calibrate.py` tests a module on stand-in systems.
+- `decode/wave12/`: the reading of the far pointing word of 18 December 2026 (card N16).
+- `decode/wave13/`: the word counts of 18 December 2026 (cards W1 to W4).
 - `decode/riwayat_diff.py`: a helper that lists the words by which two transmissions differ in a surah.
 
 All random draws use fixed seeds (42 in the waves and the sweep; the modules of `decode/wave11` name theirs), so a run on the same files gives the same numbers.

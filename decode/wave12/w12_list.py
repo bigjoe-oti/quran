@@ -3,6 +3,9 @@
 decode/wave12/w12_list.py - twelfth wave (2026-12-18): which way does "that" point?
 Quran-only. No chance figure: this is a census by reading.
 
+Note added 2026-12-30: both readers are AI models. The first typed 69 marks and w12_put.py filled in
+the other 454 as B; the second marked every item. The rules below are unchanged.
+
 Question. Right after the letters, nine surahs open with a far pointing word and a name of
 the Book (2:2 "ذلك الكتاب"; "تلك آيات ..." in 10, 12, 13, 15, 26, 27, 28, 31). Does the far
 pointing word, anywhere in the text, point at something that has not yet been said?

@@ -1,4 +1,4 @@
-"""Second batch of checks on figures the reviewers computed and I may quote. Seed 42. Reads the project's own data."""
+"""Second batch of checks on figures the AI reviewers computed and I may quote. Seed 42. Reads the project's own data."""
 import json
 import math
 import sys

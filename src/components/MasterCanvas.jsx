@@ -143,6 +143,7 @@ export const MasterCanvas = ({ tiles = [], onOpen = () => {} }) => {
           In May 2026 every one of them was checked again, the counts against the text itself. {held} {held === 1 ? 'stands' : 'stand'};
           the other {35 - held} were corrected, set aside as arithmetic only, withdrawn, or kept as a reading that counting cannot settle.
           This edition shows, card by card, what was printed and what the text gives, and adds what new counting found.
+          No human specialist has reviewed it yet; re-counts and reviews were done with AI models.
         </p>
       </div>
 

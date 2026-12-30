@@ -39,6 +39,7 @@ export const MethodPanel = () => (
       <h1 className="text-[28px] md:text-4xl mb-3" style={{ color: T.gold, fontFamily: '"Righteous", display' }}>How the counting is done</h1>
       <p className="ar-note text-[15.5px]" lang="ar" style={{ color: T.goldLt }}>
         كل عدٍّ في هذا الموقع مأخوذ من نص المصحف نفسه ويمكن تكراره. تُقارَن الأرقام بالمصادفة، ويُعرض مع النتائج مختارات مما جُرّب ولم يثبت.
+        ولم يراجع هذه الدراسة حتى الآن أحد من أهل الاختصاص. وقد كُتبت برامج العدّ باستخدام نماذج الذكاء الاصطناعي، وبها أيضاً جرت إعادة العدّ وقراءة الآيات في سياقها والمراجعة.
       </p>
     </div>
 
@@ -66,8 +67,8 @@ export const MethodPanel = () => (
         </p>
         <p>
           The p-value on a card is the share of those tries that did at least as well as the real text. It is one-sided, and it is not
-          corrected for the number of tests run. Most tests were written down before they were run, but by someone who had already
-          read these openings and the first edition's claims about them, so written first does not mean blind. Where a figure comes
+          corrected for the number of tests run. Most tests were written down before they were run, but after these openings
+          and the first edition's claims about them had been read, so written first does not mean blind. Where a figure comes
           from a follow-up added after a first result, or a test was chosen after seeing the data, the card says so. Surahs that
           share an opener are not separate cases; where that changes a figure, the card gives the count per opener as well.
         </p>
@@ -123,6 +124,14 @@ export const MethodPanel = () => (
         </p>
       </Sheet>
 
+      <Sheet title="Who has checked this study">
+        <p>
+          No human specialist has reviewed it yet, in the Quranic sciences, in Arabic or in statistics. The scripts were written with
+          AI models, and the re-counts, the readings and the reviews of this study were done with them too. A review by a
+          specialist is welcome.
+        </p>
+      </Sheet>
+
       <Sheet title="What this site does not claim">
         <p>
           No count here proves what an author intended, and none says what the letters mean. The site reports what can be counted and
@@ -136,8 +145,8 @@ export const MethodPanel = () => (
 
       <Sheet title="Corrections of 12 December 2026">
         <p>
-          Every figure on the new cards was counted again by separate code, written from the wording of the cards alone, and the
-          statistics were read by a referee. All but two of the counts came out the same. What changed:
+          Every figure on the new cards was counted again by separate code, written by AI models from the wording of the cards
+          alone, and the statistics were reviewed by an AI model too. All but two of the counts came out the same. What changed:
         </p>
         <ul className="list-disc pl-5 flex flex-col gap-2">
           <li>
@@ -208,7 +217,7 @@ export const MethodPanel = () => (
           </li>
           <li>
             18 December 2026: card N16 was added, a reading of every far pointing word in the text (<Ar>ذلك، تلك</Ar> and
-            their joined forms, 523 places) by two readers working apart, under rules written down before the reading; cards
+            their joined forms, 523 places) by two readers working apart, both AI models, under rules written down before the reading; cards
             N1 and N13 now point to it. A new page, Word Counts, was added beside the letters: four cards on word counts that
             are widely repeated (angels and devils, "day" and "month", Jesus and Adam) and on the rule called{' '}
             <Ar>واو الثمانية</Ar>. Each word was counted three ways with the rules written down first, and counted a second
@@ -216,6 +225,15 @@ export const MethodPanel = () => (
             surah. The scripts are public with the others, in the
             folders decode/wave12 and decode/wave13, and so are the two readers' tables of marks, one line for each of the 523 places. On this page the meanings of two verdicts, "New count" and "Found nothing",
             were widened to cover cards that carry no chance figure. No earlier figure changed.
+          </li>
+          <li>
+            30 December 2026: card N16 now says how the first reader's marks were made: 69 were typed, and the other 454 were
+            filled in automatically as pointing back. The second reader wrote a note at every place and marked all 454 the same
+            way. Cards N13, N16 and W4, the introductions to New Findings and Word Counts, and this page now say plainly that the
+            readers, the second counts and the reviews were the work of AI models; the entry of 12 December had called one of
+            them a referee. Card N3 says in words what its chart already showed: at 18:49 and 45:29 the book is a record of
+            deeds. The site now states that no human specialist has reviewed the study, and that its scripts, too, were written
+            with AI models. No figure changed.
           </li>
         </ul>
       </Sheet>

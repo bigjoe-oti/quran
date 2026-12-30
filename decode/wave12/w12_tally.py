@@ -2,7 +2,7 @@
 """
 decode/wave12/w12_tally.py - put the two readings of wave 12 side by side.
 Reads results/w12_items.json, w12_read_a.tsv (first reader) and w12_read_b.tsv (second reader,
-blind to the first). Prints each reader's counts, where they agree, every item on which they
+blind to the first); both readers are AI models. Prints each reader's counts, where they agree, every item on which they
 differ, and the count for the surah openings apart from the rest. Writes results/w12_tally.json.
 An "opening" is a pointing word that is the first word of a surah's text once the letters, if
 any, are set aside. Marks: B back, F forward, S scene, U unclear (see w12_list.py).

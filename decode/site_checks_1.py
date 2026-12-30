@@ -1,4 +1,4 @@
-"""Check the reviewers' unstored numbers before any of them goes on the site. Seed 42 throughout."""
+"""Check the AI reviewers' unstored numbers before any of them goes on the site. Seed 42 throughout."""
 import json
 import random
 import xml.etree.ElementTree as ET

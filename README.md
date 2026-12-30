@@ -30,6 +30,8 @@ Every tab and every card has its own link (for example `#new`, `#n1` for the fir
 
 No count here proves what an author intended, and none says what the letters mean. The site reports what can be counted and repeated, shows where its first edition was wrong, and leaves questions of meaning to readers and scholars.
 
+No human specialist has reviewed the study yet. The scripts were written, and the re-counts, readings and reviews were done, with AI models.
+
 ## How the counting is done
 
 - **Text.** The Tanzil "simple clean" text in the Hafs reading: 114 surahs, 6,236 verses. Letters are folded to the 28 of the alphabet (أ إ آ count as ا, ة as ه, ى ئ as ي, ؤ as و; the hamza on the line is not counted). With the basmala counted the text has 331,259 letters; without it, 329,131.
